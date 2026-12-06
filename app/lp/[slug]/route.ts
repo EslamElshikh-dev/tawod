@@ -1,4 +1,5 @@
 import { analyticsAssetSrc } from "../../../lib/analytics-asset";
+import { applyContractingImagePresentation } from "../../../lib/contracting-image-presentation.mjs";
 
 type LandingConfig = {
   slug: string;
@@ -118,29 +119,31 @@ const landings: Record<string, LandingConfig> = {
   },
   "villa-renovation-riyadh": {
     slug: "villa-renovation-riyadh",
-    title: "ترميم فلل بالرياض | اتصل أو واتساب | تعاود",
-    eyebrow: "ترميم وتجديد فلل بالرياض",
-    heading: "مقاول ترميم فلل بالرياض يبدأ من حالة المبنى الفعلية",
-    intro: "للترميم الشامل أو الجزئي وتجديد الفلل والمباني القائمة. تواصل مباشرة عبر الاتصال أو واتساب لمناقشة حالة المبنى والأعمال المطلوبة وترتيب المعاينة عند الحاجة.",
-    service: "ترميم فلل",
+    title: "مقاول ترميم بالرياض للفلل والمنازل | شركة تعاود",
+    eyebrow: "شركة تعاود · ترميم الفلل والمنازل بالرياض",
+    heading: "مقاول ترميم بالرياض للفلل والمنازل",
+    intro: "جدّد فيلتك أو منزلك مع تعاود. نراجع حالة العقار ونطاق الترميم الجزئي أو الشامل، وننسّق المعالجات والتشطيبات المطلوبة. أرسل الحي وصور الحالة الحالية لبدء مراجعة مشروعك.",
+    service: "ترميم الفلل والمنازل",
     serviceKey: "restoration",
     canonical: "https://tawodco.com/service-restoration.html",
-    image: "/images/services/service-restoration-riyadh.webp",
-    imageAlt: "ترميم وتجديد فيلا في الرياض",
+    image: "/images/projects/sahafa-villa-renovation-finishing.webp",
+    imageAlt: "التشطيبات الداخلية بعد ترميم فيلا نفذته تعاود بحي الصحافة بالرياض",
     points: [["فهم الحالة", "تقييم الأعمال القائمة والاحتياج الفعلي"], ["نطاق ترميم", "فصل الأعمال الضرورية عن التحسينات الاختيارية"], ["تنسيق التنفيذ", "ربط المعالجات بالتشطيبات النهائية"]],
+    scope: ["ترميم جزئي أو شامل للفلل والمنازل القائمة", "تحديد أعمال الإزالة والتجديد بحسب حالة العقار", "تنسيق الكهرباء والسباكة مع أعمال التشطيب المطلوبة", "تجديد اللياسة والدهانات والأرضيات ضمن النطاق المتفق عليه"],
+    faq: [["هل تنفذ تعاود ترميمًا جزئيًا أو شاملًا؟", "نناقش الحالتين بحسب احتياج العقار. يبدأ تحديد النطاق بالأعمال الضرورية وحالة البنود القائمة، ثم التجديدات الاختيارية، مع توضيح مسؤولية التوريد والتنفيذ في العرض."], ["ما الذي يحدد تكلفة ترميم المنزل؟", "مساحة الأجزاء المطلوب ترميمها وحالتها وأعمال الإزالة والخامات المطلوبة ومدى الحاجة إلى تجديد التمديدات. تُراجع الصور والتفاصيل، وتُرتب المعاينة عندما تستدعي حالة العقار ذلك؛ لا تكفي المساحة وحدها لتحديد السعر."], ["هل تشمل الخدمة ترميم منازل شمال الرياض؟", "الخدمة لمشاريع الرياض، ومنها شمال الرياض. من أعمال تعاود ترميم وتشطيب فيلا في حي الصحافة. أرسل حي عقارك وموقعه والأعمال المطلوبة لمناقشة نطاق التنفيذ."], ["كيف تُراجع التشققات أو الرطوبة قبل التشطيب؟", "تُراجع أسباب التلف أولًا قبل اختيار المعالجة. قد تحتاج بعض الحالات إلى فحص مختص أو تقييم إنشائي، وتُحدد أعمال المعالجة والتشطيب بحسب نتيجة المراجعة."], ["ما المعلومات التي أرسلها لبدء طلب الترميم؟", "أرسل الحي ونوع العقار وصور الحالة الحالية والأجزاء المطلوب تجديدها، مع المساحة التقريبية والمخططات إن توفرت. يمكنك الاتصال مباشرة على 0551128884 أو إرسال التفاصيل عبر واتساب."]],
     project: {
-      href: "/project-villa-plaster-ceramic-marble-uhud-riyadh.html",
-      title: "أعمال فيلا سكنية في حي أحد",
-      meta: "لياسة وقروفات وسيراميك ورخام · 700 م² · 3 أشهر",
-      image: "/images/projects/villa-plaster-ceramic-marble-uhud-riyadh-01.webp",
-      imageAlt: "أعمال لياسة وتشطيبات فيلا بحي أحد في الرياض",
+      href: "/project-sahafa-villa-renovation-finishing.html",
+      title: "ترميم وتشطيب فيلا في حي الصحافة",
+      meta: "مشروع منفذ شمال الرياض · مدة هذا المشروع شهر واحد. تختلف مدة ترميم عقارك بحسب حالته ونطاق الأعمال.",
+      image: "/images/projects/sahafa-villa-renovation-finishing.webp",
+      imageAlt: "تشطيبات داخلية من مشروع ترميم فيلا تعاود بحي الصحافة",
     },
   },
   "villa-finishing-riyadh": {
     slug: "villa-finishing-riyadh",
     title: "تشطيب فلل بالرياض | اتصل أو واتساب | تعاود",
     eyebrow: "تشطيب فلل متكامل بالرياض",
-    heading: "مقاول تشطيب فلل بالرياض بتنسيق كامل بين البنود",
+    heading: "مقاول تشطيب بالرياض للفلل والمنازل",
     intro: "تنفيذ وتشطيب الفلل مع تنسيق الأرضيات والدهانات والأسقف والأعمال الكهربائية والصحية. اتصل أو تواصل عبر واتساب لمناقشة مستوى التشطيب ومرحلة المشروع.",
     service: "تشطيب فلل",
     serviceKey: "finishing",
@@ -148,6 +151,8 @@ const landings: Record<string, LandingConfig> = {
     image: "/images/services/service-finishing-riyadh.webp",
     imageAlt: "تشطيب فيلا سكنية في الرياض",
     points: [["مستوى التشطيب", "تحديد المتطلبات والخامات المستهدفة"], ["تنسيق البنود", "ربط التشطيبات بالكهرباء والسباكة"], ["مراجعة مرحلية", "إغلاق الملاحظات قبل التسليم"]],
+    scope: ["تشطيب الفلل والمنازل بحسب مرحلتها الحالية", "استكمال البنود الناقصة في مشروع قائم", "تنسيق أعمال الكهرباء والسباكة مع الأرضيات والأسقف", "تحديد خامات الدهانات والأرضيات والمواصفات في العرض"],
+    faq: [["هل يمكن استكمال تشطيب فيلا بدأ العمل بها؟", "نراجع البنود المنفذة والمتبقية وحالة التمديدات، ثم نحدد نطاق الاستكمال والملاحظات التي تحتاج معالجة قبل إكمال التشطيب."], ["ما الذي يحدد سعر تشطيب الفيلا؟", "المساحة ومرحلة العقار ومستوى الخامات والبنود المتبقية ومسؤولية توريد المواد. يساعد جدول البنود والمواصفات على مقارنة العروض على أساس واضح."], ["هل يشمل التشطيب أعمال الكهرباء والسباكة؟", "تُنسق الأعمال الفنية المطلوبة مع التشطيب بحسب حالة المشروع والعقد. يوضح العرض ما يشمله التنفيذ وما يحتاج توريدًا أو معالجة قبل إغلاق الأسقف والأرضيات."], ["كيف أبدأ طلب عرض للتشطيب؟", "اتصل على 0551128884 أو أرسل الحي والمساحة والمرحلة الحالية وصور الأعمال والمخططات المتاحة عبر واتساب. نراجع التفاصيل لتحديد الخطوة التالية."]],
     project: {
       href: "/project-faisaliah-villa-facades-finishing.html",
       title: "واجهات وتشطيبات فيلا بحي الفيصلية",
@@ -193,6 +198,11 @@ function contactActions(config: LandingConfig, position = "hero", compact = fals
   </div>`;
 }
 
+function landingImage(src: string, alt: string, slot: "paid-hero" | "paid-project") {
+  const priority = slot === "paid-hero" ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  return applyContractingImagePresentation("lp/", `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" data-image-slot="${slot}" ${priority} decoding="async">`);
+}
+
 function page(config: LandingConfig) {
   const pointCards = config.points.map(([title, copy], index) => `
     <div class="ads-card"><span class="number">0${index + 1}</span><h3>${escapeHtml(title)}</h3><p>${escapeHtml(copy)}</p></div>`).join("");
@@ -214,7 +224,7 @@ function page(config: LandingConfig) {
 <meta name="robots" content="noindex,follow,max-image-preview:large">
 <link rel="canonical" href="${escapeHtml(config.canonical)}">
 <link rel="stylesheet" href="/assets/css/tawod-system.css">
-<link rel="stylesheet" href="/assets/css/tawod-ads-landing.css?v=20261018-1">
+<link rel="stylesheet" href="/assets/css/tawod-ads-landing.css?v=20261206-1">
 <script src="${analyticsAssetSrc}" defer></script>
 <script src="/assets/js/tawod-first-party.js" defer></script>
 <script src="/assets/js/tawod-whatsapp-attribution.js" defer></script>
@@ -224,9 +234,9 @@ function page(config: LandingConfig) {
 <div class="ads-shell">
 <header class="ads-topbar"><div class="ads-container"><a class="ads-logo" href="/" aria-label="شركة تعاود للمقاولات"><img src="/images/logo/tawod-logo-180.webp" width="180" height="80" alt="شركة تعاود للمقاولات"></a><div class="ads-top-actions"><a class="ads-btn ads-btn-outline" href="${PHONE_HREF}" data-contact-channel="phone" data-contact-service="${config.serviceKey || config.slug}" data-contact-position="header"><bdi dir="ltr">${PHONE_DISPLAY}</bdi></a><a class="ads-btn ads-btn-whatsapp" href="${whatsappHref(config.service)}" data-contact-channel="whatsapp" data-contact-service="${config.serviceKey || config.slug}" data-contact-position="header">واتساب</a></div></div></header>
 <main id="service-content">
-<section class="ads-hero"><div class="ads-container ads-hero-grid"><div><span class="ads-eyebrow">${escapeHtml(config.eyebrow)}</span><h1>${escapeHtml(config.heading)}</h1><p>${escapeHtml(config.intro)}</p>${contactActions(config)}<div class="ads-proof"><div><strong>مشاريع موثقة</strong><span>صور وبيانات من أعمال منفذة</span></div><div><strong>داخل الرياض</strong><span>الخدمة مخصصة لمشاريع الرياض</span></div><div><strong>معاينة عند الحاجة</strong><span>وفق نوع المشروع وحالته</span></div></div></div><div class="ads-media"><img src="${escapeHtml(config.image)}" width="1536" height="1024" fetchpriority="high" decoding="async" alt="${escapeHtml(config.imageAlt)}"><div class="ads-media-note">جهز الحي والمساحة ومرحلة المشروع والمخططات أو الصور للحصول على تقييم أولي أدق.</div></div></div></section>
+<section class="ads-hero"><div class="ads-container ads-hero-grid"><div><span class="ads-eyebrow">${escapeHtml(config.eyebrow)}</span><h1>${escapeHtml(config.heading)}</h1><p>${escapeHtml(config.intro)}</p>${contactActions(config)}<div class="ads-proof"><div><strong>مشاريع موثقة</strong><span>صور وبيانات من أعمال منفذة</span></div><div><strong>داخل الرياض</strong><span>الخدمة مخصصة لمشاريع الرياض</span></div><div><strong>معاينة عند الحاجة</strong><span>وفق نوع المشروع وحالته</span></div></div></div><div class="ads-media">${landingImage(config.image, config.imageAlt, "paid-hero")}<div class="ads-media-note">جهز الحي والمساحة ومرحلة المشروع والمخططات أو الصور للحصول على تقييم أولي أدق.</div></div></div></section>
 <section class="ads-section ads-section-white"><div class="ads-container"><div class="ads-title"><small>خدمة تناسب مشروعك</small><h2>ماذا تحتاج في أعمال ${escapeHtml(config.service)}؟</h2><p>ابدأ بالحي ونوع العقار والمرحلة الحالية، ونراجع معك الأعمال والخامات والخطوة المناسبة لمشروعك.</p></div><div class="ads-benefits">${pointCards}<div class="ads-card"><span class="number">04</span><h3>تواصل مباشر</h3><p>اتصل لشرح احتياجك، أو أرسل التفاصيل والصور المتاحة عبر واتساب.</p></div></div><ul class="ads-scope">${scope.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul><a class="ads-service-link" href="${escapeHtml(config.canonical)}">اطّلع على تفاصيل خدمات تعاود</a></div></section>
-<section class="ads-section ads-project-proof"><div class="ads-container ads-project-grid"><div class="ads-project-copy"><small>من أعمال تعاود</small><h2>${escapeHtml(config.project.title)}</h2><p>${escapeHtml(config.project.meta)}</p><a class="ads-project-link" href="${escapeHtml(config.project.href)}">شاهد تفاصيل المشروع</a></div><a class="ads-project-media" href="${escapeHtml(config.project.href)}" aria-label="عرض ${escapeHtml(config.project.title)}"><img src="${escapeHtml(config.project.image)}" width="1152" height="768" loading="lazy" decoding="async" alt="${escapeHtml(config.project.imageAlt)}"></a></div></section>
+<section class="ads-section ads-project-proof"><div class="ads-container ads-project-grid"><div class="ads-project-copy"><small>من أعمال تعاود</small><h2>${escapeHtml(config.project.title)}</h2><p>${escapeHtml(config.project.meta)}</p><a class="ads-project-link" href="${escapeHtml(config.project.href)}">شاهد تفاصيل المشروع</a></div><a class="ads-project-media" href="${escapeHtml(config.project.href)}" aria-label="عرض ${escapeHtml(config.project.title)}">${landingImage(config.project.image, config.project.imageAlt, "paid-project")}</a></div></section>
 <section class="ads-section ads-section-white"><div class="ads-container"><div class="ads-title"><small>قبل طلب العرض</small><h2>أسئلة عن ${escapeHtml(config.service)}</h2></div><div class="ads-faq">${faqs.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("")}</div></div></section>
 <section class="ads-form-section" aria-labelledby="direct-contact-title"><div class="ads-container ads-form-grid"><div class="ads-form-copy"><span class="ads-eyebrow" style="color:#805426;border-color:#c9aa85">تواصل مباشر</span><h2 id="direct-contact-title">ابدأ طلب ${escapeHtml(config.service)}</h2><p>اختر الاتصال لشرح احتياجك، أو واتساب لإرسال الموقع والصور والمخططات. شارك ما يتوفر لديك من التفاصيل، ونراجع معك الخطوة التالية.</p><ul class="ads-checks"><li>حي المشروع داخل الرياض</li><li>نوع العقار والمرحلة الحالية</li><li>الأعمال التي تحتاج تنفيذها</li><li>المساحة والمخططات أو الصور إن توفرت</li></ul>${contactActions(config, "contact_section")}</div><div class="ads-card"><span class="number">تعاود</span><h3><bdi dir="ltr">${PHONE_DISPLAY}</bdi></h3><p>ابدأ بالتواصل مع الفريق، واطّلع على أعمال الشركة ونطاق التنفيذ قبل اتخاذ قرارك.</p>${contactActions(config, "contact_card", true)}</div></div></section>
 </main>
