@@ -32,13 +32,13 @@ const projectsShowcaseMarkup = `
     </div>
     <div class="tawod-projects-grid">
       <article class="tawod-project-card tawod-project-card-featured reveal-up" data-project="sha-restaurant-al-narjis-riyadh">
-        <a class="tawod-project-media" href="/project-sha-restaurant-al-narjis-riyadh.html" aria-label="عرض مشروع مطعم شا…">
-          <img src="/images/projects/sha-al-narjis/facade-night.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="شعار مطعم شا… وإضاءة الواجهة ليلًا في حي النرجس بالرياض">
+        <a class="tawod-project-media" href="/project-sha-restaurant-al-narjis-riyadh.html" aria-label="عرض مشروع مطعم شا شاورما">
+          <img src="/images/projects/sha-al-narjis/facade-night.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="شعار مطعم شا شاورما وإضاءة الواجهة ليلًا في حي النرجس بالرياض">
           <span class="tawod-project-number">01</span>
         </a>
         <div class="tawod-project-copy">
           <div class="tawod-project-tags"><span>مطعم</span><span>تسليم مفتاح</span></div>
-          <h3><a href="/project-sha-restaurant-al-narjis-riyadh.html">مطعم «شا…» في حي النرجس</a></h3>
+          <h3><a href="/project-sha-restaurant-al-narjis-riyadh.html">مطعم شا شاورما في حي النرجس</a></h3>
           <p>من كشك بواجهة سوداء إلى مطعم شاورما بواجهة مضاءة ومسار طلب من السيارة. نفّذت تعاود المشروع وسلّمته خلال ٤٠ يومًا.</p>
           <dl class="tawod-project-facts"><div><dt>نطاق التنفيذ</dt><dd>تسليم مفتاح</dd></div><div><dt>المدة</dt><dd>٤٠ يومًا</dd></div><div><dt>الموقع</dt><dd>حي النرجس، الرياض</dd></div></dl>
           <a class="tawod-project-link" href="/project-sha-restaurant-al-narjis-riyadh.html#project-3d">استكشف المطعم ثلاثي الأبعاد <i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i></a>

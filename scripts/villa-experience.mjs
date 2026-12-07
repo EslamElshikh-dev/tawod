@@ -29,8 +29,8 @@ Object.assign(projectExperiences, {
       kitchen: '/images/projects/sha-al-narjis/kitchen-ventilation.webp',
     },
     titles: {
-      ar: ['مطعم «شا…» ثلاثي الأبعاد', 'شاهد كيف تغيّرت الواجهة من الكشك الأسود إلى المطعم المضاء، ثم استكشف تجهيزات المطبخ. بُني هذا التصوّر التقريبي من صور الموقع.', 'جولة حول المطعم', 'ابدأ من الواجهة عند التسليم، أو اختر مرحلة لمقارنتها بصورتها من الموقع.', 'استكشف مراحل المشروع'],
-      en: ['Sha restaurant in 3D', 'Trace the change from the black kiosk to the illuminated restaurant, then explore the kitchen fit-out. This illustrative model is based on site photographs.', 'Take a tour of the restaurant', 'Start with the finished façade or choose a stage to compare it with its site photograph.', 'Explore the project stages'],
+      ar: ['مطعم شا شاورما ثلاثي الأبعاد', 'شاهد كيف تغيّرت الواجهة من الكشك الأسود إلى المطعم المضاء، ثم استكشف تجهيزات المطبخ. بُني هذا التصوّر التقريبي من صور الموقع.', 'جولة حول المطعم', 'ابدأ من الواجهة عند التسليم، أو اختر مرحلة لمقارنتها بصورتها من الموقع.', 'استكشف مراحل المشروع'],
+      en: ['Sha Shawarma restaurant in 3D', 'Trace the change from the black kiosk to the illuminated restaurant, then explore the kitchen fit-out. This illustrative model is based on site photographs.', 'Take a tour of the restaurant', 'Start with the finished façade or choose a stage to compare it with its site photograph.', 'Explore the project stages'],
     },
     ar: [
       ['service', 'نافذة تسليم الطلبات', 'اقترب من نافذة الخدمة وشاهد موقعها في الواجهة.'],
@@ -68,7 +68,7 @@ Object.assign(projectExperiences, {
 projectExperiences.arouba.references={exterior:'/images/projects/arouba-mosque-villas-01.webp',plaster:'/images/projects/arouba-mosque-villas-02.webp',structure:'/images/projects/arouba-mosque-villas-01.webp'};
 projectExperiences.warehouses.references={exterior:'/images/projects/modon-eight-warehouses-02-v3.webp',structure:'/images/projects/modon-eight-warehouses-02-v3.webp',foundations:'/images/projects/modon-eight-warehouses-01-v4.webp'};
 const info = projectExperiences;
-const names={'sha-restaurant':['مطعم «شا…»','Sha restaurant'],interior:['فيلا الصحافة','Al Sahafa villa'],entrance:['فيلا الوادي','Al Wadi villa'],faisaliah:['فيلا الفيصلية','Al Faisaliah villa'],uhud:['فيلا أحد','Uhud villa'],arouba:['مشروع العروبة','Al Arouba complex'],warehouses:['المستودعات الثمانية','Eight warehouses'],tanks:['خزانات حديقة الملك سلمان','King Salman Park tanks']};
+const names={'sha-restaurant':['مطعم شا شاورما','Sha Shawarma restaurant'],interior:['فيلا الصحافة','Al Sahafa villa'],entrance:['فيلا الوادي','Al Wadi villa'],faisaliah:['فيلا الفيصلية','Al Faisaliah villa'],uhud:['فيلا أحد','Uhud villa'],arouba:['مشروع العروبة','Al Arouba complex'],warehouses:['المستودعات الثمانية','Eight warehouses'],tanks:['خزانات حديقة الملك سلمان','King Salman Park tanks']};
 for (const data of Object.values(info)) {
   data.file ||= `project-${data.photo}.html`;
   data.poster = `/images/projects/${data.photo}${['sahafa-villa-renovation-finishing','wadi-villa-construction-finishing'].includes(data.photo) ? '-768' : ''}.webp`;
