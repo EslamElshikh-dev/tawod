@@ -66,7 +66,7 @@
       if (root.dataset.state === 'loading' || api) return;
       const token = ++generation; setState('loading');
       try {
-        engine ||= import('/assets/js/tawod-villa-engine-a4217f7024ad.mjs');
+        engine ||= import('/assets/js/tawod-villa-engine-9de75a5a3674.mjs');
         const module = await engine;
         if (token !== generation) return;
         const viewer = await module.createVillaViewer({ mount, variant: root.dataset.model, label: t.canvas, onView, onMode, onTour, onFailure: () => stop('error') });

@@ -1,12 +1,12 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { projectExperiences } from './villa-experience.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.TAWOD_PLAYWRIGHT_MODULE || 'playwright');
 
 // Exercise the real static export in a browser; external requests are blocked.
-const output = resolve('out');
 const evidence = resolve('artifacts/next-export-browser');
 await mkdir(evidence, { recursive: true });
 const origin = 'http://127.0.0.1:4173';
@@ -20,11 +20,11 @@ for (let attempt = 0; attempt < 30; attempt++) {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
 }
-const projects = [];
-for (const file of await readdir(output)) {
-  if (file.startsWith('project-') && file.endsWith('.html') && (await readFile(resolve(output, file), 'utf8')).includes('data-villa-viewer')) projects.push('/' + file);
-}
-assert.equal(projects.length, 7, 'All seven project experiences must be exported');
+const projects = Object.values(projectExperiences).map(project => '/' + project.file);
+const restaurantArabic = '/project-sha-restaurant-al-narjis-riyadh.html';
+const restaurantEnglish = '/en/projects/sha-restaurant-al-narjis/';
+assert.ok(projects.includes(restaurantArabic), 'The restaurant must be registered as a 3D project');
+projects.push(restaurantEnglish);
 const pages = ['/', '/service-construction.html', '/service-restoration.html', '/maintenance/', '/maintenance/villa-cleaning-riyadh.html', '/maintenance/facility-management.html', '/maintenance/building-maintenance-contracts.html', '/maintenance/property-management.html', '/en/', ...projects];
 const results = [];
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -56,6 +56,18 @@ try {
         await page.waitForFunction(() => ['ready', 'error'].includes(document.querySelector('[data-villa-viewer]')?.dataset.state), null, { timeout: 30000 });
         assert.equal(await root.getAttribute('data-state'), 'ready', path + ': renderer ready');
         assert.equal(await root.locator('canvas').count(), 1, path + ': rendered canvas');
+        if (path === restaurantArabic || path === restaurantEnglish) {
+          assert.equal(await root.getAttribute('data-model'), 'sha-restaurant', path + ': restaurant model');
+          for (const mode of ['before', 'construction', 'kitchen', 'exterior']) {
+            const button = root.locator(`[data-3d-mode="${mode}"]`);
+            await button.click();
+            assert.equal(await root.getAttribute('data-display'), mode, path + ': ' + mode);
+            assert.equal(await button.getAttribute('aria-pressed'), 'true');
+            const reference = await root.getAttribute('data-reference-' + mode);
+            assert.ok(reference, path + ': missing reference photo for ' + mode);
+            assert.equal(await root.locator('[data-3d-reference-image]').getAttribute('src'), reference);
+          }
+        }
         const night = root.locator('[data-3d-light="night"]');
         await night.click();
         assert.equal(await root.getAttribute('data-lighting'), 'night');

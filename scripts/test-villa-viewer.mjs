@@ -158,7 +158,12 @@ test('the lightweight controller imports the renderer on demand and the hashed b
   assert.ok(fs.existsSync('assets/licenses/three-MIT.txt'));
 });
 
-for (const [variant, modes] of [['arouba',['exterior','plaster','structure']], ['warehouses',['exterior','structure','foundations']], ['tanks',['exterior','reinforcement','waterproofing']]]) {
+for (const [variant, modes] of [
+  ['arouba', ['exterior', 'plaster', 'structure']],
+  ['warehouses', ['exterior', 'structure', 'foundations']],
+  ['tanks', ['exterior', 'reinforcement', 'waterproofing']],
+  ['sha-restaurant', ['exterior', 'before', 'construction', 'kitchen']],
+]) {
   test(`${variant}: distinct layers, bounded geometry and every advertised camera are available`, () => {
     const model = buildProjectModel(variant), counts = [];
     for (const mode of modes) {
@@ -169,7 +174,7 @@ for (const [variant, modes] of [['arouba',['exterior','plaster','structure']], [
       let meshes = 0; model.group.traverseVisible(object=>{if(object.isMesh) meshes++;});
       assert.ok(meshes < 100, `Active draw objects: ${meshes}`);
     }
-    assert.equal(new Set(counts).size, 3, 'Layer switches must change the rendered scene');
+    assert.equal(new Set(counts).size, modes.length, 'Layer switches must change the rendered scene');
     assert.throws(()=>model.setMode('ground'), /Unknown project display mode/);
     const data = projectExperiences[variant];
     for (const id of [...modes,...data.ar.map(detail=>detail[0]),'general','front','rear','top']) {
