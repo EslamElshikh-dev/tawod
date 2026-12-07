@@ -2,8 +2,8 @@
   "version": 1,
   "pages": {
     "https://tawodco.com/": {
-      "fingerprint": "07506c9e0d6ee239543f2e8fd76fa2eef2b98aeafdfb7b10e96d57b797cae5bc",
-      "lastmod": "2026-11-28"
+      "fingerprint": "1ed2b220e559110f0bcf6f66d56f404febd6aaeb1ae05cfaebdd7443e4a0f8af",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/about.html": {
       "fingerprint": "2694f55edba8717bb2c04d39774a25f7f842985768599dfcc53a514c2948d214",
@@ -1050,8 +1050,8 @@
       "lastmod": "2026-11-04"
     },
     "https://tawodco.com/en/": {
-      "fingerprint": "4dc15c212598317189c737e71b622bf704518cfd78ba918044ba012841fb6136",
-      "lastmod": "2026-11-28"
+      "fingerprint": "75d44dd926267a28ad7ac7267c3388c2616f1364f7dd8a66083644c6bbd7b117",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/en/about/": {
       "fingerprint": "b1baa5baf302651958041ce9e8aaff3421bfb4ee9fc8cc4d525706c054c6bd37",
@@ -1062,8 +1062,8 @@
       "lastmod": "2026-10-14"
     },
     "https://tawodco.com/en/projects/": {
-      "fingerprint": "c1375a4111b428278af3b3b0e3917a89193f5b6c0e273b0eb7ee68c8b29df63d",
-      "lastmod": "2026-11-07"
+      "fingerprint": "d795b574e528f8b08dbab086d3ccb0148ac587f5dc6dd808eefb2e29266e7805",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/en/projects/arouba-mosque-villas/": {
       "fingerprint": "b11889ea07d3bf3bf5d0d00a1cad426aef2d3680959d2d4b6b1417c49074021a",
@@ -1084,6 +1084,10 @@
     "https://tawodco.com/en/projects/sahafa-villa/": {
       "fingerprint": "451c5e2bc07a15e136e25fb77100d2bf4efb24f1484fe032d49e4eb807106a96",
       "lastmod": "2026-11-07"
+    },
+    "https://tawodco.com/en/projects/sha-restaurant-al-narjis/": {
+      "fingerprint": "f58a2e07b9bac26728584fb30b8e2378ce2b61ac0aa494320ace7a8afc869c87",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/en/projects/uhud-villa/": {
       "fingerprint": "306695199fc6298622ed80513a8669cec4669c6550cb74ff299ffd9260b30d23",
@@ -1114,8 +1118,8 @@
       "lastmod": "2026-10-14"
     },
     "https://tawodco.com/en/services/turnkey/": {
-      "fingerprint": "b37cbcc6621faebad9104cd51a83c95530f74234c05624041fd32b5d556f8d4f",
-      "lastmod": "2026-10-22"
+      "fingerprint": "6575e871c9e3525189d65441e2912db610eb6a7fed29d4062340bc424b6b4dff",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/khobar/": {
       "fingerprint": "1f5cb17d643341b5b308488d4172278596c5267947c417ce28d7b935032620f0",
@@ -1341,6 +1345,10 @@
       "fingerprint": "4cbdec9237bece2478ed1443a074c8584ba72b082500b249d3ba15f8e0af831e",
       "lastmod": "2026-11-07"
     },
+    "https://tawodco.com/project-sha-restaurant-al-narjis-riyadh.html": {
+      "fingerprint": "b2ad983754fc653f36a6e2708e3fb6313ff2cc8e24762e0ced8e21269ba6d52f",
+      "lastmod": "2026-12-07"
+    },
     "https://tawodco.com/project-villa-plaster-ceramic-marble-uhud-riyadh.html": {
       "fingerprint": "97a94ce907d8cfe762d789a5495889afccffe0e80d55ddae84e2c502682dc1b3",
       "lastmod": "2026-11-07"
@@ -1374,26 +1382,26 @@
       "lastmod": "2026-11-03"
     },
     "https://tawodco.com/service-turnkey.html": {
-      "fingerprint": "a54f83bd747e840c9c7fdbf3a70818cc5e6003bd2d913fe5cd8dd1473d76b240",
-      "lastmod": "2026-11-03"
+      "fingerprint": "b715930796fbac73c07c7e3ec0360fa6a5a4dfc820a607d71bcb8dde7018d0a4",
+      "lastmod": "2026-12-07"
     }
   },
   "files": {
     "sitemap.xml": {
-      "fingerprint": "27a3d283c8dddfd013cb0fc42c9ed5efbe2531d0a8251998b777f859984c462b",
-      "lastmod": "2026-11-28"
+      "fingerprint": "85883391f4fb2989a5f1a61efaab45ddc0fefa92871bc316491f0402d1154180",
+      "lastmod": "2026-12-07"
     },
     "sitemap-pages.xml": {
-      "fingerprint": "f66c26ad7c96c5e6e449e978741bc6ef4df2271755127aa77cfdcb11ea229034",
-      "lastmod": "2026-11-28"
+      "fingerprint": "6ad5e01e862beb44c473514618670dea183fa77a773335b8fab95eeef9f0d790",
+      "lastmod": "2026-12-07"
     },
     "sitemap-blog.xml": {
       "fingerprint": "5feaaf16f4102467d72f1767625527f9a73fc12f5f918b7f76aa03f59b4998ef",
       "lastmod": "2026-11-28"
     },
     "sitemap-projects.xml": {
-      "fingerprint": "d7e392f9f112af2a3eb86cd06e69b0eb6563c383346115104d4dc5978fc06886",
-      "lastmod": "2026-11-07"
+      "fingerprint": "4775737d27de927fe58452a30cdc9a258e426cf6c5c17369c44ed8839bc331f0",
+      "lastmod": "2026-12-07"
     },
     "sitemap-maintenance.xml": {
       "fingerprint": "bda7af93b61994288626a01d5838d2200d890c5d24e8783c1461354d04d93d41",
@@ -1412,8 +1420,8 @@
       "lastmod": "2026-11-03"
     },
     "sitemap-turnkey.xml": {
-      "fingerprint": "bf76ca4977d319daab0bd7c579d9a000bab2c67c025996aeea4a9532ebdf103e",
-      "lastmod": "2026-11-04"
+      "fingerprint": "db6a5767d2108cb3fcc3132dba7433b39cda06ef7a943e9e7db592808e1fd4fc",
+      "lastmod": "2026-12-07"
     }
   }
 }

@@ -23,6 +23,13 @@ const profiles = {
     ],
     lesson: 'في مشروع يضم أكثر من مبنى، يبدأ وضوح المسؤولية من تحديد البنود والمواصفات ومواعيد اعتماد المواد، ثم ربطها ببرنامج واحد للفحص والتسليم.',
     lessonLink: ['/blog/turnkey-procurement-responsibilities-riyadh/', 'اقرأ دليل توزيع مسؤوليات التوريد في عقد تسليم المفتاح'],
+    extra: {
+      label: 'مشروع تجاري في الرياض',
+      title: 'مطعم «شا…» في حي النرجس',
+      text: 'نفّذت تعاود مطعمًا بنظام تسليم المفتاح خلال ٤٠ يومًا. شاهد الموقع قبل التنفيذ، ثم أعمال الواجهة وتجهيز المطبخ وصور المطعم عند التسليم.',
+      url: '/project-sha-restaurant-al-narjis-riyadh.html',
+      link: 'شاهد مراحل تنفيذ المطعم',
+    },
     quoteHeading: 'ماذا ترسل لمناقشة مشروع تسليم مفتاح؟',
     quoteText: 'شاركنا الحي، ونوع المبنى، والمساحة التقريبية، والمخططات المتاحة، والمرحلة الحالية ومستوى التشطيب المطلوب. نراجع المدخلات لتحديد نطاق الدراسة والحاجة إلى معاينة.',
     quoteMessage: 'أرغب في مناقشة مشروع تسليم مفتاح في الرياض. الحي: … نوع المبنى: … المساحة: … المرحلة الحالية: … المخططات ومستوى التشطيب المطلوب: …',
@@ -70,7 +77,7 @@ function evidence(profile) {
       <div class="tawod-evidence-gallery">${profile.photos.map(([src, width, height, alt, caption]) => `<figure><a href="${profile.projectUrl}" aria-label="${alt} — عرض دراسة المشروع"><img src="/images/projects/${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${alt}"></a><figcaption>${caption}</figcaption></figure>`).join('')}</div>
     </div>
     <div class="tawod-evidence-insight"><strong>ما الذي تستفيد منه عند تخطيط مشروعك؟</strong><p>${profile.lesson}</p><a class="tawod-evidence-text-link" href="${profile.lessonLink[0]}">${profile.lessonLink[1]} <span aria-hidden="true">←</span></a></div>
-${profile.extra ? `    <div class="tawod-evidence-extra"><div><span class="eyebrow">أعمال مرتبطة بالبناء</span><h3>${profile.extra.title}</h3><p>${profile.extra.text}</p></div><a class="btn btn-outline" href="${profile.extra.url}">${profile.extra.link}</a></div>` : ''}
+${profile.extra ? `    <div class="tawod-evidence-extra"><div><span class="eyebrow">${profile.extra.label || 'أعمال مرتبطة بالبناء'}</span><h3>${profile.extra.title}</h3><p>${profile.extra.text}</p></div><a class="btn btn-outline" href="${profile.extra.url}">${profile.extra.link}</a></div>` : ''}
     <div class="tawod-evidence-brief" id="project-brief"><div><span class="eyebrow">الخطوة التالية</span><h3>${profile.quoteHeading}</h3><p>${profile.quoteText}</p></div><div class="tawod-evidence-actions"><a class="btn btn-whatsapp" href="${whatsapp(profile.quoteMessage)}">${profile.quoteLabel}</a><a class="tawod-evidence-text-link" href="/contact.html?service=${profile.service}#form">أرسل طلب عرض سعر من الموقع <span aria-hidden="true">←</span></a></div></div>
   </div>
 </section>
