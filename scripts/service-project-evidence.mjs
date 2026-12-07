@@ -25,7 +25,7 @@ const profiles = {
     lessonLink: ['/blog/turnkey-procurement-responsibilities-riyadh/', 'اقرأ دليل توزيع مسؤوليات التوريد في عقد تسليم المفتاح'],
     extra: {
       label: 'مشروع تجاري في الرياض',
-      title: 'مطعم «شا…» في حي النرجس',
+      title: 'مطعم شا شاورما في حي النرجس',
       text: 'نفّذت تعاود مطعمًا بنظام تسليم المفتاح خلال ٤٠ يومًا. شاهد الموقع قبل التنفيذ، ثم أعمال الواجهة وتجهيز المطبخ وصور المطعم عند التسليم.',
       url: '/project-sha-restaurant-al-narjis-riyadh.html',
       link: 'شاهد مراحل تنفيذ المطعم',

@@ -82,9 +82,9 @@ const services = [
 ];
 const restaurant = {
   id: 'sha-restaurant', slug: 'sha-restaurant-al-narjis', ar: '/project-sha-restaurant-al-narjis-riyadh.html',
-  name: 'Sha restaurant in Al Narjis', location: 'Al Narjis, Riyadh', duration: '40 days',
+  name: 'Sha Shawarma restaurant in Al Narjis', location: 'Al Narjis, Riyadh', duration: '40 days',
   intro: 'Tawod transformed an existing kiosk in Al Narjis into a drive-through shawarma restaurant. The façade alterations, commercial kitchen fit-out and turnkey handover took 40 days.',
-  photos: [['images/projects/sha-al-narjis/facade-night.webp', 'The illuminated Sha restaurant façade in Al Narjis, Riyadh.']],
+  photos: [['images/projects/sha-al-narjis/facade-night.webp', 'The illuminated Sha Shawarma restaurant façade in Al Narjis, Riyadh.']],
 };
 const projects = [
   restaurant,
@@ -246,13 +246,13 @@ function restaurantPage(p) {
   const viewerSlot = '<!-- RESTAURANT_3D -->';
   const main = localizeArabicMarkup(markup.replace(viewerMarkup, viewerSlot), routes, {
     fragmentBase: '',
-    contactMessage: 'Hello Tawod, I saw your Sha restaurant project in Al Narjis and would like to discuss turnkey delivery for my restaurant.',
+    contactMessage: 'Hello Tawod, I saw your Sha Shawarma restaurant project in Al Narjis and would like to discuss turnkey delivery for my restaurant.',
   }).replace(viewerSlot, renderVilla3D(p.id, 'en')).replace('aria-hidden="true">←', 'aria-hidden="true">→');
   return documentPage({
-    url: projectUrl(p), ar: p.ar, title: 'Sha restaurant turnkey fit-out in Al Narjis, Riyadh',
+    url: projectUrl(p), ar: p.ar, title: 'Sha Shawarma restaurant turnkey fit-out in Al Narjis, Riyadh',
     description: 'See how Tawod turned an existing kiosk into a drive-through restaurant in 40 days, from façade construction to the kitchen fit-out and illuminated signage.',
     main, mainClass: 'sha-case', heroImage: p.photos[0][0],
-    socialImage: 'images/projects/sha-al-narjis/cover.webp', socialAlt: 'Sha restaurant before and after its 40-day turnkey transformation in Al Narjis',
+    socialImage: 'images/projects/sha-al-narjis/cover.webp?v=sha-shawarma', socialAlt: 'Sha Shawarma restaurant before and after its 40-day turnkey transformation in Al Narjis',
     schema: { '@type': 'CreativeWork', name: p.name, description: p.intro, creator: { '@id': organization['@id'] }, image: domain + '/' + p.photos[0][0], locationCreated: { '@type': 'Place', name: p.location } },
   });
 }
