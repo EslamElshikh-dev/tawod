@@ -27,7 +27,7 @@ function translate(text) {
   if (!translations[value]) throw new Error(`English translation required: ${value}`);
   return text.replace(/\S[\s\S]*\S|\S/, escape(translations[value]));
 }
-export function localizeArabicMarkup(markup, routes) {
+export function localizeArabicMarkup(markup, routes, { fragmentBase = '/en/', contactMessage = 'Hello Tawod, I would like to discuss a project. Project type: … Location: … Area: … Current stage: …' } = {}) {
   let skip = false;
   let output = markup.replace(/<!--[\s\S]*?-->|<[^>]*>|[^<]+/g, token => {
     if (/^<!--/.test(token)) return token;
@@ -38,8 +38,8 @@ export function localizeArabicMarkup(markup, routes) {
     let tag = token.replace(/\b(alt|aria-label|placeholder|title)=(["'])([^"']*)\2/gi, (_, name, quote, text) => `${name}=${quote}${translate(text)}${quote}`);
     tag = tag.replace(/\b(src|href|srcset)=(["'])([^"']*)\2/gi, (_, name, quote, value) => {
       if (name.toLowerCase() === 'href') {
-        if (/^https:\/\/wa\.me\//.test(value)) value = 'https://wa.me/966551128884?text=' + encodeURIComponent('Hello Tawod, I would like to discuss a project. Project type: … Location: … Area: … Current stage: …');
-        else if (value.startsWith('#')) value = `/en/${value}`;
+        if (/^https:\/\/wa\.me\//.test(value)) value = 'https://wa.me/966551128884?text=' + encodeURIComponent(contactMessage);
+        else if (value.startsWith('#')) value = `${fragmentBase}${value}`;
         else if (!/^(?:https?:|mailto:|tel:|\/\/)/.test(value)) {
           const local = '/' + value.replace(/^\//, '');
           value = routes.get(local) ?? (local === '/index.html' ? '/en/' : local);
@@ -94,5 +94,9 @@ export function englishInnerTrust(routes) {
 export function englishFaqSchema(markup, url) {
   const plain = text => decode(text.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
   const questions = [...markup.matchAll(/<button\b(?=[^>]*\bclass=["'][^"']*\bfaq-question\b)[^>]*>([\s\S]*?)<\/button>\s*<div\b(?=[^>]*\bclass=["'][^"']*\bfaq-answer\b)[^>]*>([\s\S]*?)<\/div>/gi)];
+  const faqSection = markup.match(/<section\b(?=[^>]*\bid=["']faq["'])[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '';
+  for (const detail of faqSection.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)) {
+    questions.push(detail);
+  }
   return questions.length ? { '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: 'en-SA', mainEntity: questions.map(match => ({ '@type': 'Question', name: plain(match[1]), acceptedAnswer: { '@type': 'Answer', text: plain(match[2]) } })) } : null;
 }

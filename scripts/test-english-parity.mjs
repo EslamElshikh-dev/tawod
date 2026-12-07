@@ -40,13 +40,24 @@ test('English pages keep their language, shared design, paired navigation and re
  }
  assert.match(read('en/index.html'), /data-analytics-form="en_home_quote_request"/);
 });
-test('the English catalogue reuses the Arabic featured-card template and all seven records', () => {
+test('the English catalogue reuses the Arabic featured-card template and every published project', () => {
  const en = main(read('en/projects/index.html'));
  const template = read('lib/legacy-pages.ts').match(/const projectsShowcaseMarkup = `([\s\S]*?)`;/)[1];
  assert.deepEqual(sources(en), sources(template));
- assert.equal((en.match(/data-project=/g) ?? []).length, 7);
+ assert.equal((en.match(/data-project=/g) ?? []).length, englishPairs.filter(pair => pair.ar.startsWith('/project-')).length);
+ assert.match(en, /href="\/en\/projects\/sha-restaurant-al-narjis\/"/);
  assert.equal((en.match(/tawod-project-card-featured/g) ?? []).length, 1);
  assert.match(en, /29,122 m²/);
+});
+test('restaurant stage links stay on the English case study and the enquiry opens the English form', () => {
+ const en = main(read('en/projects/sha-restaurant-al-narjis/index.html'));
+ for (const id of ['transformation', 'stages', 'existing', 'construction', 'kitchen', 'handover']) {
+  assert.ok(en.includes(`href="#${id}"`), id);
+  assert.ok(en.includes(`id="${id}"`), id);
+ }
+ assert.match(en, /href="\/en\/contact\/\?service=turnkey#form"/);
+ const photos = html => sources(html).filter(src => src.startsWith('images/projects/sha-al-narjis/'));
+ assert.deepEqual(photos(en), photos(main(read('project-sha-restaurant-al-narjis-riyadh.html'))));
 });
 test('new Arabic copy requires a reviewed translation while backend field names remain intact', () => {
  assert.throws(() => localizeArabicMarkup('<p>نص جديد يحتاج ترجمة</p>', new Map()), /English translation required/);
