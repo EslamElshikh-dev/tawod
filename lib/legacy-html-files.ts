@@ -630,7 +630,7 @@ export const legacyHtmlHashes = {
   "en/projects/index.html": "50ee0b01da1ee611d2e0acb0428b4131b2d19ae7d858fe95f384e4bd5edb00c5",
   "en/projects/king-salman-park-tanks/index.html": "b6660b20d32b9e9a1b3190136aaf8e3647a3b6ce05d108db5bd37f612822f7fa",
   "en/projects/sahafa-villa/index.html": "8f991824cd3322e461008f528852aa9dbb03c817ddd6250a9e38ddd14ebf4719",
-  "en/projects/sha-restaurant-al-narjis/index.html": "d1bafa69565c37188d0030eec3359bd24660aa8f5b2a30e5d2e82c3d9c2dcb1b",
+  "en/projects/sha-restaurant-al-narjis/index.html": "6ee17f6f82e93dd96bdeb2cbb7bfae2ef5962bd2e5c23bb89a48d1dcaf6024bd",
   "en/projects/uhud-villa/index.html": "ad4a8d2b608d1137e59dc573b65ab7f544e38147c03974d8bb7cc9fff5af92d6",
   "en/projects/wadi-villa/index.html": "08cac4379a730de4cbacc9796669af7935853a00a69e7d5b392863191cae8c8b",
   "en/services/construction/index.html": "67d83a8a3a42b02a7b07c1fe4b7880c39aafade7e3a0d3fd9eab5e0105a3e449",
