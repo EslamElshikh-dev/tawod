@@ -2,7 +2,7 @@
   "version": 1,
   "pages": {
     "https://tawodco.com/": {
-      "fingerprint": "da8028182ce8872a4e08bdea05167e26e4580c01ccb33b2dcb6410ef84ff0858",
+      "fingerprint": "8b4efe055d5d6f39334766ea6492bdfc32649235aecce64a8fd05e99563ae4ef",
       "lastmod": "2026-12-07"
     },
     "https://tawodco.com/about.html": {
@@ -10,8 +10,8 @@
       "lastmod": "2026-11-03"
     },
     "https://tawodco.com/blog/": {
-      "fingerprint": "a38f0b332f0ec08a6870ce760fa9b619573ba185afc41f4b52626f39c786053d",
-      "lastmod": "2026-11-28"
+      "fingerprint": "b3a835756752b4f353ffb1a815448190e5dfead53826ed413dd0828fd562915f",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/best-bone-construction-company-formwork-safety-riyadh/": {
       "fingerprint": "ef06675da5e0f1ae9a78ffde51f543582a27aaec99bb76d980808c60391fea8e",
@@ -301,6 +301,14 @@
       "fingerprint": "25a843cf9a7d925831c7ec7d2f89b5717a7a7ba2243874d7c9fce6a1675c4bd3",
       "lastmod": "2026-11-28"
     },
+    "https://tawodco.com/blog/construction-general-contracting-decision-deadlines/": {
+      "fingerprint": "849a4b64f25cea2e67b5a021105b6463cf3fe5f0063e51dcd5a408d02b3845bc",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-general-contractor-material-traceability/": {
+      "fingerprint": "88c29d17112888bff66b9bb52f3b33c307531461c6ac7a02b0774662baf58ad0",
+      "lastmod": "2026-12-07"
+    },
     "https://tawodco.com/blog/construction-general-contractor-resource-coverage/": {
       "fingerprint": "f6afdf0a1217494966fd0590b6c607d7a86841e7c2fe18b880142729b5e5aa73",
       "lastmod": "2026-11-28"
@@ -325,9 +333,41 @@
       "fingerprint": "66972201c501d95a59ee2649ac54929555a8c8440ddea019d6d79cb47ae623cb",
       "lastmod": "2026-11-28"
     },
+    "https://tawodco.com/blog/construction-riyadh-concrete-opening-register/": {
+      "fingerprint": "8b7fae42dfd7f196b20e54d284e1d86eed48aa15074496959cf0c2b20470b1b3",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-handover-photo-map/": {
+      "fingerprint": "ecc9c674144b1af5ca88acb84dc9a1879cb3cd27bfb8f5e969efecedfeda2ebc",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-home-acoustic-brief/": {
+      "fingerprint": "81384685eebde7656de18d7c28f3d0507c4bc4810109581d2612e9c7a1e7de29",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-laundry-room-workflow/": {
+      "fingerprint": "48ccbf94809585d83fdc773ba6fe39015aea7a5271a364182642650bdedb19fd",
+      "lastmod": "2026-12-07"
+    },
     "https://tawodco.com/blog/construction-riyadh-long-lead-schedule/": {
       "fingerprint": "6f3e4dce64198c5b0a6afe3763a967f43d42cbba96c33501a19e35fd59018b54",
       "lastmod": "2026-11-28"
+    },
+    "https://tawodco.com/blog/construction-riyadh-roof-services-zoning/": {
+      "fingerprint": "7db8835790c3ad1dbaa52a850b7b944153dbf4700b7681985adea429583b6130",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-shopfront-readiness/": {
+      "fingerprint": "2e125f97feabd7d658969350a2dc0562b4a018b45141d221aa9aacf849c58387",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-site-waste-sequence/": {
+      "fingerprint": "158c89207fcd5c1d0597e48d5da3c980eeeb5ab60a952d9158cff094b17fec44",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/construction-riyadh-stair-finishes-interface/": {
+      "fingerprint": "e2c4461f5aa89098180560445e8e438b05ef865ca7a3981bb47c0ed927933ea9",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/construction-riyadh-structural-system-brief/": {
       "fingerprint": "b4328e1d4cde76d2de88d7758e107c5acbe6c067a705c27a91c2695fa4908f96",
@@ -570,76 +610,80 @@
       "lastmod": "2026-11-28"
     },
     "https://tawodco.com/blog/page/10/": {
-      "fingerprint": "886dfae358beb0368e60185d3119bbcfa258d2b3c0bf2ceedafadc9e983bc494",
-      "lastmod": "2026-11-28"
+      "fingerprint": "92a0882eb875564b2cd113b0b088318001fa71070ce8abba0f49c072ae5a42ee",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/11/": {
-      "fingerprint": "10872019ff1e1643ad2491fe546b413a7549266fd9939c84c0a6f0abdb739dbf",
-      "lastmod": "2026-11-28"
+      "fingerprint": "890aa43b5d02fef197f00c8986a9153c02757c68e047152bd785c8f94a933c37",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/12/": {
-      "fingerprint": "d3c179453d1ea20728e3ba2d68b89dd4b4b8ead819ccd879708980b3c3f8b54e",
-      "lastmod": "2026-11-28"
+      "fingerprint": "73559b0b18e6497a5aea065dfc78bed97a41770c6ef7d9769569c7981548bb8e",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/13/": {
-      "fingerprint": "86b97627f05ffd99245af2b2c9ddfd5e748a1a24e3ca787acb3b499185bc8aab",
-      "lastmod": "2026-11-28"
+      "fingerprint": "943ea9e3ef97fd09ab557d6f29f4717c7f1659770e7cc380d13185a9dce52172",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/14/": {
-      "fingerprint": "5f025750b6e947d5a84a8e3df6a5858d92e08887669f774d468d52d8c6a57b50",
-      "lastmod": "2026-11-28"
+      "fingerprint": "80a01271dd97481128a4f2a600652bf9b9551bb5731a17c4587e702c94099068",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/15/": {
-      "fingerprint": "55b22225232c24597d1991f3c219a40996e97599961fc221534e69e66c88a0dd",
-      "lastmod": "2026-11-28"
+      "fingerprint": "8f89bf30deb16fd6f25ce4db7be0bb78e552726bb01a343aac76473c468e8bac",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/16/": {
-      "fingerprint": "49463048e98fb913a7b140c596875d3314fe4b886cc2004fc280589c16de67ae",
-      "lastmod": "2026-11-28"
+      "fingerprint": "3bcc9d8c9346ba18b83eb648a57a255028a9a7ea7f35723c9aaf6299b254c182",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/17/": {
-      "fingerprint": "9c0114f7b342d71f6cb953027c2a1912741808b1c5aa0f4d495bf7a40823b572",
-      "lastmod": "2026-11-28"
+      "fingerprint": "d9dff2d0b3a0a7e80ea3754263cfb3c904b8dc065f142dcd8f27fd1953143c55",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/18/": {
-      "fingerprint": "ec35379fcf71ae920ad043c167a7f3f48f53f732ffc4cbdc9de64b43009a0e3b",
-      "lastmod": "2026-11-28"
+      "fingerprint": "9bb5180fc6bd56e82a8c4c4fdb1ad501fb75bc846e01bf80e1a5942f8343fa15",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/19/": {
-      "fingerprint": "267df56fb9380f779df9fcd2b404f272b905b286f4fcf0eb4c0abc413f6f2e43",
-      "lastmod": "2026-10-15"
+      "fingerprint": "9aac06947d593dcf3c9cbcf89620fdd0ea5e45b4b2eae52333f6accfed3fbaec",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/2/": {
-      "fingerprint": "c0b984ede772519f64282b6ec7369883e1776b048f7d2567952204facdc011f0",
-      "lastmod": "2026-11-28"
+      "fingerprint": "5105f1943f50a406e6b820a11c93afe39be22b0aa617faac018497d523094114",
+      "lastmod": "2026-12-07"
+    },
+    "https://tawodco.com/blog/page/20/": {
+      "fingerprint": "9c57de8e3237ba4c1ebbec84bf98e40d97ddf4ac7d216bbd704c93e3d23aa77c",
+      "lastmod": "2026-10-15"
     },
     "https://tawodco.com/blog/page/3/": {
-      "fingerprint": "1bc17650b9f1f4b883416c7bd791f75440c939649c2ce0d8c0fe0f48a978c6a1",
-      "lastmod": "2026-11-28"
+      "fingerprint": "b6f2f2cb5685246a7cd96d8c7c4b3943d1cb85d3f94bc1ede26c050ce479545d",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/4/": {
-      "fingerprint": "1e49984fdb29066c001856aeb7cd6fdd975e5521e29607332ba5d6a69b06639d",
-      "lastmod": "2026-11-28"
+      "fingerprint": "b4f802fc9e3dbd98eb06c9a4085cbf46630ce13eefe8b1babe878622c7f64a30",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/5/": {
-      "fingerprint": "4802fc3c368fffc76eaee71399049d6471a409ed3607629c907a2ad139929851",
-      "lastmod": "2026-11-28"
+      "fingerprint": "3ee55b68f7863a8c06e05d6d7972c33fbaaa21335bd3963b0b27869737bdbc7c",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/6/": {
-      "fingerprint": "2202631121f2be728c7aa245830c832361a4e7226abbac86b6316ddf358e6af9",
-      "lastmod": "2026-11-28"
+      "fingerprint": "711e8a0fbd66e82a5ca6a948c6c7fdc6b9c85027be1daa0fe123b7dd29e955e0",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/7/": {
-      "fingerprint": "c057726793bae592f267d064ffc86915852e6de6ffaf38a5a175fbced891a782",
-      "lastmod": "2026-11-28"
+      "fingerprint": "2ee84bdd350d6654019507408683bbd5404b8a8d3417c8f169addfba81049bd0",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/8/": {
-      "fingerprint": "9e95c25412190b64ed5e8e2952e6542d34455ac4f472c919bf86e00324296269",
-      "lastmod": "2026-11-28"
+      "fingerprint": "7cdbd15c053bdb7d05762a403b19ad1678900082567b8ccc85c49357358c5adc",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/page/9/": {
-      "fingerprint": "617e799ac953f77c5ee8ceb6cd2195d10bc013798e947a67b2ef3cea25905d2a",
-      "lastmod": "2026-11-28"
+      "fingerprint": "23c2313dede5ed061a60e820a188b9f25c23569394741f2e7253e12230787259",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/plumbing-installation-riyadh/": {
       "fingerprint": "5e7384eae28cd65f91962b7d012fbd091b1c9fb405e087c54527d6f90d0c8755",
@@ -750,8 +794,8 @@
       "lastmod": "2026-11-26"
     },
     "https://tawodco.com/blog/topics/general-contracting/": {
-      "fingerprint": "062dc3db13fe575207c04f5ef90b6e916b3284df045c293694160eba9db7ca7c",
-      "lastmod": "2026-11-28"
+      "fingerprint": "6467cd6feb5975fbdca0dafa7421732f31460dcbc55ab761690503c60d3fbd6e",
+      "lastmod": "2026-12-07"
     },
     "https://tawodco.com/blog/topics/mep/": {
       "fingerprint": "c2150c3095b7e399ccd44856e04c5ed2eb73453f6769c832047b0919920dff63",
@@ -1050,7 +1094,7 @@
       "lastmod": "2026-11-04"
     },
     "https://tawodco.com/en/": {
-      "fingerprint": "87d39c0c2cc703a509f332398a48c825bf164c4d20958a94737cd8f3f4cc655d",
+      "fingerprint": "b922327919440fdd9183f1ca82cad728ccdd4ebbefbe877697c025ccedbe6b8f",
       "lastmod": "2026-12-07"
     },
     "https://tawodco.com/en/about/": {
@@ -1388,16 +1432,16 @@
   },
   "files": {
     "sitemap.xml": {
-      "fingerprint": "85883391f4fb2989a5f1a61efaab45ddc0fefa92871bc316491f0402d1154180",
+      "fingerprint": "8a45624ee63bc6ece90d31c1440e0b603b4c5fb182627660d5a8f33a5cf0e52a",
       "lastmod": "2026-12-07"
     },
     "sitemap-pages.xml": {
-      "fingerprint": "6ad5e01e862beb44c473514618670dea183fa77a773335b8fab95eeef9f0d790",
+      "fingerprint": "005c101902c8bf6598bde51267333d21f146f213d3625f6ffbcc8181fe1f43d1",
       "lastmod": "2026-12-07"
     },
     "sitemap-blog.xml": {
-      "fingerprint": "5feaaf16f4102467d72f1767625527f9a73fc12f5f918b7f76aa03f59b4998ef",
-      "lastmod": "2026-11-28"
+      "fingerprint": "a2d182edde6e940da0d65addb2a05f8fc5302e759a973189ce2764710a8dbb8f",
+      "lastmod": "2026-12-07"
     },
     "sitemap-projects.xml": {
       "fingerprint": "4775737d27de927fe58452a30cdc9a258e426cf6c5c17369c44ed8839bc331f0",
