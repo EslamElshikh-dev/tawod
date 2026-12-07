@@ -1,4 +1,4 @@
-import { renderVilla3D } from './villa-experience.mjs';
+import { renderVilla3D, viewerMarkup } from './villa-experience.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -216,6 +216,7 @@ export const englishPairs = [
 const fileFor = url => url === '/' ? 'index.html' : url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1);
 const alternates = (ar, en) => `<link rel='alternate' hreflang='ar-SA' href='${domain + ar}'>\n<link rel='alternate' hreflang='en-SA' href='${domain + en}'>\n<link rel='alternate' hreflang='x-default' href='${domain + ar}'>`;
 const englishRoutes = new Map(englishPairs.map(pair => [pair.ar, pair.en]));
+englishRoutes.set(restaurant.ar + '#project-3d', projectUrl(restaurant) + '#project-3d');
 const header = (ar, url) => `<a class="skip-link" href="#main">Skip to content</a><header class="header en-header" id="header"><div class="container"><a class="logo" href="/en/" aria-label="Tawod — English home"><span class="contracting-logo-art"><img class="logo-img" src="/images/logo/tawod-logo-180.webp" width="180" height="80" alt="Tawod"></span><span class="contracting-brand-copy">General<br>Contracting</span></a><nav class="en-nav" id="en-nav" aria-label="Main navigation"><ul class="nav-links"><li><a class="${url === '/en/' ? 'active' : ''}" href="/en/">Home</a></li><li class="nav-services-item"><a class="${url.startsWith('/en/services/') ? 'active' : ''}" href="/en/#services">Services</a><button class="nav-services-toggle" id="en-services-toggle" type="button" aria-label="Show services" aria-controls="en-services-list" aria-expanded="false">${englishIcon('chevron-down')}</button><ul class="nav-services-dropdown" id="en-services-list">${services.map((service, i) => `<li><a class="nav-service-link" href="${serviceUrl(service)}"><span class="nav-service-number">0${i + 1}</span><span class="nav-service-copy"><strong>${service.name}</strong></span></a></li>`).join('')}</ul></li><li><a class="${url.startsWith('/en/projects/') ? 'active' : ''}" href="/en/projects/">Projects</a></li><li><a class="${url === '/en/about/' ? 'active' : ''}" href="/en/about/">About</a></li><li><a href="/blog/" lang="ar" aria-label="Blog articles in Arabic">Blog</a></li><li><a class="${url === '/en/contact/' ? 'active' : ''}" href="${url === '/en/' ? '/en/#contact' : '/en/contact/'}">Contact</a></li></ul></nav><div class="header-actions en-actions"><div class="lang-switch" aria-label="Select language"><a href="${ar}" lang="ar" hreflang="ar-SA">AR</a><span aria-hidden="true">/</span><a class="active" href="${url}" lang="en" hreflang="en-SA" aria-current="page">EN</a></div><a class="btn btn-outline-white" href="${url === '/en/' ? '/en/#contact' : '/en/contact/'}">Request a quote</a><button class="en-menu mobile-menu-btn" id="en-menu-toggle" type="button" aria-label="Open navigation" aria-controls="en-nav" aria-expanded="false">${englishIcon('bars')}</button></div></div></header>`;
 const footer = () => englishSharedFooter(englishRoutes, riyadh);
 const organization = companySchema({ name: 'Tawod General Contracting Company', areaServed: { '@type': 'City', name: 'Riyadh' } });
@@ -242,10 +243,11 @@ function restaurantPage(p) {
   const markup = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1];
   const routes = new Map(englishRoutes);
   routes.set('/contact.html?service=turnkey#form', '/en/contact/?service=turnkey#form');
-  const main = localizeArabicMarkup(markup, routes, {
+  const viewerSlot = '<!-- RESTAURANT_3D -->';
+  const main = localizeArabicMarkup(markup.replace(viewerMarkup, viewerSlot), routes, {
     fragmentBase: '',
     contactMessage: 'Hello Tawod, I saw your Sha restaurant project in Al Narjis and would like to discuss turnkey delivery for my restaurant.',
-  }).replace('aria-hidden="true">←', 'aria-hidden="true">→');
+  }).replace(viewerSlot, renderVilla3D(p.id, 'en')).replace('aria-hidden="true">←', 'aria-hidden="true">→');
   return documentPage({
     url: projectUrl(p), ar: p.ar, title: 'Sha restaurant turnkey fit-out in Al Narjis, Riyadh',
     description: 'See how Tawod turned an existing kiosk into a drive-through restaurant in 40 days, from façade construction to the kitchen fit-out and illuminated signage.',

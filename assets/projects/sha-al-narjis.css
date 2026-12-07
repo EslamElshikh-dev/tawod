@@ -66,6 +66,9 @@
   .sha-stage { grid-template-columns: 1fr; }
   .sha-case .sha-stage-copy p { max-width: 65ch; }
 }
+@media (max-width: 767px) {
+  .tawod-contracting .sha-case .villa-3d-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 650px) {
   .sha-hero { padding-top: 104px; }
   .sha-lead { grid-template-columns: 1fr; gap: 24px; }

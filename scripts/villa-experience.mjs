@@ -14,6 +14,35 @@ export const projectExperiences = {
   entrance: { photo: 'wadi-villa-construction-finishing', width: 1152, height: 1536, ar: [['entrance','المدخل الكلاسيكي','اقترب من الأعمدة والباب والدرج والإنارة.'],['columns','الشرفة والتفاصيل','تأمل الشرفة والمنحنيات وتفاصيل الواجهة.'],['garden','الحوش والمحيط','استكشف تصور التنسيق الخارجي والجلسة الخلفية.']], en: [['entrance','Classical entrance','Explore the columns, doorway, steps and lighting.'],['columns','Balcony and details','Look around the curved balcony and facade details.'],['garden','Courtyard and grounds','Explore the illustrative landscape and rear terrace.']] },
 };
 Object.assign(projectExperiences, {
+  'sha-restaurant': {
+    file: 'project-sha-restaurant-al-narjis-riyadh.html', photo: 'sha-al-narjis/facade-night', width: 1050, height: 1400,
+    modes: [
+      ['exterior', 'عند التسليم', 'At handover'],
+      ['before', 'قبل التنفيذ', 'Before construction'],
+      ['construction', 'أعمال الواجهة', 'Façade works'],
+      ['kitchen', 'داخل المطبخ', 'Inside the kitchen'],
+    ],
+    references: {
+      exterior: '/images/projects/sha-al-narjis/facade-night.webp',
+      before: '/images/projects/sha-al-narjis/before-exterior.webp',
+      construction: '/images/projects/sha-al-narjis/construction-facade.webp',
+      kitchen: '/images/projects/sha-al-narjis/kitchen-ventilation.webp',
+    },
+    titles: {
+      ar: ['مطعم «شا…» ثلاثي الأبعاد', 'شاهد كيف تغيّرت الواجهة من الكشك الأسود إلى المطعم المضاء، ثم استكشف تجهيزات المطبخ. بُني هذا التصوّر التقريبي من صور الموقع.', 'جولة حول المطعم', 'ابدأ من الواجهة عند التسليم، أو اختر مرحلة لمقارنتها بصورتها من الموقع.', 'استكشف مراحل المشروع'],
+      en: ['Sha restaurant in 3D', 'Trace the change from the black kiosk to the illuminated restaurant, then explore the kitchen fit-out. This illustrative model is based on site photographs.', 'Take a tour of the restaurant', 'Start with the finished façade or choose a stage to compare it with its site photograph.', 'Explore the project stages'],
+    },
+    ar: [
+      ['service', 'نافذة تسليم الطلبات', 'اقترب من نافذة الخدمة وشاهد موقعها في الواجهة.'],
+      ['ladder', 'السلم الخارجي', 'انتقل إلى جانب المطعم حيث يمتد السلم بمحاذاة الجدار.'],
+      ['hood', 'القلاية وشفاط المطبخ', 'انظر داخل المطبخ إلى القلاية وغطاء الشفط فوقها.'],
+    ],
+    en: [
+      ['service', 'Service window', 'Look closely at the service window and its position on the façade.'],
+      ['ladder', 'Exterior ladder', 'Move to the side of the restaurant to see the ladder along the wall.'],
+      ['hood', 'Fryer and extraction hood', 'Look inside the kitchen at the fryer and the hood above it.'],
+    ],
+  },
   faisaliah: { file: 'project-faisaliah-villa-facades-finishing.html', photo: 'faisaliah-villa-facades-finishing-01-v3', width: 1152, height: 1536, summary: ['حي الفيصلية · الرياض', '900 م²', 'شهران'],
     ar: [['facade','الواجهة والقوس','اقترب من الإطار المركزي والقوس وتفاصيل الواجهة.'],['cornice','الكرانيش والخطوط','شاهد طبقات الكورنيش وتناسق التشطيبات الخارجية.'],['living','المساحات الداخلية','اكشف الدور الأرضي واستكشف الجلسات والخدمات.']],
     en: [['facade','Façade and arch','Explore the central frame, blind arch and façade details.'],['cornice','Cornices and profiles','Look around the layered cornice and exterior finishes.'],['living','Interior spaces','Open the ground floor to explore seating and service spaces.']] },
@@ -39,11 +68,12 @@ Object.assign(projectExperiences, {
 projectExperiences.arouba.references={exterior:'/images/projects/arouba-mosque-villas-01.webp',plaster:'/images/projects/arouba-mosque-villas-02.webp',structure:'/images/projects/arouba-mosque-villas-01.webp'};
 projectExperiences.warehouses.references={exterior:'/images/projects/modon-eight-warehouses-02-v3.webp',structure:'/images/projects/modon-eight-warehouses-02-v3.webp',foundations:'/images/projects/modon-eight-warehouses-01-v4.webp'};
 const info = projectExperiences;
-const names={interior:['فيلا الصحافة','Al Sahafa villa'],entrance:['فيلا الوادي','Al Wadi villa'],faisaliah:['فيلا الفيصلية','Al Faisaliah villa'],uhud:['فيلا أحد','Uhud villa'],arouba:['مشروع العروبة','Al Arouba complex'],warehouses:['المستودعات الثمانية','Eight warehouses'],tanks:['خزانات حديقة الملك سلمان','King Salman Park tanks']};
+const names={'sha-restaurant':['مطعم «شا…»','Sha restaurant'],interior:['فيلا الصحافة','Al Sahafa villa'],entrance:['فيلا الوادي','Al Wadi villa'],faisaliah:['فيلا الفيصلية','Al Faisaliah villa'],uhud:['فيلا أحد','Uhud villa'],arouba:['مشروع العروبة','Al Arouba complex'],warehouses:['المستودعات الثمانية','Eight warehouses'],tanks:['خزانات حديقة الملك سلمان','King Salman Park tanks']};
 for (const data of Object.values(info)) {
   data.file ||= `project-${data.photo}.html`;
   data.poster = `/images/projects/${data.photo}${['sahafa-villa-renovation-finishing','wadi-villa-construction-finishing'].includes(data.photo) ? '-768' : ''}.webp`;
 }
+export const viewerMarkup = /<!-- TAWOD_VILLA_3D_START -->[\s\S]*?<!-- TAWOD_VILLA_3D_END -->/;
 export function renderVilla3D(variant, lang = 'ar') {
   const data = info[variant]; if (!data) throw new Error('Unknown villa section');
   const en = lang === 'en';
@@ -87,6 +117,12 @@ export function renderVilla3D(variant, lang = 'ar') {
 export function buildArabicVillaExperience() {
   for (const [variant, data] of Object.entries(info)) {
     const file = data.file;
+    if (variant === 'sha-restaurant') {
+      const html = fs.readFileSync(file, 'utf8');
+      if (!viewerMarkup.test(html)) throw new Error(`Missing 3D section in ${file}`);
+      fs.writeFileSync(file, html.replace(viewerMarkup, renderVilla3D(variant)));
+      continue;
+    }
     if (!fs.existsSync(file) && variant === 'faisaliah') fs.writeFileSync(file, Array.from({length:5}, (_,i)=>fs.readFileSync(`assets/project-pages/faisaliah-villa.part0${i}.html`,'utf8')).join(''));
     if (data.summary) { fs.writeFileSync(file, enhanceArabicProject(fs.readFileSync(file, 'utf8'), variant)); continue; }
     let html = fs.readFileSync(file, 'utf8');
@@ -104,8 +140,7 @@ export function buildArabicVillaExperience() {
     }
     const block = renderVilla3D(variant);
     if(variant==='warehouses')html=html.replace(/<figure class="tawod-case-image villa-hero-photo" id="project-photo">[\s\S]*?<\/figure>/,figure=>figure.replace(/alt="[^"]*"/,'alt="تجهيز وعزل القواعد الخرسانية لمشروع المستودعات الثمانية في المدينة الصناعية الثانية بالرياض"').replace(/<figcaption>[^<]*<\/figcaption>/,'<figcaption>تجهيز وعزل القواعد الخرسانية للمستودعات الثمانية</figcaption>'));
-  const marker = /<!-- TAWOD_VILLA_3D_START -->[\s\S]*?<!-- TAWOD_VILLA_3D_END -->/;
-    if (marker.test(html)) html = html.replace(marker, block);
+    if (viewerMarkup.test(html)) html = html.replace(viewerMarkup, block);
     else html = html.replace(/(<section class="section-padding bg-light" aria-labelledby="project-facts">)/, `${block}$1`);
     if (!html.includes('src="/assets/js/tawod-villa-viewer.js')) html = html.replace('</body>', '<script src="/assets/js/tawod-villa-viewer.js" defer></script></body>');
     fs.writeFileSync(file, html);
@@ -161,9 +196,8 @@ export function enhanceArabicProject(source, variant) {
     if (last[0] === '#project-scope') html = html.replace(/(<section\b[^>]*>)(\s*<div class="container">\s*<div class="tawod-case-section-intro">)/, '<section class="section-padding" id="project-scope">$2');
   }
   if(variant==='warehouses')html=html.replace(/<figure class="tawod-case-image villa-hero-photo" id="project-photo">[\s\S]*?<\/figure>/,figure=>figure.replace(/alt="[^"]*"/,'alt="تجهيز وعزل القواعد الخرسانية لمشروع المستودعات الثمانية في المدينة الصناعية الثانية بالرياض"').replace(/<figcaption>[^<]*<\/figcaption>/,'<figcaption>تجهيز وعزل القواعد الخرسانية للمستودعات الثمانية</figcaption>'));
-  const marker = /<!-- TAWOD_VILLA_3D_START -->[\s\S]*?<!-- TAWOD_VILLA_3D_END -->/;
   const block = renderVilla3D(variant);
-  html = marker.test(html) ? html.replace(marker, block) : html.replace(/(<section\b[^>]*id="project-facts"[^>]*>)/, `${block}$1`);
+  html = viewerMarkup.test(html) ? html.replace(viewerMarkup, block) : html.replace(/(<section\b[^>]*id="project-facts"[^>]*>)/, `${block}$1`);
   if (!html.includes('data-villa-viewer')) throw new Error(`Could not insert viewer in ${data.file}`);
   if (!html.includes('tawod-project-case.css')) html = html.replace('</head>', '<link href="assets/css/tawod-project-case.css?v=20260827-1" rel="stylesheet"></head>');
   if (!html.includes('src="/assets/js/tawod-villa-viewer.js')) html = html.replace('</body>', '<script src="/assets/js/tawod-villa-viewer.js" defer></script></body>');

@@ -48,7 +48,7 @@ for(const [key,profile] of profiles) {
   const projectSheets = profile.cssFiles.filter(file => file.startsWith('assets/projects/'));
   const projectStyles = projectSheets.map(file => readCss(file, seen)).join('\n');
   const layout=compileContractingCss(legacySheets.map(f=>readCss(f,seen)).join('\n'),vocabulary,'legacy-layout.css',true).toString();
-  const villaStyles=profile.html.includes('class="tawod-villa-case"')?'\n'+villaCaseCss:'';
+  const villaStyles=profile.html.includes('data-villa-viewer')?'\n'+villaCaseCss:'';
   const bytes=compileContractingCss(layout+'\n'+modern+villaStyles+(profile.isArticle?'\n'+readerCss:'')+'\n'+projectStyles,vocabulary,'contracting.css');
   // Immutable URLs describe their bytes, not just their input profile.
   const name=`tawod-contracting-${createHash('sha256').update(bytes).digest('hex').slice(0,10)}.css`;
