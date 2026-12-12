@@ -2,13 +2,13 @@ import type {Language} from "../lib/site";
 import {detailCopy} from "../lib/details";
 import {Icon} from "./Icon";
 
-export function Coverage({lang}:{lang:Language}) {
+export function Coverage({lang,compact=false}:{lang:Language;compact?:boolean}) {
  const d=detailCopy[lang].coverage;
- return <section className="section coverage-section" id="property-details"><div className="container">
+ return <section className={`section coverage-section ${compact?"is-compact":""}`} id="property-details"><div className="container">
   <div className="detail-heading"><div><span className="eyebrow"><i/>{d.label}</span><h2>{d.title}</h2></div><p>{d.intro}</p></div>
-  <div className="coverage-grid">{d.items.map((item,i)=><article className="coverage-card" key={item.title}>
+  <div className="coverage-grid">{d.items.map((item,i)=><article className="coverage-card" key={item.title} id={"service-"+item.id}>
    <div className="coverage-card-top"><span className="icon-surface"><Icon name={item.icon}/></span><span aria-hidden="true">0{i+1}</span></div>
-   <h3>{item.title}</h3><p>{item.text}</p><span className="coverage-tag"><i aria-hidden="true"/>{item.tag}</span>
+   <h3>{item.title}</h3><p>{compact?item.summary:item.text}</p><span className="coverage-tag"><i aria-hidden="true"/>{item.tag}</span>
   </article>)}</div>
   <p className="scope-note"><Icon name="shield"/>{d.note}</p>
  </div></section>;

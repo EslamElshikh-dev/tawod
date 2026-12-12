@@ -27,6 +27,12 @@ The property scene and report are labelled illustrative. No client contracts, ca
 
 The established Tawod contact number and brand assets were used; re-confirm any dedicated sales routing before the campaign launches. The approved service scope covers marketing and leasing, tenancy agreements and renewals, rent collection follow-up, tenant care and handovers, operations, maintenance and owner reporting. The management contract defines authority, collection arrangements, fees and extra costs. No accreditation, fixed commission, guaranteed occupancy or rental return is claimed. The website remains a marketing/enquiry site; it does not take rent payments or provide an owner portal.
 
+## Typography and property scene
+
+Arabic headings use Alexandria; Arabic body text uses Noto Sans Arabic; English uses Inter. All fonts are served locally, with their notices in `licenses/`. The Arabic body font is subsetted and its width is fixed to limit download size. Text sizes, spacing and navigation adapt to mobile, tablet and desktop layouts.
+
+The original isometric SVG building uses CSS perspective, a slow float, subtle mouse tilt and service connectors. Six keyboard-accessible service points link to their corresponding scope sections. A shared panel reserves the tallest service summary's natural height to avoid layout jumps. The pause control stops motion and automatic selection; manual selection stops automatic cycling. Automatic selection also pauses during hover or keyboard focus. Motion stops offscreen or in a hidden tab, and `prefers-reduced-motion` disables animation and automatic selection. No WebGL, third-party scene library or external font request is required.
+
 ## Publication
 
 The approved production hostname is `fm.tawodco.com`, attached only to the independent `tawod-properties` project. Production uses `SITE_URL=https://fm.tawodco.com` and `SITE_INDEXABLE=true`; other environments remain non-indexable by default. Vercel hostnames also receive an `X-Robots-Tag: noindex, nofollow` header to keep the temporary URL out of search. Run the build and tests with the same `SITE_INDEXABLE` value. Public availability on the custom hostname depends on its external DNS record. Advertising is a separate launch step.

@@ -9,37 +9,55 @@ export const detailCopy = {
           "icon": "home",
           "title": "تسويق وتأجير الوحدات",
           "text": "مراجعة الوحدات الشاغرة، وتجهيز بيانات العرض والتسويق المتفق عليه، وتنسيق المعاينات ومتابعة المهتمين وإجراءات التأجير.",
-          "tag": "من الشاغر إلى متابعة التأجير"
+          "tag": "من الشاغر إلى متابعة التأجير",
+          "id": "leasing",
+          "shortTitle": "التأجير",
+          "summary": "تسويق الوحدات الشاغرة، وتنسيق المعاينات ومتابعة إجراءات التأجير."
         },
         {
           "icon": "calendar",
           "title": "العقود والتجديد",
           "text": "تنظيم بيانات عقود الإيجار ومددها ودفعاتها، ومتابعة التجديد والانتهاء وإجراءات العقود الإلكترونية ضمن التفويض والصلاحيات المعتمدة.",
-          "tag": "مواعيد ومسؤوليات موثقة"
+          "tag": "مواعيد ومسؤوليات موثقة",
+          "id": "agreements",
+          "shortTitle": "العقود",
+          "summary": "متابعة عقود الإيجار والدفعات والتجديد والاستلام والتسليم وفق التفويض."
         },
         {
           "icon": "report",
           "title": "متابعة الإيجارات والتحصيل",
           "text": "تحديد الاستحقاقات، ومتابعة حالة السداد والمتأخرات والتذكيرات، وإعداد ملخص يوضح للمالك المستحق والمحصّل وما يحتاج متابعة.",
-          "tag": "حركة إيجارات يمكن مراجعتها"
+          "tag": "حركة إيجارات يمكن مراجعتها",
+          "id": "rent",
+          "shortTitle": "التحصيل",
+          "summary": "متابعة المستحق والمحصّل والمتأخر، والتذكيرات وحركة الإيجارات."
         },
         {
           "icon": "layers",
           "title": "خدمة المستأجرين والتسليم",
           "text": "متابعة التواصل والطلبات والشكاوى، وتنسيق الدخول والإخلاء والاستلام والتسليم وتوثيق حالة الوحدة وفق نطاق الإدارة.",
-          "tag": "علاقة منظمة مع المستأجر"
+          "tag": "علاقة منظمة مع المستأجر",
+          "id": "tenants",
+          "shortTitle": "المستأجرون",
+          "summary": "تنظيم التواصل والطلبات والشكاوى وتنسيق دخول المستأجر وخروجه."
         },
         {
           "icon": "tool",
           "title": "تشغيل العقار وصيانته",
           "text": "تنسيق الصيانة والبلاغات والخدمات المشتركة، ومتابعة الموردين والأعمال والملاحظات والمصروفات التي تحتاج اعتماد المالك.",
-          "tag": "عناية بالعقار وشاغليه"
+          "tag": "عناية بالعقار وشاغليه",
+          "id": "maintenance",
+          "shortTitle": "الصيانة",
+          "summary": "تنسيق البلاغات والموردين والأعمال والمصروفات التي تحتاج اعتمادًا."
         },
         {
           "icon": "shield",
           "title": "تقارير المالك",
           "text": "عرض حالة التأجير والتحصيل والمصروفات والعقود والطلبات المفتوحة، مع المواعيد المقبلة والقرارات المطلوبة من المالك.",
-          "tag": "إيرادات ومصروفات ومتابعة"
+          "tag": "إيرادات ومصروفات ومتابعة",
+          "id": "reports",
+          "shortTitle": "التقارير",
+          "summary": "الإشغال والإيجارات والمصروفات، والمواعيد والقرارات المطلوبة من المالك."
         }
       ],
       "note": "يحدد عقد الإدارة نطاق التسويق والتأجير والتحصيل والخدمات والتفويضات وأتعاب الإدارة والتكاليف الإضافية."
@@ -112,37 +130,55 @@ export const detailCopy = {
           "icon": "home",
           "title": "Marketing and leasing units",
           "text": "Review vacant units, prepare agreed listing information and marketing, coordinate viewings, and follow enquiries and leasing arrangements.",
-          "tag": "Vacancy and leasing follow-up"
+          "tag": "Vacancy and leasing follow-up",
+          "id": "leasing",
+          "shortTitle": "Leasing",
+          "summary": "Market vacant units, coordinate viewings and follow the leasing process."
         },
         {
           "icon": "calendar",
           "title": "Agreements and renewals",
           "text": "Organise tenancy agreement records, terms and payments, with renewals, expiries and electronic agreement procedures within approved authority.",
-          "tag": "Recorded dates and responsibilities"
+          "tag": "Recorded dates and responsibilities",
+          "id": "agreements",
+          "shortTitle": "Agreements",
+          "summary": "Follow tenancy terms, payments, renewals and handovers within agreed authority."
         },
         {
           "icon": "report",
           "title": "Rent and collection follow-up",
           "text": "Identify rent due, follow payment and arrears status and reminders, and provide an owner summary of amounts due, collected and outstanding.",
-          "tag": "Rental activity you can review"
+          "tag": "Rental activity you can review",
+          "id": "rent",
+          "shortTitle": "Rent",
+          "summary": "Track rent due, received and outstanding, with payment reminders and follow-up."
         },
         {
           "icon": "layers",
           "title": "Tenant care and handovers",
           "text": "Follow tenant communications, requests and complaints, and coordinate entry, departure, handovers and condition records within the management scope.",
-          "tag": "An organised tenant relationship"
+          "tag": "An organised tenant relationship",
+          "id": "tenants",
+          "shortTitle": "Tenants",
+          "summary": "Organise communications, requests, complaints and tenant handovers."
         },
         {
           "icon": "tool",
           "title": "Operations and maintenance",
           "text": "Coordinate maintenance, reported issues and shared services, with follow-up on suppliers, work, observations and costs requiring owner approval.",
-          "tag": "Care for the property and occupants"
+          "tag": "Care for the property and occupants",
+          "id": "maintenance",
+          "shortTitle": "Maintenance",
+          "summary": "Coordinate issues, suppliers, work and costs requiring owner approval."
         },
         {
           "icon": "shield",
           "title": "Owner reporting",
           "text": "Present leasing, rent, expenses, agreements and open requests, together with upcoming dates and decisions needed from the owner.",
-          "tag": "Income, expenses and follow-up"
+          "tag": "Income, expenses and follow-up",
+          "id": "reports",
+          "shortTitle": "Reports",
+          "summary": "Occupancy, rent, expenses, upcoming dates and decisions awaiting the owner."
         }
       ],
       "note": "The management contract defines marketing, leasing, rent follow-up, services, authority, management fees and additional costs."

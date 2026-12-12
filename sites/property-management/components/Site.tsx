@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type {ReactNode} from "react";
 import {copy,pageUrl,phone,schemaFor,type Language,type PageName} from "../lib/site";
 import {Header,ContactFloats,PropertySelector} from "./Client";
@@ -6,6 +5,7 @@ import {RequestForm} from "./RequestForm";
 import {Icon} from "./Icon";
 import {Footer} from "./Footer";
 import {Coverage,Followup} from "./PropertyDetails";
+import {PropertyScene} from "./PropertyScene";
 function Lines({text}:{text:string}) {return <>{text.split("\n").map((s,i)=><span key={i}>{s}{i<text.split("\n").length-1&&<br/>}</span>)}</>;}
 export function Shell({lang,page,children}:{lang:Language;page:PageName;children:ReactNode}) {
  return <><a className="skip-link" href="#main">{lang==="ar"?"تجاوز إلى المحتوى":"Skip to content"}</a><Header lang={lang} page={page}/><main id="main">{children}</main><Footer lang={lang} page={page}/><ContactFloats lang={lang}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemaFor(lang,page)).replace(/</g,"\\u003c")}}/></>;
@@ -18,13 +18,13 @@ function Process({lang}:{lang:Language}) {const d=copy[lang];return <ol classNam
 function Faq({lang}:{lang:Language}){const d=copy[lang];return <section className="section faq-section"><div className="container faq-grid"><div><span className="eyebrow">{lang==="ar"?"قبل أن نبدأ":"BEFORE WE START"}</span><h2>{d.faqTitle}</h2><p>{lang==="ar"?"نحدد التفاصيل التي تصنع الفرق في التعاقد، من نطاق العمل إلى طريقة المتابعة.":"We clarify the details that shape the relationship, from the work scope to follow-up."}</p><a href={pageUrl(lang,"request")} className="text-link">{d.request}<Icon name="arrow"/></a></div><div className="faq-list">{d.faqs.map(f=><details key={f[0]}><summary>{f[0]}<Icon name="plus"/></summary><p>{f[1]}</p></details>)}</div></div></section>;}
 export function Home({lang}:{lang:Language}) {
  const d=copy[lang];return <>
-  <section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><i/>{d.eyebrow}</span><h1>{d.hero.map((line,i)=>i===d.hero.length-1?<em key={line}>{line}</em>:<span key={line}>{line}<br/></span>)}</h1><p className="hero-description">{d.heroText}</p><div className="hero-actions"><a className="button" href={pageUrl(lang,"request")}>{d.request}<Icon name="arrow"/></a><a className="button button-outline" href={pageUrl(lang,"scope")}>{d.explore}</a></div><p className="hero-note"><Icon name="shield"/>{d.heroNote}</p><ul className="hero-pills">{d.heroPills.map(t=><li key={t}><Icon name="check"/>{t}</li>)}</ul></div>
-  <div className="hero-art"><div className="art-kicker"><span className="status-dot"/>{lang==="ar"?"PROPERTY • TAWOD":"TAWOD • PROPERTY"}</div><Image className="property-scene" src="/assets/property-scene.svg?v=2" width={760} height={700} alt={lang==="ar"?"تصوّر معماري توضيحي لعقارات سكنية وتجارية":"Illustrative architectural view of residential and commercial properties"} priority/><div className="art-note"><span className="art-note-icon"><Icon name="building"/></span><div><strong>{d.visualTitle}</strong><span>{d.visualSubtitle}</span></div><span className="art-cross" aria-hidden="true">+</span></div><span className="art-caption">{d.visualCaption}</span><span className="art-coordinate" aria-hidden="true">24.7° N / RIYADH</span></div></div>
+  <section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow"><i/>{d.eyebrow}</span><h1>{d.hero.map((line,i)=>i===d.hero.length-1?<em key={line}>{line}</em>:<span key={line}>{line}<br/></span>)}</h1><p className="hero-description">{d.heroText}</p><div className="hero-actions"><a className="button" href={pageUrl(lang,"request")}>{lang==="ar"?"اطلب عرض إدارة":"Request a proposal"}<Icon name="arrow"/></a><a className="button button-outline" href={pageUrl(lang,"scope")}>{lang==="ar"?"نطاق الخدمة":"Service scope"}</a></div><p className="hero-note"><Icon name="shield"/>{d.heroNote}</p><ul className="hero-pills">{d.heroPills.map(t=><li key={t}><Icon name="check"/>{t}</li>)}</ul></div>
+  <PropertyScene lang={lang}/></div>
   <div className="container"><div className="value-strip">{d.smallCards.map((t,i)=><div key={t}><Icon name={["layers","calendar","report"][i]}/><span>{t}</span><small>0{i+1}</small></div>)}</div></div></section>
   <section className="section"><div className="container"><div className="section-intro"><SectionHeading label={d.introductionLabel} title={d.introductionTitle}/><p>{d.introductionText}</p></div><Pillars lang={lang}/></div></section>
   <section className="section outcomes-section"><div className="container outcomes-grid"><div><SectionHeading label={d.outcomesLabel} title={d.outcomesTitle} text={d.outcomesText} light/><ul className="outcome-list">{d.outcomes.map(t=><li key={t}><span><Icon name="check"/></span>{t}</li>)}</ul><a href={pageUrl(lang,"approach")} className="text-link light-link">{lang==="ar"?"تعرّف على طريقة العمل":"See our approach"}<Icon name="arrow"/></a></div><Report lang={lang}/></div></section>
   <section className="section sectors-section"><div className="container"><SectionHeading label={d.sectorsLabel} title={d.sectorsTitle}/><PropertySelector lang={lang}/></div></section>
-  <Coverage lang={lang}/>
+  <Coverage lang={lang} compact/>
   <section className="section process-section"><div className="container"><div className="section-intro"><SectionHeading label={d.processLabel} title={d.processTitle}/><a className="text-link" href={pageUrl(lang,"approach")}>{lang==="ar"?"طريقة العمل بالتفصيل":"Our approach in detail"}<Icon name="arrow"/></a></div><Process lang={lang}/></div></section>
   <Faq lang={lang}/><CallToAction lang={lang}/>
  </>;
