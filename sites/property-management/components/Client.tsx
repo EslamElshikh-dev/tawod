@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Icon } from "./Icon";
-import { copy, pageUrl, phone, whatsapp, type Language, type PageName } from "../lib/site";
+import { copy, pageUrl, phone, whatsappUrl, type Language, type PageName } from "../lib/site";
+import {detailCopy} from "../lib/details";
 
 export function action(name: string, detail: Record<string,string>={}) {
  window.dispatchEvent(new CustomEvent("tawod-property-action",{detail:{name,site:"property-management",...detail}}));
@@ -27,9 +28,16 @@ export function Header({lang,page}:{lang:Language;page:PageName}) {
 }
 export function ContactFloats({lang}:{lang:Language}) {
  return <aside className="contact-floats" aria-label={lang==="ar"?"تواصل مع تعاود":"Contact Tawod"}>
-  <a className="float-whatsapp" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(lang==="ar"?"مرحبًا، أود مناقشة إدارة وتشغيل وصيانة عقاري في الرياض.":"Hello, I would like to discuss property management, operations and maintenance in Riyadh.")}`} target="_blank" rel="noopener noreferrer" aria-label={lang==="ar"?"تواصل عبر واتساب":"Contact us on WhatsApp"} onClick={()=>action("whatsapp_click",{placement:"floating"})}><Icon name="whatsapp"/><span>{lang==="ar"?"واتساب":"WhatsApp"}</span></a>
-  <a className="float-phone" href={`tel:${phone}`} aria-label={lang==="ar"?"اتصل بتعاود":"Call Tawod"} onClick={()=>action("phone_click",{placement:"floating"})}><Icon name="phone"/><span>{copy[lang].call}</span></a>
+  <a className="float-whatsapp" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" aria-label={lang==="ar"?"تواصل عبر واتساب":"Contact us on WhatsApp"} onClick={()=>action("whatsapp_click",{placement:"floating"})}><Icon name="whatsapp"/><span className="float-tooltip" aria-hidden="true"><strong>{detailCopy[lang].footer.whatsapp}</strong><small>{detailCopy[lang].footer.whatsappNote}</small></span></a>
+  <a className="float-phone" href={`tel:${phone}`} aria-label={lang==="ar"?"اتصل بتعاود":"Call Tawod"} onClick={()=>action("phone_click",{placement:"floating"})}><Icon name="phone"/><span className="float-tooltip" aria-hidden="true"><strong>{copy[lang].call}</strong><small dir="ltr">053 315 2133</small></span></a>
  </aside>;
+}
+export function FooterContacts({lang}:{lang:Language}) {
+ const f=detailCopy[lang].footer;
+ return <div className="footer-channels">
+  <a className="footer-channel" href={`tel:${phone}`} onClick={()=>action("phone_click",{placement:"footer"})}><span className="footer-channel-icon"><Icon name="phone"/></span><span><small>{f.phone}</small><strong dir="ltr">053 315 2133</strong></span></a>
+  <a className="footer-channel footer-channel-whatsapp" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" onClick={()=>action("whatsapp_click",{placement:"footer"})}><span className="footer-channel-icon"><Icon name="whatsapp"/></span><span><strong>{f.whatsapp}</strong><small>{f.whatsappNote}</small></span></a>
+ </div>;
 }
 export function PropertySelector({lang}:{lang:Language}) {
  const d=copy[lang];const [active,setActive]=useState(0);const s=d.sectors[active];

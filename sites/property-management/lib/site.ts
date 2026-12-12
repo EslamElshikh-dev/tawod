@@ -7,6 +7,10 @@ export const siteUrl = (process.env.SITE_URL || "https://fm.tawodco.com").replac
 export const indexable = process.env.SITE_INDEXABLE === "true";
 export const phone = "+966533152133";
 export const whatsapp = "966533152133";
+export function whatsappUrl(lang:Language) {
+  const message=lang==="ar"?"مرحبًا، أود مناقشة إدارة وتشغيل وصيانة عقاري في الرياض.":"Hello, I would like to discuss property management, operations and maintenance in Riyadh.";
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+}
 
 export function pageUrl(lang: Language, page: PageName = "home") {
   const prefix = lang === "en" ? "/en" : "";
