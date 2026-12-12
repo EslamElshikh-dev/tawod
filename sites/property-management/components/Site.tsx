@@ -6,9 +6,10 @@ import {Icon} from "./Icon";
 import {Footer} from "./Footer";
 import {Coverage,Followup} from "./PropertyDetails";
 import {PropertyScene} from "./PropertyScene";
+import {ExperienceEnhancements} from "./ExperienceEnhancements";
 function Lines({text}:{text:string}) {return <>{text.split("\n").map((s,i)=><span key={i}>{s}{i<text.split("\n").length-1&&<br/>}</span>)}</>;}
 export function Shell({lang,page,children}:{lang:Language;page:PageName;children:ReactNode}) {
- return <><a className="skip-link" href="#main">{lang==="ar"?"تجاوز إلى المحتوى":"Skip to content"}</a><Header lang={lang} page={page}/><main id="main">{children}</main><Footer lang={lang} page={page}/><ContactFloats lang={lang}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemaFor(lang,page)).replace(/</g,"\\u003c")}}/></>;
+ return <><a className="skip-link" href="#main">{lang==="ar"?"تجاوز إلى المحتوى":"Skip to content"}</a><Header lang={lang} page={page}/><main id="main">{children}</main><Footer lang={lang} page={page}/><ContactFloats lang={lang}/><ExperienceEnhancements/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schemaFor(lang,page)).replace(/</g,"\\u003c")}}/></>;
 }
 function SectionHeading({label,title,text,light=false}:{label:string;title:string;text?:string;light?:boolean}) {return <div className={`section-heading ${light?"light":""}`}><span className="eyebrow"><i/>{label}</span><h2><Lines text={title}/></h2>{text&&<p>{text}</p>}</div>;}
 function CallToAction({lang}:{lang:Language}){const d=copy[lang];return <section className="cta-section"><div className="container"><div className="cta-card"><div><span className="eyebrow">{lang==="ar"?"العقار هو نقطة البداية":"START WITH THE PROPERTY"}</span><h2><Lines text={d.ctaTitle}/></h2><p>{d.ctaText}</p></div><a className="button button-gold" href={pageUrl(lang,"request")}>{d.request}<Icon name="arrow"/></a><span className="cta-orbit" aria-hidden="true"/></div></div></section>;}

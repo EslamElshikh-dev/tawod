@@ -24,7 +24,7 @@ export function Header({lang,page}:{lang:Language;page:PageName}) {
    <a className="button button-small header-cta" href={pageUrl(lang,"request")}>{d.request}<Icon name="arrow"/></a>
    <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={()=>setOpen(!open)} aria-label={lang==="ar"?(open?"إغلاق القائمة":"فتح القائمة"):(open?"Close menu":"Open menu")}><Icon name={open?"close":"menu"}/></button>
   </div>
- </div></header>;
+ </div><span className="reading-progress" aria-hidden="true"/></header>;
 }
 export function ContactFloats({lang}:{lang:Language}) {
  return <aside className="contact-floats" aria-label={lang==="ar"?"تواصل مع تعاود":"Contact Tawod"}>
