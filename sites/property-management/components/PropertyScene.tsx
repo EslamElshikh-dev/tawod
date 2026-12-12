@@ -18,23 +18,20 @@ const points=[
 export function PropertyScene({lang}:{lang:Language}) {
  const ar=lang==="ar",services=detailCopy[lang].coverage.items;
  const [active,setActive]=useState(0);
- const [playing,setPlaying]=useState(true);
- const [automatic,setAutomatic]=useState(true);
  const [reduced,setReduced]=useState(false);
  const [inView,setInView]=useState(true);
  const [pageVisible,setPageVisible]=useState(true);
- const [hovered,setHovered]=useState(false);
- const [focused,setFocused]=useState(false);
+ const [keyboardFocus,setKeyboardFocus]=useState(false);
  const root=useRef<HTMLDivElement>(null);
  const stage=useRef<HTMLDivElement>(null);
  const frame=useRef<number|null>(null);
- const running=playing&&!reduced&&inView&&pageVisible;
- const cycle=running&&automatic&&!hovered&&!focused;
+ const running=!reduced&&inView&&pageVisible;
+ const cycle=running&&!keyboardFocus;
  const selected=services[active];
 
  useEffect(()=>{
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const sync=()=>{setReduced(preference.matches);if(preference.matches)setPlaying(false);};
+  const sync=()=>setReduced(preference.matches);
   const visibility=()=>setPageVisible(document.visibilityState==="visible");
   sync();visibility();preference.addEventListener("change",sync);document.addEventListener("visibilitychange",visibility);
   const observer=new IntersectionObserver(([entry])=>setInView(entry.isIntersecting&&entry.intersectionRatio>=.15),{threshold:.15});
@@ -43,13 +40,13 @@ export function PropertyScene({lang}:{lang:Language}) {
  },[]);
  useEffect(()=>{
   if(!cycle)return;
-  const timer=window.setInterval(()=>setActive(index=>(index+1)%services.length),6500);
-  return ()=>window.clearInterval(timer);
- },[cycle,services.length]);
+  const timer=window.setTimeout(()=>setActive(index=>(index+1)%services.length),3000);
+  return ()=>window.clearTimeout(timer);
+ },[active,cycle,services.length]);
  useEffect(()=>{if(!running){stage.current?.style.setProperty("--tilt-x","0deg");stage.current?.style.setProperty("--tilt-y","0deg");}},[running]);
 
  function select(index:number,focus=false){
-  setActive(index);setAutomatic(false);
+  setActive(index);
   if(focus)root.current?.querySelector<HTMLButtonElement>(`#property-point-${services[index].id}`)?.focus();
  }
  function keys(event:KeyboardEvent<HTMLButtonElement>,index:number){
@@ -61,7 +58,7 @@ export function PropertyScene({lang}:{lang:Language}) {
   else if(event.key==="Home")next=0;
   else if(event.key==="End")next=services.length-1;
   else return;
-  event.preventDefault();select(next,true);
+  event.preventDefault();setKeyboardFocus(true);select(next,true);
  }
  function tilt(event:PointerEvent<HTMLDivElement>){
   if(event.pointerType!=="mouse"||!running||!stage.current)return;
@@ -80,26 +77,30 @@ export function PropertyScene({lang}:{lang:Language}) {
   stage.current?.style.setProperty("--tilt-x","0deg");stage.current?.style.setProperty("--tilt-y","0deg");
  }
 
- return <div className="property-experience" ref={root} data-motion={running?"on":"off"} data-reduced={reduced?"true":"false"}
-  onPointerEnter={event=>{if(event.pointerType==="mouse")setHovered(true);}}
-  onPointerLeave={()=>{setHovered(false);resetTilt();}}
-  onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
-  <div className="scene-topline"><span><Icon name="layers"/>{ar?"مشهد توضيحي لإدارة أملاكك":"A property management illustration"}</span>
-   <button className="scene-motion-control" type="button" disabled={reduced} aria-pressed={!playing} aria-label={reduced?(ar?"الحركة المخففة مفعلة":"Reduced motion is enabled"):(playing?(ar?"إيقاف حركة المبنى والانتقال التلقائي":"Pause building motion and automatic selection"):(ar?"تشغيل حركة المبنى والانتقال التلقائي":"Play building motion and automatic selection"))} onClick={()=>{setPlaying(!playing);if(!playing)setAutomatic(true);}}>
-    <Icon name={playing&&!reduced?"pause":"play"}/><span>{reduced?(ar?"حركة هادئة":"Reduced motion"):(playing?(ar?"إيقاف الحركة":"Pause motion"):(ar?"تشغيل الحركة":"Play motion"))}</span>
-   </button>
-  </div>
+ return <div className="property-experience" ref={root} data-motion={running?"on":"off"} data-cycle={cycle?"on":"off"} data-reduced={reduced?"true":"false"}
+  onPointerLeave={resetTilt} onPointerDownCapture={()=>setKeyboardFocus(false)}
+  onKeyDownCapture={()=>setKeyboardFocus(true)}
+  onFocusCapture={event=>{if(event.target.matches(":focus-visible"))setKeyboardFocus(true);}}
+  onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setKeyboardFocus(false);}}>
   <div className="scene-viewport" ref={stage} onPointerMove={tilt} onPointerLeave={resetTilt}>
-   <div className="scene-ambient" aria-hidden="true"/>
+   <div className="scene-landscape" aria-hidden="true"><div className="scene-sun"/><div className="scene-cloud scene-cloud-one"/><div className="scene-cloud scene-cloud-two"/><div className="scene-cloud scene-cloud-three"/>
+    <svg className="scene-neighbourhood" viewBox="0 0 760 220" preserveAspectRatio="none"><path d="M0 220V151h30v-21h50v49h27v-69h27v-15h38v109h22v-42h44v-23h32v81h34V122h25v-20h41v118h43v-66h28v-32h46v83h30V141h31V83h37v137h37v-43h25v-24h45v67h25v-91h31v-16h34v107h30V154h35v66Z" fill="#8faeaf"/></svg>
+    <svg className="scene-ground" viewBox="0 0 760 280" preserveAspectRatio="none"><path d="M0 30Q220-8 392 21T760 0V280H0Z" fill="#e5e8db"/><path d="M0 84 360 6l64 14L0 132Z" fill="#f6f1e6"/><path d="m760 79-344-62-45 13L760 128Z" fill="#f6f1e6"/><path d="m0 160 338 120H0Z" fill="#d7dfca"/><path d="m760 154-330 126h330Z" fill="#d1ddc4"/><path d="m0 219 155 61m605-63-148 63" stroke="#f8f5eb" strokeWidth="28"/><path d="M0 132 423 20M760 128 373 30" stroke="#c8cdbd" strokeWidth="2" opacity=".65"/></svg>
+   </div>
    <div className="scene-world" aria-hidden="true"><div className="scene-floor"/><div className="scene-orbit scene-orbit-outer"><i/></div><div className="scene-orbit scene-orbit-inner"/>
-    <Image className="scene-building" src="/assets/property-building.svg" width={760} height={700} alt="" priority draggable={false}/>
+    <div className="scene-building-group"><Image className="scene-building" src="/assets/property-building.svg" width={760} height={700} alt="" priority draggable={false}/>
+     <svg className="scene-flag" viewBox="0 0 760 700" fill="none" focusable="false"><defs><linearGradient id="flag-pole" x1="198" y1="0" x2="203" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#8b9696"/><stop offset=".5" stopColor="#f8faf6"/><stop offset="1" stopColor="#7e8b8a"/></linearGradient><linearGradient id="flag-fold"><stop stopColor="#001e1445"/><stop offset=".22" stopColor="#ffffff18"/><stop offset=".48" stopColor="#001e1425"/><stop offset=".72" stopColor="#ffffff20"/><stop offset="1" stopColor="#001e1435"/></linearGradient></defs>
+      <ellipse cx="201" cy="323" rx="9" ry="3" fill="#606f5b" opacity=".3"/><path d="M201 322V223" stroke="url(#flag-pole)" strokeWidth="4" strokeLinecap="round"/><circle cx="201" cy="221" r="3.8" fill="#d2b16f"/>
+      <g className="scene-flag-cloth"><image href="/assets/saudi-flag.svg" x="203" y="228" width="90" height="60"/><rect x="203" y="228" width="90" height="60" fill="url(#flag-fold)"/></g>
+     </svg>
+    </div>
    </div>
    <svg className="scene-connections" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">{points.map((point,index)=><g key={services[index].id} className={index===active?"is-active":""}><path d={`M${point.x} ${point.y} Q${point.x} ${point.toY} ${point.toX} ${point.toY}`}/><circle cx={point.toX} cy={point.toY} r=".65"/></g>)}</svg>
    <div className="scene-services" role="tablist" aria-label={ar?"نقاط إدارة الأملاك؛ اختر نقطة لمعرفة تفاصيلها":"Property management service points; choose a point for its details"}>{services.map((service,index)=><button key={service.id} id={`property-point-${service.id}`} className={`scene-node ${index===active?"is-active":""}`} style={{"--point-x":`${points[index].x}%`, "--point-y":`${points[index].y}%`} as CSSProperties} type="button" role="tab" aria-label={service.title} aria-selected={index===active} aria-controls="property-service-panel" tabIndex={index===active?0:-1} onClick={()=>select(index)} onKeyDown={event=>keys(event,index)}><span className="scene-node-icon"><Icon name={service.icon}/></span><span className="scene-node-label">{service.shortTitle}</span></button>)}</div>
   </div>
   <div className="scene-detail" role="tabpanel" id="property-service-panel" aria-labelledby={`property-point-${selected.id}`} tabIndex={0}>
-   <div className="scene-panel-stack">{services.map((service,index)=><div className={`scene-detail-content ${index===active?"is-active":""}`} key={service.id} aria-hidden={index!==active}><span className="scene-detail-icon"><Icon name={service.icon}/></span><div><span className="scene-detail-kicker">{ar?"جزء من إدارة أملاكك":"PART OF YOUR PROPERTY MANAGEMENT"}</span><h2>{service.title}</h2><p>{service.summary}</p><a href={pageUrl(lang,"scope")+"#service-"+service.id} tabIndex={index===active?0:-1}>{ar?"تعرّف على التفاصيل":"Explore this part of the service"}<Icon name="arrow"/></a></div></div>)}</div>
-   <div className="scene-detail-bottom"><span>{ar?"اختر نقطة على المبنى":"Choose a point around the building"}</span><span className="scene-pagination" aria-hidden="true">{services.map((service,index)=><i key={service.id} className={index===active?"is-active":""}/>)}</span><span className="scene-count" dir="ltr" aria-hidden="true">0{active+1}<small> / 06</small></span></div>
+   <div className="scene-panel-stack">{services.map((service,index)=><div className={`scene-detail-content ${index===active?"is-active":""}`} key={service.id} aria-hidden={index!==active}><span className="scene-detail-icon"><Icon name={service.icon}/></span><div><span className="scene-detail-kicker">{ar?"تعاود لإدارة الأملاك":"TAWOD PROPERTY MANAGEMENT"}</span><h2>{service.title}</h2><p>{service.summary}</p><a href={pageUrl(lang,"scope")+"#service-"+service.id} tabIndex={index===active?0:-1}>{ar?"تعرّف على التفاصيل":"Explore this part of the service"}<Icon name="arrow"/></a></div></div>)}</div>
+   <div className="scene-detail-bottom"><span>{ar?"أملاكك، بعناية تعاود":"Your property. Tawod’s care."}</span><span className="scene-pagination" aria-hidden="true">{services.map((service,index)=><i key={service.id} className={index===active?"is-active":""}/>)}</span><span className="scene-count" dir="ltr" aria-hidden="true">0{active+1}<small> / 06</small></span></div>
   </div>
  </div>;
 }

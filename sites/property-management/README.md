@@ -23,7 +23,7 @@ The namespaced `tawod-property-action` browser event is an integration point for
 
 ## Content
 
-The property scene and report are labelled illustrative. No client contracts, case-study outcomes, star ratings, operating hours, licences or response-time guarantees are invented. Operating scope, specialist work, coverage, materials and parts are agreed for each property.
+The stylised property scene does not represent a client property; the example report is labelled illustrative. No client contracts, case-study outcomes, star ratings, operating hours, licences or response-time guarantees are invented. Operating scope, specialist work, coverage, materials and parts are agreed for each property.
 
 The established Tawod contact number and brand assets were used; re-confirm any dedicated sales routing before the campaign launches. The approved service scope covers marketing and leasing, tenancy agreements and renewals, rent collection follow-up, tenant care and handovers, operations, maintenance and owner reporting. The management contract defines authority, collection arrangements, fees and extra costs. No accreditation, fixed commission, guaranteed occupancy or rental return is claimed. The website remains a marketing/enquiry site; it does not take rent payments or provide an owner portal.
 
@@ -31,7 +31,9 @@ The established Tawod contact number and brand assets were used; re-confirm any 
 
 Arabic headings use Alexandria; Arabic body text uses Noto Sans Arabic; English uses Inter. All fonts are served locally, with their notices in `licenses/`. The Arabic body font is subsetted and its width is fixed to limit download size. Text sizes, spacing and navigation adapt to mobile, tablet and desktop layouts.
 
-The original isometric SVG building uses CSS perspective, a slow float, subtle mouse tilt and service connectors. Six keyboard-accessible service points link to their corresponding scope sections. A shared panel reserves the tallest service summary's natural height to avoid layout jumps. The pause control stops motion and automatic selection; manual selection stops automatic cycling. Automatic selection also pauses during hover or keyboard focus. Motion stops offscreen or in a hidden tab, and `prefers-reduced-motion` disables animation and automatic selection. No WebGL, third-party scene library or external font request is required.
+The original isometric SVG building uses CSS perspective, a slow float, subtle mouse tilt and service connectors. Blue sky, soft clouds, a distant neighbourhood and landscaped ground sit inside the scene while the page stays white. A Saudi flag, served locally with its source notice in `licenses/SAUDI-FLAG-SOURCE.md`, is mounted on the low-rise wing with separate cloth shading and gentle CSS motion.
+
+Six keyboard-accessible service points cycle every three seconds, including after pointer selection. Brand-specific summaries use a light Saudi voice in Arabic and equivalent English copy. A shared panel reserves the tallest service summary's natural height to avoid layout jumps. Keyboard focus pauses automatic selection for reading and link access. Motion and cycling stop offscreen or in a hidden tab, and `prefers-reduced-motion` disables animation and automatic selection. The visual scene caption and pause button were removed at the owner's request. No WebGL, third-party scene library or external font request is required.
 
 ## Publication
 

@@ -12,7 +12,7 @@ export const detailCopy = {
           "tag": "من الشاغر إلى متابعة التأجير",
           "id": "leasing",
           "shortTitle": "التأجير",
-          "summary": "تسويق الوحدات الشاغرة، وتنسيق المعاينات ومتابعة إجراءات التأجير."
+          "summary": "خلّ متابعة الشاغر علينا. تعاود تتولى تسويق وحداتك وتنسيق المعاينات ومتابعة المهتمين، عشان تكون رحلة التأجير مرتّبة من أول تواصل."
         },
         {
           "icon": "calendar",
@@ -21,7 +21,7 @@ export const detailCopy = {
           "tag": "مواعيد ومسؤوليات موثقة",
           "id": "agreements",
           "shortTitle": "العقود",
-          "summary": "متابعة عقود الإيجار والدفعات والتجديد والاستلام والتسليم وفق التفويض."
+          "summary": "كل عقد له موعد، وكل تفصيلة لها متابعة. مع تعاود ترتّب عقود أملاكك ودفعاتها وتجديدها، ضمن الصلاحيات اللي تعتمدها."
         },
         {
           "icon": "report",
@@ -30,7 +30,7 @@ export const detailCopy = {
           "tag": "حركة إيجارات يمكن مراجعتها",
           "id": "rent",
           "shortTitle": "التحصيل",
-          "summary": "متابعة المستحق والمحصّل والمتأخر، والتذكيرات وحركة الإيجارات."
+          "summary": "خلّك على بيّنة بإيجاراتك. تعاود تتابع مواعيد السداد والمتأخرات، وتوضّح لك المستحق والمحصّل، عشان تكون الصورة قدّامك واضحة."
         },
         {
           "icon": "layers",
@@ -39,7 +39,7 @@ export const detailCopy = {
           "tag": "علاقة منظمة مع المستأجر",
           "id": "tenants",
           "shortTitle": "المستأجرون",
-          "summary": "تنظيم التواصل والطلبات والشكاوى وتنسيق دخول المستأجر وخروجه."
+          "summary": "مستأجرك يلقى من يتابع، وأنت ترتاح من تشتّت التواصل. تعاود تنظّم الطلبات وتنسّق الاستلام والتسليم، ضمن نطاق إدارة أملاكك."
         },
         {
           "icon": "tool",
@@ -48,7 +48,7 @@ export const detailCopy = {
           "tag": "عناية بالعقار وشاغليه",
           "id": "maintenance",
           "shortTitle": "الصيانة",
-          "summary": "تنسيق البلاغات والموردين والأعمال والمصروفات التي تحتاج اعتمادًا."
+          "summary": "عناية بأملاكك، ومتابعة تريح بالك. تعاود تنسّق بلاغات الصيانة والخدمات المشتركة وتتابع الأعمال، وترجع لك في المصروفات اللي تحتاج اعتمادك."
         },
         {
           "icon": "shield",
@@ -57,7 +57,7 @@ export const detailCopy = {
           "tag": "إيرادات ومصروفات ومتابعة",
           "id": "reports",
           "shortTitle": "التقارير",
-          "summary": "الإشغال والإيجارات والمصروفات، والمواعيد والقرارات المطلوبة من المالك."
+          "summary": "أملاكك قدّامك بصورة أوضح. تعاود تجمع لك وضع التأجير والتحصيل والمصروفات، وتبيّن المواعيد القادمة والقرارات اللي تحتاج رأيك."
         }
       ],
       "note": "يحدد عقد الإدارة نطاق التسويق والتأجير والتحصيل والخدمات والتفويضات وأتعاب الإدارة والتكاليف الإضافية."
@@ -133,7 +133,7 @@ export const detailCopy = {
           "tag": "Vacancy and leasing follow-up",
           "id": "leasing",
           "shortTitle": "Leasing",
-          "summary": "Market vacant units, coordinate viewings and follow the leasing process."
+          "summary": "Give vacant units the attention they need. Tawod coordinates marketing, viewings and enquiries, keeping each step of the leasing process organised."
         },
         {
           "icon": "calendar",
@@ -142,7 +142,7 @@ export const detailCopy = {
           "tag": "Recorded dates and responsibilities",
           "id": "agreements",
           "shortTitle": "Agreements",
-          "summary": "Follow tenancy terms, payments, renewals and handovers within agreed authority."
+          "summary": "Every agreement has a date. Every detail needs follow-up. Tawod organises your tenancy terms, payments and renewals within the authority you approve."
         },
         {
           "icon": "report",
@@ -151,7 +151,7 @@ export const detailCopy = {
           "tag": "Rental activity you can review",
           "id": "rent",
           "shortTitle": "Rent",
-          "summary": "Track rent due, received and outstanding, with payment reminders and follow-up."
+          "summary": "Know where your rent stands. Tawod follows payment dates and arrears, showing what is due, collected and still awaiting follow-up."
         },
         {
           "icon": "layers",
@@ -160,7 +160,7 @@ export const detailCopy = {
           "tag": "An organised tenant relationship",
           "id": "tenants",
           "shortTitle": "Tenants",
-          "summary": "Organise communications, requests, complaints and tenant handovers."
+          "summary": "A clear point of contact for your tenants. Tawod follows requests and coordinates handovers, bringing everyday communication into your agreed management plan."
         },
         {
           "icon": "tool",
@@ -169,7 +169,7 @@ export const detailCopy = {
           "tag": "Care for the property and occupants",
           "id": "maintenance",
           "shortTitle": "Maintenance",
-          "summary": "Coordinate issues, suppliers, work and costs requiring owner approval."
+          "summary": "Care that follows through. Tawod coordinates maintenance requests, shared services and work, bringing costs that need approval back to you."
         },
         {
           "icon": "shield",
@@ -178,7 +178,7 @@ export const detailCopy = {
           "tag": "Income, expenses and follow-up",
           "id": "reports",
           "shortTitle": "Reports",
-          "summary": "Occupancy, rent, expenses, upcoming dates and decisions awaiting the owner."
+          "summary": "Your property, in clearer view. Tawod brings together leasing, rent and expenses, with upcoming dates and the decisions that need your attention."
         }
       ],
       "note": "The management contract defines marketing, leasing, rent follow-up, services, authority, management fees and additional costs."
