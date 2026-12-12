@@ -17,7 +17,7 @@ Run `npm ci`, then `npm run dev` in this directory. Build with `npm run build`; 
 
 ## Enquiry flow
 
-The three-step enquiry prepares a property-specific WhatsApp message for 0533152133. The visitor reviews the message and sends it in WhatsApp. It does not claim a server-side lead was saved or delivered. No third-party analytics or advertising tags are active.
+The three-step enquiry collects the unit count, letting status, optional occupied/vacant counts, agreement status and management priorities, then prepares a property-specific WhatsApp message for 0533152133. The visitor reviews the message and sends it in WhatsApp. It does not claim a server-side lead was saved or delivered. No third-party analytics or advertising tags are active.
 
 The namespaced `tawod-property-action` browser event is an integration point for a later independent measurement setup. It reports contact clicks and a prepared summary, not a qualified lead or signed contract. No personal form details are included in those events.
 
@@ -25,7 +25,7 @@ The namespaced `tawod-property-action` browser event is an integration point for
 
 The property scene and report are labelled illustrative. No client contracts, case-study outcomes, star ratings, operating hours, licences or response-time guarantees are invented. Operating scope, specialist work, coverage, materials and parts are agreed for each property.
 
-The established Tawod contact number and brand assets were used; re-confirm any dedicated sales routing before the campaign launches. There is no rental collection or leasing promise in the scope.
+The established Tawod contact number and brand assets were used; re-confirm any dedicated sales routing before the campaign launches. The approved service scope covers marketing and leasing, tenancy agreements and renewals, rent collection follow-up, tenant care and handovers, operations, maintenance and owner reporting. The management contract defines authority, collection arrangements, fees and extra costs. No accreditation, fixed commission, guaranteed occupancy or rental return is claimed. The website remains a marketing/enquiry site; it does not take rent payments or provide an owner portal.
 
 ## Publication
 

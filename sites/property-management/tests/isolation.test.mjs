@@ -38,3 +38,16 @@ test("the parent site excludes the independent application from export and type 
  assert.ok(parentConfig.exclude.includes("sites"));
 });
 
+
+test("the owner journey includes leasing, rent, tenants and owner reporting in both languages",()=>{
+ for(const language of ["ar","en"]){
+  for(const route of ["","scope","approach"]){
+   const html=readFileSync(join("out",language==="en"?"en":"",route,"index.html"),"utf8");
+   for(const term of language==="ar"?["التأجير","التحصيل","المستأجرين","المالك"]:["leasing","rent","tenant","owner"])assert.ok(html.toLowerCase().includes(term),route+":"+term);
+   assert.ok(!html.includes("Oversight of operating and technical requirements"));
+  }
+  const form=readFileSync(join("out",language==="en"?"en":"","request","index.html"),"utf8");
+  assert.ok(form.includes(language==="ar"?"إجمالي عدد الوحدات":"Total units"));
+  assert.ok(form.includes(language==="ar"?"حالة التأجير الحالية":"Current letting status"));
+ }
+});
