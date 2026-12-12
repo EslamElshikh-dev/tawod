@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="700" viewBox="0 0 760 700" fill="none">
 <defs>
- <linearGradient id="bg" x1="70" y1="0" x2="630" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#f6efe3"/><stop offset="1" stop-color="#e8e8dc"/></linearGradient>
+ <linearGradient id="bg" x1="70" y1="0" x2="630" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
  <linearGradient id="front" x1="215" y1="160" x2="488" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#f1d8b7"/><stop offset="1" stop-color="#bc9874"/></linearGradient>
  <linearGradient id="side" x1="450" y1="150" x2="570" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#9b795c"/><stop offset="1" stop-color="#554e45"/></linearGradient>
  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263d40"/><stop offset=".5" stop-color="#536862"/><stop offset="1" stop-color="#bdc1a8"/></linearGradient>
@@ -10,7 +10,7 @@
  <pattern id="windowside" width="35" height="66" patternUnits="userSpaceOnUse"><rect x="8" y="10" width="17" height="43" rx="1" fill="#263838"/><path d="M16 10v43" stroke="#74847a" stroke-opacity=".4"/></pattern>
 </defs>
 <rect width="760" height="700" rx="40" fill="url(#bg)"/>
-<path d="M0 410 740 700M0 335l760 300M0 267 760 560M0 195l760 295M0 122l760 298M150 0 0 580M252 0 63 700M358 0 170 700M470 0 278 700M577 0 390 700M687 0 498 700" stroke="#fff" stroke-opacity=".55"/>
+<path d="M0 410 740 700M0 335l760 300M0 267 760 560M0 195l760 295M0 122l760 298M150 0 0 580M252 0 63 700M358 0 170 700M470 0 278 700M577 0 390 700M687 0 498 700" stroke="#e7e8ec" stroke-opacity=".65"/>
 <ellipse cx="397" cy="563" rx="246" ry="49" fill="#575648" opacity=".23" filter="url(#shadow)"/>
 <path d="m82 487 306-111 294 132-300 133L82 487Z" fill="#c4c6b5"/>
 <path d="M82 487v15l300 141v-16L82 487Z" fill="#a1a797"/><path d="m382 627 300-119v15L382 643v-16Z" fill="#898e80"/>

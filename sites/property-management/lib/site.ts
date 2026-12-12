@@ -182,8 +182,8 @@ export function metadataFor(lang: Language, page: PageName): Metadata {
     metadataBase: new URL(siteUrl), title: d.title[page], description: d.description,
     alternates: { canonical: url, languages: { "ar-SA": siteUrl + pageUrl("ar", page), "en-SA": siteUrl + pageUrl("en", page), "x-default": siteUrl + pageUrl("ar", page) } },
     robots: { index: indexable, follow: indexable },
-    openGraph: { title: d.title[page], description: d.description, url, siteName: lang === "ar" ? "تعاود للممتلكات" : "Tawod Properties", locale: lang === "ar" ? "ar_SA" : "en_SA", type: "website", images: [{ url: siteUrl + "/assets/share.png", width: 1200, height: 630, alt: lang === "ar" ? "تعاود لإدارة وتشغيل وصيانة الممتلكات" : "Tawod Property Management, Operations & Maintenance" }] },
-    twitter: { card: "summary_large_image", title: d.title[page], description: d.description, images: [siteUrl + "/assets/share.png"] },
+    openGraph: { title: d.title[page], description: d.description, url, siteName: lang === "ar" ? "تعاود للممتلكات" : "Tawod Properties", locale: lang === "ar" ? "ar_SA" : "en_SA", type: "website", images: [{ url: siteUrl + "/assets/share.png?v=2", width: 1200, height: 630, alt: lang === "ar" ? "تعاود لإدارة وتشغيل وصيانة الممتلكات" : "Tawod Property Management, Operations & Maintenance" }] },
+    twitter: { card: "summary_large_image", title: d.title[page], description: d.description, images: [siteUrl + "/assets/share.png?v=2"] },
     icons: { icon: "/assets/favicon.svg", apple: "/assets/brand.png" },
     creator: "Eng. Eslam Elshikh",
   };
