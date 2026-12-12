@@ -15,6 +15,7 @@ const excludedDirectories = new Set([
   "out",
   "project-pages",
   "public",
+  "sites",
 ]);
 
 function collectHtmlFiles(directory) {
