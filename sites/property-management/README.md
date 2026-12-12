@@ -29,5 +29,5 @@ The established Tawod contact number and brand assets were used; re-confirm any 
 
 ## Publication
 
-The initial delivery is a review deployment. Connecting the custom hostname, enabling indexing and launching advertising are separate publication steps after the site is reviewed.
+The approved production hostname is `fm.tawodco.com`, attached only to the independent `tawod-properties` project. Production uses `SITE_URL=https://fm.tawodco.com` and `SITE_INDEXABLE=true`; other environments remain non-indexable by default. Vercel hostnames also receive an `X-Robots-Tag: noindex, nofollow` header to keep the temporary URL out of search. Run the build and tests with the same `SITE_INDEXABLE` value. Public availability on the custom hostname depends on its external DNS record. Advertising is a separate launch step.
 

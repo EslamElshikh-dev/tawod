@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {join} from "node:path";
 const routes=["","scope","approach","request","privacy"];
+const indexable=process.env.SITE_INDEXABLE==="true";
 test("all ten pages have isolated content, metadata, language and real contacts",()=>{
  for(const lang of ["ar","en"]){
   for(const route of routes){
@@ -11,7 +12,7 @@ test("all ten pages have isolated content, metadata, language and real contacts"
    assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path);
    assert.ok(html.includes(`lang="${lang==="ar"?"ar-SA":"en-SA"}"`),path);
    assert.ok(html.includes(`dir="${lang==="ar"?"rtl":"ltr"}"`),path);
-   assert.ok(html.includes('name="robots" content="noindex, nofollow"'),path);
+   assert.ok(html.includes(`name="robots" content="${indexable?"index, follow":"noindex, nofollow"}"`),path);
    assert.ok(html.includes("https://fm.tawodco.com"),path);
    assert.ok(html.includes('href="tel:+966533152133"'),path);
    assert.ok(html.includes("https://wa.me/966533152133"),path);
@@ -27,7 +28,7 @@ test("the sitemap has only this service and its two languages",()=>{
  assert.equal((xml.match(/<url>/g)||[]).length,10);
  assert.ok(!xml.includes("https://tawodco.com/"));
  assert.ok(!xml.includes("/maintenance/"));
- assert.ok(readFileSync("out/robots.txt","utf8").includes("Disallow: /"));
+ assert.ok(readFileSync("out/robots.txt","utf8").includes(indexable?"Allow: /":"Disallow: /"));
  assert.ok(existsSync("out/assets/share.png"));
 });
 test("the parent site excludes the independent application from export and type checking",()=>{
