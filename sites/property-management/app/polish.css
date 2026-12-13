@@ -171,9 +171,8 @@ html[dir="ltr"] .process-direction{rotate:180deg}
 html[dir] .process-grid h3{font-size:18px;line-height:1.7}
 html[dir] .process-grid p{font-size:14px;line-height:1.95;max-width:none}
 .scene-palms{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.scene-palm-fronds{transform-box:fill-box;transform-origin:50% 70%;animation:scene-palm-breeze 14s ease-in-out infinite alternate}
-.property-experience[data-motion="off"] .scene-palm-fronds{animation-play-state:paused}
-@keyframes scene-palm-breeze{from{transform:skewX(-.3deg)}to{transform:skewX(.7deg)}}
+.scene-saudi-palms.is-background{opacity:.4}
+.scene-brand-sign{pointer-events:none}
 @media(hover:hover) and (pointer:fine){
  .property-showcase:hover .property-type-model{translate:0 -4px}
  .process-grid>li{transition:box-shadow .25s,translate .6s,opacity .6s,border-color .25s}
@@ -223,10 +222,10 @@ html[dir] .process-grid p{font-size:14px;line-height:1.95;max-width:none}
  .report-explorer-body{padding-inline:15px}.report-topic{padding:13px 10px}.report-topic strong{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- .property-showcase-view,.report-insight,.scene-palm-fronds{animation:none!important}.property-type-model{transition:none!important}
+ .property-showcase-view,.report-insight{animation:none!important}.property-type-model{transition:none!important}
 }
 @media print{
- .property-type-art{height:130px}.scene-palm-fronds{animation:none!important}
+ .property-type-art{height:130px}
  .process-grid>li,.report-explorer{break-inside:avoid}.report-topic-tabs{display:none}
  .report-insight{grid-area:auto;visibility:visible;padding-block:12px}.report-insights{display:block}
  .report-insight[aria-hidden="true"]{display:none}

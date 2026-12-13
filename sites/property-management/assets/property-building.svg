@@ -42,11 +42,7 @@
 <path d="m433 543 91-34 68 30-91 36-68-32Z" fill="#5b8379"/>
 <path d="m446 544 78-28 53 23-77 30-54-25Z" fill="#7da59a"/>
 <path d="m473 542 39-14 35 15-39 14-35-15Z" fill="#a5c3ac" opacity=".65"/>
-<!-- Trees and planting. -->
-<g><ellipse cx="174" cy="505" rx="27" ry="10" fill="#57644b" opacity=".2"/><path d="M174 493v-36" stroke="#7c6246" stroke-width="5"/><ellipse cx="174" cy="444" rx="24" ry="32" fill="#4e6750"/><ellipse cx="166" cy="436" rx="17" ry="26" fill="#718566"/></g>
-<g><ellipse cx="588" cy="482" rx="26" ry="9" fill="#57644b" opacity=".2"/><path d="M588 477v-39" stroke="#7c6246" stroke-width="5"/><ellipse cx="588" cy="422" rx="25" ry="34" fill="#4e6750"/><ellipse cx="580" cy="414" rx="17" ry="26" fill="#7b8a66"/></g>
-<g><path d="M293 587v-32" stroke="#7c6246" stroke-width="5"/><ellipse cx="293" cy="542" rx="22" ry="30" fill="#61795b"/><ellipse cx="286" cy="535" rx="15" ry="23" fill="#88956f"/></g>
-<g><path d="M529 602v-35" stroke="#7c6246" stroke-width="5"/><ellipse cx="529" cy="555" rx="22" ry="31" fill="#5b7355"/><ellipse cx="522" cy="548" rx="15" ry="24" fill="#899a72"/></g>
+<!-- Low planting. Date palms are rendered by the interactive scene. -->
 <path d="m184 515 37 17m-13 9 37 17m318-47 36 16" stroke="#8e9676" stroke-width="12" stroke-linecap="round"/>
 <path d="m85 450 49 23m466 97 42-17" stroke="#f6b26d" stroke-width="3" stroke-linecap="round"/>
 </svg>

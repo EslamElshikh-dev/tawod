@@ -39,6 +39,8 @@ Subtle glass reflections and a travelling service signal add depth to the scene 
 
 The property-type selector includes original SVG miniatures for residential, commercial and portfolio scenarios, with direct links that preselect the enquiry type. Its three views share their maximum natural height. The illustrative owner report has four manually selected topics with keyboard support and a stable detail panel; it explains report fields without using invented figures or implying a live owner portal. The main building includes the Tawod mark and background palms, and the four-step process uses coordinated marker cards. All new artwork is served locally or rendered as inline SVG.
 
+The main scene's four courtyard trees and two background plantings use detailed date-palm prototypes with feathered fronds, bark and small date clusters. SVG `use` instances share each layer's geometry. The building sign uses the original brand image as an alpha contour, removes its white paper and inner voids, and adds copper depth, a bevel and a contact shadow. The sign has no backing plaque. The building illustration is versioned in its image URL after removal of the former round-canopy trees.
+
 ## Navigation and enquiry usability
 
 The homepage offers direct links to the service overview, property types, example report, process and FAQs. Property types appear before the report. Inner service, approach and enquiry pages share a three-link journey bar. Visible breadcrumbs and structured breadcrumb labels use the same short page names. Tablet/mobile navigation includes Home and closes on Escape, outside interaction, focus leaving the header or a desktop resize, with keyboard focus returned appropriately on Escape.

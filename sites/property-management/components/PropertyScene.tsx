@@ -5,6 +5,7 @@ import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent,type Poi
 import {detailCopy} from "../lib/details";
 import {pageUrl,type Language} from "../lib/site";
 import {Icon} from "./Icon";
+import {SaudiPalms,BuildingSign} from "./SceneDetails";
 
 const points=[
  {x:18,y:18,toX:43,toY:35},
@@ -86,16 +87,17 @@ export function PropertyScene({lang}:{lang:Language}) {
    <div className="scene-landscape" aria-hidden="true"><div className="scene-sun"/><div className="scene-cloud scene-cloud-one"/><div className="scene-cloud scene-cloud-two"/><div className="scene-cloud scene-cloud-three"/>
     <svg className="scene-neighbourhood" viewBox="0 0 760 220" preserveAspectRatio="none"><path d="M0 220V151h30v-21h50v49h27v-69h27v-15h38v109h22v-42h44v-23h32v81h34V122h25v-20h41v118h43v-66h28v-32h46v83h30V141h31V83h37v137h37v-43h25v-24h45v67h25v-91h31v-16h34v107h30V154h35v66Z" fill="#8faeaf"/></svg>
     <svg className="scene-ground" viewBox="0 0 760 280" preserveAspectRatio="none"><path d="M0 30Q220-8 392 21T760 0V280H0Z" fill="#e5e8db"/><path d="M0 84 360 6l64 14L0 132Z" fill="#f6f1e6"/><path d="m760 79-344-62-45 13L760 128Z" fill="#f6f1e6"/><path d="m0 160 338 120H0Z" fill="#d7dfca"/><path d="m760 154-330 126h330Z" fill="#d1ddc4"/><path d="m0 219 155 61m605-63-148 63" stroke="#f8f5eb" strokeWidth="28"/><path d="M0 132 423 20M760 128 373 30" stroke="#c8cdbd" strokeWidth="2" opacity=".65"/></svg>
-    <svg className="scene-palms" viewBox="0 0 760 620" preserveAspectRatio="none"><g opacity=".52"><path d="m49 423 4-87m661 114-3-89" stroke="#a99b74" strokeWidth="5" strokeLinecap="round"/><g className="scene-palm-fronds" fill="#8aab8a"><path d="M53 341Q15 308 0 343q29-15 53-2Zm0 0q-12-51-42-27 23 0 42 27Zm0 0q21-49 45-26-28 2-45 26Zm0 0q44-23 58 12-31-20-58-12Zm658 24q-39-34-54-1 30-13 54 1Zm0 0q-15-51-44-28 25 1 44 28Zm0 0q21-51 45-29-28 3-45 29Zm0 0q44-24 58 11-31-18-58-11Z"/></g></g></svg>
+    <svg className="scene-palms" viewBox="0 0 760 620" preserveAspectRatio="none"><SaudiPalms background/></svg>
    </div>
    <div className="scene-world" aria-hidden="true"><div className="scene-floor"/><div className="scene-orbit scene-orbit-outer"><i/></div><div className="scene-orbit scene-orbit-inner"/>
-    <div className="scene-building-group"><Image className="scene-building" src="/assets/property-building.svg" width={760} height={700} alt="" priority draggable={false}/>
+    <div className="scene-building-group"><Image className="scene-building" src="/assets/property-building.svg?v=2" width={760} height={700} alt="" priority draggable={false}/>
      <svg className="scene-flag" viewBox="0 0 760 700" fill="none" focusable="false"><defs><linearGradient id="flag-pole" x1="198" y1="0" x2="203" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#8b9696"/><stop offset=".5" stopColor="#f8faf6"/><stop offset="1" stopColor="#7e8b8a"/></linearGradient><linearGradient id="flag-fold"><stop stopColor="#001e1445"/><stop offset=".22" stopColor="#ffffff18"/><stop offset=".48" stopColor="#001e1425"/><stop offset=".72" stopColor="#ffffff20"/><stop offset="1" stopColor="#001e1435"/></linearGradient></defs>
       <defs><clipPath id="property-window-mask"><path d="m270 186 98 45v269l-98-44V186Zm131 53 154-59v268l-154 60V239ZM154 350l94 46v121l-94-44V350Zm118 50 79-31v116l-79 31V400Z"/></clipPath><linearGradient id="property-window-shine"><stop stopColor="#fff" stopOpacity="0"/><stop offset=".5" stopColor="#fff5df" stopOpacity=".26"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient></defs>
       <g clipPath="url(#property-window-mask)"><path className="scene-glass-sheen" d="M-300-80h130L150 740H20L-300-80Z" fill="url(#property-window-shine)"/><path d="m317 278 18 8v31l-18-8v-31Zm155 49 18-7v30l-18 7v-30Z" fill="#f6cd88" opacity=".13"/></g>
-      <g className="scene-brand-plaque" transform="matrix(1 -.39 0 1 291 430)"><rect x="-3" y="-3" width="32" height="33" rx="2" fill="#f8f1e5" stroke="#c8b18e" strokeWidth="1.2"/><svg width="26" height="27" viewBox="560 40 310 340"><image href="/assets/brand.png" width="917" height="408"/></svg></g>
+      <BuildingSign/>
       <ellipse cx="201" cy="323" rx="9" ry="3" fill="#606f5b" opacity=".3"/><path d="M201 322V223" stroke="url(#flag-pole)" strokeWidth="4" strokeLinecap="round"/><circle cx="201" cy="221" r="3.8" fill="#d2b16f"/>
       <g className="scene-flag-cloth"><image href="/assets/saudi-flag.svg" x="203" y="228" width="90" height="60"/><rect x="203" y="228" width="90" height="60" fill="url(#flag-fold)"/></g>
+      <SaudiPalms/>
      </svg>
     </div>
    </div>
