@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "../app/globals.css";
 import "../app/experience.css";
 import "../app/polish.css";
+import "../app/journey.css";
 import {type Language} from "../lib/site";
 const arabic=localFont({src:"../assets/fonts/alexandria-arabic-variable.woff2",display:"swap",weight:"100 900",variable:"--font-arabic"});
 const latin=localFont({src:"../assets/fonts/inter-latin-variable.woff2",display:"swap",weight:"100 900",variable:"--font-latin"});

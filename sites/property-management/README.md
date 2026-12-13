@@ -39,6 +39,14 @@ Subtle glass reflections and a travelling service signal add depth to the scene 
 
 The property-type selector includes original SVG miniatures for residential, commercial and portfolio scenarios, with direct links that preselect the enquiry type. Its three views share their maximum natural height. The illustrative owner report has four manually selected topics with keyboard support and a stable detail panel; it explains report fields without using invented figures or implying a live owner portal. The main building includes the Tawod mark and background palms, and the four-step process uses coordinated marker cards. All new artwork is served locally or rendered as inline SVG.
 
+## Navigation and enquiry usability
+
+The homepage offers direct links to the service overview, property types, example report, process and FAQs. Property types appear before the report. Inner service, approach and enquiry pages share a three-link journey bar. Visible breadcrumbs and structured breadcrumb labels use the same short page names. Tablet/mobile navigation includes Home and closes on Escape, outside interaction, focus leaving the header or a desktop resize, with keyboard focus returned appropriately on Escape.
+
+The enquiry progress controls allow returning to completed stages and editing any stage from the summary. Future stages remain disabled until preceding validation succeeds. Values stay in React memory during stage changes, with a compact property recap during the later stages; they are not persisted across a page reload. Heading focus moves after the next stage has rendered and stays below the sticky header. Custom validation errors are focused and associated with the form. There is no change to validation rules, lead delivery, storage or advertising.
+
+On the enquiry page, floating contacts hide while the form intersects the viewport so they cannot cover fields, consent or actions. They return outside that area. Direct phone and WhatsApp links remain in the enquiry introduction, and the footer contacts are unchanged.
+
 ## Publication
 
 The approved production hostname is `fm.tawodco.com`, attached only to the independent `tawod-properties` project. Production uses `SITE_URL=https://fm.tawodco.com` and `SITE_INDEXABLE=true`; other environments remain non-indexable by default. Vercel hostnames also receive an `X-Robots-Tag: noindex, nofollow` header to keep the temporary URL out of search. Run the build and tests with the same `SITE_INDEXABLE` value. Public availability on the custom hostname depends on its external DNS record. Advertising is a separate launch step.

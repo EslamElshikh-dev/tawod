@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export type Language = "ar" | "en";
 export type PageName = "home" | "scope" | "approach" | "request" | "privacy";
+export const routeLabels:Record<Language,Record<PageName,string>>={
+ ar:{home:"الرئيسية",scope:"نطاق إدارة الأملاك",approach:"طريقة العمل",request:"طلب عرض إدارة",privacy:"الخصوصية"},
+ en:{home:"Home",scope:"Management scope",approach:"Our approach",request:"Management enquiry",privacy:"Privacy"},
+};
 export const pages: PageName[] = ["home", "scope", "approach", "request", "privacy"];
 export const siteUrl = (process.env.SITE_URL || "https://fm.tawodco.com").replace(/\/$/, "");
 export const indexable = process.env.SITE_INDEXABLE === "true";
@@ -546,7 +550,7 @@ export function schemaFor(lang: Language, page: PageName) {
     { "@type": "Organization", "@id": siteUrl + "/#organization", name: lang === "ar" ? "تعاود" : "Tawod", url: siteUrl, logo: siteUrl + "/assets/brand.png", contactPoint: [{ "@type": "ContactPoint", telephone: phone, contactType: "customer service", availableLanguage: ["Arabic", "English"], areaServed: "SA" }] },
     { "@type": "WebSite", "@id": siteUrl + "/#website", name: lang === "ar" ? "تعاود لإدارة وتشغيل وصيانة الممتلكات" : "Tawod Property Management, Operations & Maintenance", url: siteUrl, inLanguage: ["ar-SA", "en-SA"], publisher: { "@id": siteUrl + "/#organization" } },
     { "@type": "Service", "@id": siteUrl + "/#service", name: d.title.home, serviceType: lang === "ar" ? "إدارة الأملاك والتأجير ومتابعة التحصيل والتشغيل والصيانة" : "Property management, leasing, rent follow-up, operations and maintenance", provider: { "@id": siteUrl + "/#organization" }, areaServed: { "@type": "City", name: "Riyadh" }, url: siteUrl + pageUrl(lang), description: d.description },
-    ...(page !== "home" ? [{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : "Home", item: siteUrl + pageUrl(lang) }, { "@type": "ListItem", position: 2, name: d.title[page], item: siteUrl + pageUrl(lang, page) }] }] : []),
+    ...(page !== "home" ? [{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: lang === "ar" ? "الرئيسية" : "Home", item: siteUrl + pageUrl(lang) }, { "@type": "ListItem", position: 2, name: routeLabels[lang][page], item: siteUrl + pageUrl(lang, page) }] }] : []),
   ] };
 }
 
