@@ -15,3 +15,7 @@ fs.mkdirSync('assets/licenses', { recursive: true });
 write('assets/licenses/three-MIT.txt', fs.readFileSync('node_modules/three/LICENSE'));
 buildArabicVillaExperience();
 console.log(`Built on-demand 3D viewer: ${bytes.length} bytes (${gzipSync(bytes).length} gzip); no third-party runtime requests.`);
+
+// The Al Nafl hall is an independent, click-to-load scene.
+const nafl = await build({ entryPoints: ['lib/villa-3d/nafl-hall.mjs'], bundle: true, format: 'esm', target: 'es2020', minify: true, write: false, legalComments: 'none', treeShaking: true });
+write('assets/js/nafl-scene.mjs', nafl.outputFiles[0].contents);
