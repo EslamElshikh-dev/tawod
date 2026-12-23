@@ -86,7 +86,14 @@ const restaurant = {
   intro: 'Tawod transformed an existing kiosk in Al Narjis into a drive-through shawarma restaurant. The façade alterations, commercial kitchen fit-out and turnkey handover took 40 days.',
   photos: [['images/projects/sha-al-narjis/facade-night.webp', 'The illuminated Sha Shawarma restaurant façade in Al Narjis, Riyadh.']],
 };
+const nafl = {
+  id: 'nafl-villa', slug: 'nafl-villa', ar: '/project-nafl-villa-renovation-finishing.html',
+  name: 'Renovation and finishing of a villa in Al Nafl', location: 'Al Nafl, Riyadh', duration: '2 months',
+  intro: 'Tawod renovated and finished this villa in Al Nafl, Riyadh, in two months. See the reception rooms, double-height hall and main bedroom before and after the work.',
+  photos: [['images/projects/al-nafl-villa/outdoor-majlis-after.webp', 'The renovated outdoor majlis overlooking the garden in Al Nafl.']],
+};
 const projects = [
+  nafl,
   restaurant,
 {
   "id": "sahafa-villa",
@@ -216,6 +223,7 @@ export const englishPairs = [
 const fileFor = url => url === '/' ? 'index.html' : url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1);
 const alternates = (ar, en) => `<link rel='alternate' hreflang='ar-SA' href='${domain + ar}'>\n<link rel='alternate' hreflang='en-SA' href='${domain + en}'>\n<link rel='alternate' hreflang='x-default' href='${domain + ar}'>`;
 const englishRoutes = new Map(englishPairs.map(pair => [pair.ar, pair.en]));
+englishRoutes.set(nafl.ar + '#transformation', projectUrl(nafl) + '#transformation');
 englishRoutes.set(restaurant.ar + '#project-3d', projectUrl(restaurant) + '#project-3d');
 const header = (ar, url) => `<a class="skip-link" href="#main">Skip to content</a><header class="header en-header" id="header"><div class="container"><a class="logo" href="/en/" aria-label="Tawod — English home"><span class="contracting-logo-art"><img class="logo-img" src="/images/logo/tawod-logo-180.webp" width="180" height="80" alt="Tawod"></span><span class="contracting-brand-copy">General<br>Contracting</span></a><nav class="en-nav" id="en-nav" aria-label="Main navigation"><ul class="nav-links"><li><a class="${url === '/en/' ? 'active' : ''}" href="/en/">Home</a></li><li class="nav-services-item"><a class="${url.startsWith('/en/services/') ? 'active' : ''}" href="/en/#services">Services</a><button class="nav-services-toggle" id="en-services-toggle" type="button" aria-label="Show services" aria-controls="en-services-list" aria-expanded="false">${englishIcon('chevron-down')}</button><ul class="nav-services-dropdown" id="en-services-list">${services.map((service, i) => `<li><a class="nav-service-link" href="${serviceUrl(service)}"><span class="nav-service-number">0${i + 1}</span><span class="nav-service-copy"><strong>${service.name}</strong></span></a></li>`).join('')}</ul></li><li><a class="${url.startsWith('/en/projects/') ? 'active' : ''}" href="/en/projects/">Projects</a></li><li><a class="${url === '/en/about/' ? 'active' : ''}" href="/en/about/">About</a></li><li><a href="/blog/" lang="ar" aria-label="Blog articles in Arabic">Blog</a></li><li><a class="${url === '/en/contact/' ? 'active' : ''}" href="${url === '/en/' ? '/en/#contact' : '/en/contact/'}">Contact</a></li></ul></nav><div class="header-actions en-actions"><div class="lang-switch" aria-label="Select language"><a href="${ar}" lang="ar" hreflang="ar-SA">AR</a><span aria-hidden="true">/</span><a class="active" href="${url}" lang="en" hreflang="en-SA" aria-current="page">EN</a></div><a class="btn btn-outline-white" href="${url === '/en/' ? '/en/#contact' : '/en/contact/'}">Request a quote</a><button class="en-menu mobile-menu-btn" id="en-menu-toggle" type="button" aria-label="Open navigation" aria-controls="en-nav" aria-expanded="false">${englishIcon('bars')}</button></div></div></header>`;
 const footer = () => englishSharedFooter(englishRoutes, riyadh);
@@ -256,7 +264,25 @@ function restaurantPage(p) {
     schema: { '@type': 'CreativeWork', name: p.name, description: p.intro, creator: { '@id': organization['@id'] }, image: domain + '/' + p.photos[0][0], locationCreated: { '@type': 'Place', name: p.location } },
   });
 }
+function naflPage(p) {
+  const source = fs.readFileSync(fileFor(p.ar), 'utf8');
+  const markup = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)[1];
+  const routes = new Map(englishRoutes);
+  routes.set('/contact.html?service=restoration#form', '/en/contact/?service=restoration#form');
+  const main = localizeArabicMarkup(markup, routes, {
+    fragmentBase: '',
+    contactMessage: 'Hello Tawod, I saw your Al Nafl villa project and would like to discuss renovating and finishing my villa.',
+  });
+  const photos = [...new Set([...main.matchAll(/<a href="(\/images\/projects\/al-nafl-villa\/[^"]+)" data-nafl-photo/g)].map(m => domain + m[1]))];
+  return documentPage({
+    url: projectUrl(p), ar: p.ar, title: 'Turnkey villa renovation in Al Nafl, Riyadh', description: p.intro,
+    main, mainClass: 'sha-case nafl-case', heroImage: p.photos[0][0],
+    socialImage: 'images/projects/al-nafl-villa/cover.webp', socialAlt: 'The renovated garden majlis, main hall and main bedroom in Al Nafl',
+    schema: { '@type': 'CreativeWork', name: p.name, description: p.intro, creator: { '@id': organization['@id'] }, image: photos, spatialCoverage: { '@type': 'Place', name: p.location } },
+  }).replace('</body>', '<script src="/assets/js/nafl-villa.js" defer></script></body>');
+}
 function projectPage(p) {
+  if (p.id === nafl.id) return naflPage(p);
   if (p.id === restaurant.id) return restaurantPage(p);
   const variant = p.id === 'sahafa-villa' ? 'interior' : p.id === 'wadi-villa' ? 'entrance' : p.id;
   const heroPhoto = p.photos[0];

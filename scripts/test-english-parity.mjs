@@ -63,3 +63,26 @@ test('new Arabic copy requires a reviewed translation while backend field names 
  assert.throws(() => localizeArabicMarkup('<p>نص جديد يحتاج ترجمة</p>', new Map()), /English translation required/);
  assert.equal(localizeArabicMarkup('<input name="رقم_الجوال" value=""><p>رقم الجوال</p>', new Map()), '<input name="رقم_الجوال" value=""><p>Mobile number</p>');
 });
+test('Al Nafl pairs the same before and after photographs in both languages', () => {
+ const ar = main(read('project-nafl-villa-renovation-finishing.html'));
+ const en = main(read('en/projects/nafl-villa/index.html'));
+ const images = html => sources(html).filter(src => src.startsWith('images/projects/al-nafl-villa/'));
+ assert.deepEqual(images(en), images(ar));
+ assert.equal(new Set(images(ar)).size, 13);
+ for (const html of [ar, en]) {
+  const pairs = [...html.matchAll(/<div class="sha-pair">([\s\S]*?)<\/div>/g)];
+  assert.equal(pairs.length, 6);
+  for (const [, pair] of pairs) {
+   const [before, after] = images(pair);
+   assert.match(before, /-before\.webp$/);
+   assert.equal(after, before.replace('-before.webp', '-after.webp'));
+  }
+  assert.equal((html.match(/class="sha-stage"/g) || []).length, 5);
+  assert.ok(html.includes('id="transformation"'));
+  assert.ok(html.includes('id="project-3d"'));
+ }
+ assert.ok(en.includes('href="/en/contact/?service=restoration#form"'));
+ for (const file of ['en/index.html','en/projects/index.html']) {
+  assert.ok(main(read(file)).includes('/en/projects/nafl-villa/#transformation'));
+ }
+});

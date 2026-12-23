@@ -3,7 +3,7 @@
   "pages": {
     "https://tawodco.com/": {
       "fingerprint": "5ef956e04faa38ea66c1c50f217322f1af9655f3d9cd795b1710e9ca500e74aa",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-23"
     },
     "https://tawodco.com/about.html": {
       "fingerprint": "2694f55edba8717bb2c04d39774a25f7f842985768599dfcc53a514c2948d214",
@@ -1095,7 +1095,7 @@
     },
     "https://tawodco.com/en/": {
       "fingerprint": "657fdcd17d4e6d12026414375025a35df52fbac02340b3f69c180510bfde996b",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-23"
     },
     "https://tawodco.com/en/about/": {
       "fingerprint": "b1baa5baf302651958041ce9e8aaff3421bfb4ee9fc8cc4d525706c054c6bd37",
@@ -1107,7 +1107,7 @@
     },
     "https://tawodco.com/en/projects/": {
       "fingerprint": "3dd2249b6ab196e0496c6b6682009c06fa5b8f93079d7fb34b3e3852492dbf2c",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-23"
     },
     "https://tawodco.com/en/projects/arouba-mosque-villas/": {
       "fingerprint": "b11889ea07d3bf3bf5d0d00a1cad426aef2d3680959d2d4b6b1417c49074021a",
@@ -1124,6 +1124,10 @@
     "https://tawodco.com/en/projects/king-salman-park-tanks/": {
       "fingerprint": "1170a8e8ff1880501ffcce7c5792d693d39678f9d046224fa44fa032eb3eb593",
       "lastmod": "2026-11-07"
+    },
+    "https://tawodco.com/en/projects/nafl-villa/": {
+      "fingerprint": "72fdbdd8ee4040f1a4847f42dfe7a84c7543339755c6f585e4c354f497b044ec",
+      "lastmod": "2026-12-23"
     },
     "https://tawodco.com/en/projects/sahafa-villa/": {
       "fingerprint": "451c5e2bc07a15e136e25fb77100d2bf4efb24f1484fe032d49e4eb807106a96",
@@ -1385,6 +1389,10 @@
       "fingerprint": "95a9b43e458e12b3205cacacaf752ce5e91ed3e72f5ff654e2bb57fa10e554e2",
       "lastmod": "2026-11-07"
     },
+    "https://tawodco.com/project-nafl-villa-renovation-finishing.html": {
+      "fingerprint": "0aab63bd5e479031848e1102c6e1d32e0d85597e86b3c457f6aaace05bd641a0",
+      "lastmod": "2026-12-23"
+    },
     "https://tawodco.com/project-sahafa-villa-renovation-finishing.html": {
       "fingerprint": "4cbdec9237bece2478ed1443a074c8584ba72b082500b249d3ba15f8e0af831e",
       "lastmod": "2026-11-07"
@@ -1432,20 +1440,20 @@
   },
   "files": {
     "sitemap.xml": {
-      "fingerprint": "3dff4c2c2484aefa24a1bc04e4e430018974c302d0b3629b213434c0793fa662",
-      "lastmod": "2026-12-07"
+      "fingerprint": "db9c89c1e669963c53c4d3a99fdf2720328c961f4d8ccb5b8a8ae3c62b478e89",
+      "lastmod": "2026-12-23"
     },
     "sitemap-pages.xml": {
-      "fingerprint": "932afa43364694a8190470a158323470bcf494a5f747294cecc26c74267576ed",
-      "lastmod": "2026-12-07"
+      "fingerprint": "40e5f88a01746a734f7aef4fe8c94390f584265b8c3e3dc198c4a8ee198f4e61",
+      "lastmod": "2026-12-23"
     },
     "sitemap-blog.xml": {
       "fingerprint": "ca5064474b8fc29b45134e0ddb99a1a8de5f4096359f2b0a3612cbc61b1a31ff",
       "lastmod": "2026-12-07"
     },
     "sitemap-projects.xml": {
-      "fingerprint": "4775737d27de927fe58452a30cdc9a258e426cf6c5c17369c44ed8839bc331f0",
-      "lastmod": "2026-12-07"
+      "fingerprint": "509901cbbaa2cf8a091db0e45494fabaab0b75d7f35cc22ed0ec06d107cc58a9",
+      "lastmod": "2026-12-23"
     },
     "sitemap-maintenance.xml": {
       "fingerprint": "bda7af93b61994288626a01d5838d2200d890c5d24e8783c1461354d04d93d41",
