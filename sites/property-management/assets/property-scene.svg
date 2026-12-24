@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="700" viewBox="0 0 760 700" fill="none">
+<defs>
+ <linearGradient id="bg" x1="70" y1="0" x2="630" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <linearGradient id="front" x1="215" y1="160" x2="488" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#f1d8b7"/><stop offset="1" stop-color="#bc9874"/></linearGradient>
+ <linearGradient id="side" x1="450" y1="150" x2="570" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#9b795c"/><stop offset="1" stop-color="#554e45"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263d40"/><stop offset=".5" stop-color="#536862"/><stop offset="1" stop-color="#bdc1a8"/></linearGradient>
+ <linearGradient id="roof" x1="190" y1="100" x2="535" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1d9"/><stop offset="1" stop-color="#c4a17a"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+ <pattern id="window" width="39" height="66" patternUnits="userSpaceOnUse"><rect x="7" y="10" width="21" height="43" rx="1" fill="#334747"/><path d="M17 10v43M7 33h21" stroke="#a8ad95" stroke-opacity=".35"/></pattern>
+ <pattern id="windowside" width="35" height="66" patternUnits="userSpaceOnUse"><rect x="8" y="10" width="17" height="43" rx="1" fill="#263838"/><path d="M16 10v43" stroke="#74847a" stroke-opacity=".4"/></pattern>
+</defs>
+<rect width="760" height="700" rx="40" fill="url(#bg)"/>
+<path d="M0 410 740 700M0 335l760 300M0 267 760 560M0 195l760 295M0 122l760 298M150 0 0 580M252 0 63 700M358 0 170 700M470 0 278 700M577 0 390 700M687 0 498 700" stroke="#e7e8ec" stroke-opacity=".65"/>
+<ellipse cx="397" cy="563" rx="246" ry="49" fill="#575648" opacity=".23" filter="url(#shadow)"/>
+<path d="m82 487 306-111 294 132-300 133L82 487Z" fill="#c4c6b5"/>
+<path d="M82 487v15l300 141v-16L82 487Z" fill="#a1a797"/><path d="m382 627 300-119v15L382 643v-16Z" fill="#898e80"/>
+<path d="m112 487 272-97 269 119-270 113-271-135Z" fill="#e0ddcd"/>
+<path d="m167 458 85-31 225 101-86 35-224-105Z" fill="#bdbaa9"/>
+<path d="m198 456 58-20 203 91-62 24-199-95Z" fill="#f2eee1"/>
+<g opacity=".6" stroke="#bcb9a8"><path d="m167 493 224 100M191 484l225 99M216 476l225 98M241 467l225 98M265 458l225 97M289 449l225 98"/></g>
+<!-- Tall building: an illustrative asset, not a customer property. -->
+<path d="m255 168 190-71 128 58-188 74-130-61Z" fill="url(#roof)"/>
+<path d="M255 168v302l130 59V229l-130-61Z" fill="url(#front)"/>
+<path d="m385 229 188-74v304l-188 70V229Z" fill="url(#side)"/>
+<path d="m270 186 98 45v269l-98-44V186Z" fill="url(#glass)"/>
+<path d="m401 239 154-59v268l-154 60V239Z" fill="url(#glass)"/>
+<path d="M278 194v254m32-238v254m32-240v254m-72-222 98 45m-98 13 98 45m-98 13 98 45m-98 13 98 45m-98 13 98 45" stroke="#ddc5a5" stroke-width="8"/>
+<path d="m407 291 148-57m-148 115 148-57m-148 115 148-57m-148 115 148-57M432 227v268m36-283v268m36-282v267m35-282v268" stroke="#bda786" stroke-width="7"/>
+<path d="m254 171 131 61 190-74" stroke="#fff4df" stroke-width="5"/>
+<path d="m254 233 131 61 188-73m-319 73 131 61 188-73m-319 73 131 61 188-73m-319 73 131 61 188-73" stroke="#d0b18c" stroke-width="6"/>
+<path d="m274 164 170-62 109 51-168 65-111-54Z" fill="#e7d7be"/>
+<path d="m328 151 70-25 53 24-70 27-53-26Z" fill="#b9c2ad"/>
+<path d="m345 150 35-13 28 13-35 14-28-14Z" fill="#5f7864"/>
+<!-- Low-rise wing. -->
+<path d="m142 331 101-38 121 57-104 41-118-60Z" fill="#ecdbc3"/>
+<path d="M142 331v159l118 57V391l-118-60Z" fill="#d9be9a"/>
+<path d="m260 391 104-41v156l-104 41V391Z" fill="#9f8b71"/>
+<path d="m154 350 94 46v121l-94-44V350Z" fill="url(#glass)"/>
+<path d="m272 400 79-31v116l-79 31V400Z" fill="#304945"/>
+<path d="M176 361v122m28-109v122m28-110v122m-78-119 94 45m-94-5 94 45m49-68 54-21m-54 61 54-21" stroke="#d7c2a3" stroke-width="7"/>
+<path d="m142 334 118 58 105-41" stroke="#fff3dd" stroke-width="5"/>
+<!-- Courtyard. -->
+<path d="m424 544 102-39 77 34-101 42-78-37Z" fill="#c9ad87"/>
+<path d="m433 543 91-34 68 30-91 36-68-32Z" fill="#5b8379"/>
+<path d="m446 544 78-28 53 23-77 30-54-25Z" fill="#7da59a"/>
+<path d="m473 542 39-14 35 15-39 14-35-15Z" fill="#a5c3ac" opacity=".65"/>
+<!-- Trees and planting. -->
+<g><ellipse cx="174" cy="505" rx="27" ry="10" fill="#57644b" opacity=".2"/><path d="M174 493v-36" stroke="#7c6246" stroke-width="5"/><ellipse cx="174" cy="444" rx="24" ry="32" fill="#4e6750"/><ellipse cx="166" cy="436" rx="17" ry="26" fill="#718566"/></g>
+<g><ellipse cx="588" cy="482" rx="26" ry="9" fill="#57644b" opacity=".2"/><path d="M588 477v-39" stroke="#7c6246" stroke-width="5"/><ellipse cx="588" cy="422" rx="25" ry="34" fill="#4e6750"/><ellipse cx="580" cy="414" rx="17" ry="26" fill="#7b8a66"/></g>
+<g><path d="M293 587v-32" stroke="#7c6246" stroke-width="5"/><ellipse cx="293" cy="542" rx="22" ry="30" fill="#61795b"/><ellipse cx="286" cy="535" rx="15" ry="23" fill="#88956f"/></g>
+<g><path d="M529 602v-35" stroke="#7c6246" stroke-width="5"/><ellipse cx="529" cy="555" rx="22" ry="31" fill="#5b7355"/><ellipse cx="522" cy="548" rx="15" ry="24" fill="#899a72"/></g>
+<path d="m184 515 37 17m-13 9 37 17m318-47 36 16" stroke="#8e9676" stroke-width="12" stroke-linecap="round"/>
+<path d="m85 450 49 23m466 97 42-17" stroke="#f6b26d" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
