@@ -225,3 +225,9 @@ html:has(.nf-full),html:has(.nafl-view[open]) { overflow:hidden; }
  .nf-full .nf-foot small,.nf-full .nf-foot span { display:none; }
  .nf-full .nf-foot .nf-guide { height:31px; }
 }
+@media(max-width:360px) {
+ .nafl-case .nf-room-list { gap:3px; }
+ .nafl-case .nf-room-list .nf-thumb { font-size:.68rem; padding-inline:1px; }
+ .nafl-case .nf-viewer .nf-modes button { padding-inline:9px; font-size:.79rem; }
+ .nf-tour:not(.nf-full) .nf-screen:has(.nf-viewer:not([hidden])) { height:clamp(360px,60svh,435px); }
+}
