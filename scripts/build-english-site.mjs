@@ -272,14 +272,14 @@ function naflPage(p) {
   const main = localizeArabicMarkup(markup, routes, {
     fragmentBase: '',
     contactMessage: 'Hello Tawod, I saw your Al Nafl villa project and would like to discuss renovating and finishing my villa.',
-  });
+  }).replace("Renovation and finishing <span>Al Nafl villa", "Renovating the <span>Al Nafl villa");
   const photos = [...new Set([...main.matchAll(/<a href="(\/images\/projects\/al-nafl-villa\/[^"]+)" data-nafl-photo/g)].map(m => domain + m[1]))];
   return documentPage({
     url: projectUrl(p), ar: p.ar, title: 'Turnkey villa renovation in Al Nafl, Riyadh', description: p.intro,
-    main, mainClass: 'sha-case nafl-case', heroImage: p.photos[0][0],
+    main, mainClass: 'sha-case nafl-case',
     socialImage: 'images/projects/al-nafl-villa/cover.webp', socialAlt: 'The renovated garden majlis, main hall and main bedroom in Al Nafl',
     schema: { '@type': 'CreativeWork', name: p.name, description: p.intro, creator: { '@id': organization['@id'] }, image: photos, spatialCoverage: { '@type': 'Place', name: p.location } },
-  }).replace('</body>', '<script src="/assets/js/nafl-villa.js" defer></script></body>');
+  }).replace('</body>', '<script src="/assets/js/nafl-villa.js?v=20261224a" defer></script></body>');
 }
 function projectPage(p) {
   if (p.id === nafl.id) return naflPage(p);

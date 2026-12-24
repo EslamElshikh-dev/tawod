@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { englishPairs } from './build-english-site.mjs';
 import { localizeArabicMarkup } from './english-shared-layout.mjs';
@@ -84,5 +85,26 @@ test('Al Nafl pairs the same before and after photographs in both languages', ()
  assert.ok(en.includes('href="/en/contact/?service=restoration#form"'));
  for (const file of ['en/index.html','en/projects/index.html']) {
   assert.ok(main(read(file)).includes('/en/projects/nafl-villa/#transformation'));
+ }
+});
+test('Al Nafl room selectors match both photo galleries and all ten panorama assets', () => {
+ const dir = 'assets/projects/nafl-360/';
+ const catalog = JSON.parse(read(dir + 'rooms.json'));
+ const rooms = Object.keys(catalog);
+ assert.equal(rooms.length, 5);
+ for (const page of ['project-nafl-villa-renovation-finishing.html', 'en/projects/nafl-villa/index.html']) {
+  const html = main(read(page));
+  assert.deepEqual([...html.matchAll(/data-room="([^"]+)"/g)].map(m => m[1]), [...rooms, ...rooms]);
+  assert.deepEqual([...html.matchAll(/class="sha-stage" id="([^"]+)"/g)].map(m => m[1]), rooms);
+ }
+ for (const [id, room] of Object.entries(catalog)) {
+  assert.ok([room.yaw, room.pitch, room.fov].every(Number.isFinite));
+  for (const variant of ['before','after']) {
+   const [file, revision] = room[variant].split('?v=');
+   assert.equal(file, id + '-' + variant + '.webp');
+   const bytes = fs.readFileSync(dir + file);
+   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+   assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0,10), revision);
+  }
  }
 });

@@ -1,0 +1,39 @@
+{
+  "outdoor-majlis": {
+    "yaw": -0.297,
+    "pitch": -0.053,
+    "fov": 68,
+    "after": "outdoor-majlis-after.webp?v=758433a736",
+    "before": "outdoor-majlis-before.webp?v=e15b48b241"
+  },
+  "indoor-majlis": {
+    "yaw": -0.061,
+    "pitch": -0.017,
+    "fov": 68,
+    "after": "indoor-majlis-after.webp?v=fd8a63399c",
+    "before": "indoor-majlis-before.webp?v=276c0b87e7"
+  },
+  "interior-hall": {
+    "yaw": 0.058,
+    "pitch": 0.14,
+    "archYaw": 1.055,
+    "archPitch": 0.215,
+    "fov": 70,
+    "after": "interior-hall-after.webp?v=afe71fcff1",
+    "before": "interior-hall-before.webp?v=4774d88a47"
+  },
+  "womens-majlis": {
+    "yaw": 0.076,
+    "pitch": 0.026,
+    "fov": 72,
+    "after": "womens-majlis-after.webp?v=1400ed7260",
+    "before": "womens-majlis-before.webp?v=c364bccff0"
+  },
+  "main-bedroom": {
+    "yaw": 0.127,
+    "pitch": -0.035,
+    "fov": 68,
+    "after": "main-bedroom-after.webp?v=685c16725a",
+    "before": "main-bedroom-before.webp?v=28afd467d7"
+  }
+}
