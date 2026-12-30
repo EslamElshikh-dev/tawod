@@ -66,3 +66,26 @@
   .restoration-mobile-contact .btn { min-height:50px; padding:10px 12px; font-size:16px; border-radius:10px; }
   .restoration-page.menu-open .restoration-mobile-contact { visibility:hidden; }
 }
+
+/* Two real villa projects. Keep both views of the majlis visible without scripting. */
+.restoration-page .restoration-work { background:#faf8f4; }
+.restoration-work .restoration-section-head h2 { text-wrap:balance; }
+.restoration-work-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,3vw,48px); }
+.restoration-work-grid article { display:flex; flex-direction:column; min-width:0; }
+.restoration-work-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.restoration-work-grid figure { position:relative; margin:0; overflow:hidden; border-radius:16px; background:#e7e3dc; }
+.restoration-work-grid img { display:block; width:100%; height:auto; }
+.restoration-work-grid figcaption { position:absolute; inset-inline-start:10px; bottom:10px; padding:5px 12px; color:white; background:#1d1e26e8; border-radius:8px; font-size:13px; line-height:1.6; font-weight:600; }
+.restoration-work-grid h3 { margin:22px 0 8px; font-size:clamp(20px,2vw,25px); }
+.restoration-work-grid p,.restoration-work-request p { margin:0; max-width:66ch; line-height:1.95; color:#464950; }
+.restoration-work .restoration-work-link { align-self:flex-start; margin-block-start:auto; padding-block:13px 6px; color:#804922; font-weight:700; line-height:1.85; text-underline-offset:5px; text-decoration:underline; }
+.restoration-work-link span { display:inline-block; margin-inline-start:6px; }
+.restoration-work a:focus-visible { outline:3px solid #87502b; outline-offset:4px; }
+.restoration-work-request { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:32px; padding-top:24px; border-top:1px solid #d6cfc5; }
+.restoration-work-request .btn { flex-shrink:0; white-space:normal; text-align:center; min-height:48px; }
+@media (max-width:820px) {
+  .restoration-work-grid { grid-template-columns:1fr; gap:30px; }
+  .restoration-work-grid h3 { margin-top:16px; }
+  .restoration-work-grid figcaption { font-size:12px; padding:5px 9px; inset-inline-start:7px; bottom:7px; }
+  .restoration-work-request { flex-direction:column; align-items:stretch; gap:16px; margin-top:22px; }
+}
