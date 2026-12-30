@@ -59,9 +59,9 @@ function articleFromDirectory(slug) {
   const html = readFileSync(join(blogDir, slug, "index.html"), "utf8");
   const title = firstMatch(html, [/<h1\b[^>]*>([\s\S]*?)<\/h1>/i, /<title>([\s\S]*?)<\/title>/i]);
   const description = metaContent(html, "name", "description") || metaContent(html, "property", "og:description");
-  const image = (metaContent(html, "property", "og:image") || `${domain}/images/blog/construction-building-riyadh.webp`)
+  const image = (metaContent(html, "name", "tawod:card-image") || metaContent(html, "property", "og:image") || `${domain}/images/blog/construction-building-riyadh.webp`)
     .replace(/^https?:\/\/(?:www\.)?tawodco\.com/i, "");
-  const alt = metaContent(html, "property", "og:image:alt")
+  const alt = metaContent(html, "name", "tawod:card-alt") || metaContent(html, "property", "og:image:alt")
     || firstMatch(html, [/<img\b[^>]*\balt=["']([^"']+)["'][^>]*>/i])
     || title;
   const datePublished = firstMatch(html, [

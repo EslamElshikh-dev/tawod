@@ -22,6 +22,16 @@ for (const article of articles) {
   const { width, height } = await sharp(path).metadata();
   const url = `${domain}/blog/${article.slug}/`;
   const image = `${domain}${article.image}`;
+  // Keep the original field photo on cards when a separate landscape image is supplied for sharing.
+  const shareImage = article.shareImage ? domain + article.shareImage : image;
+  const shareSize = article.shareImage ? await sharp(join(root, article.shareImage.slice(1))).metadata() : { width, height };
+  const shareAlt = escape(article.shareAlt || article.imageAlt);
+  if (article.shareImage && (!article.shareAlt || shareSize.width < shareSize.height)) {
+    throw new Error(`Expected a described landscape share image for ${article.slug}`);
+  }
+  const cardMeta = article.shareImage
+    ? `<meta name="tawod:card-image" content="${image}"><meta name="tawod:card-alt" content="${escape(article.imageAlt)}">`
+    : '';
   const text = `${article.content} ${article.faq.flat().join(' ')} ${article.ctaContent}`.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const minutes = Math.ceil(text.split(/\s+/).length / 180);
   const headings = [...article.content.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
@@ -42,10 +52,10 @@ for (const article of articles) {
   const css = ['tawod-home', 'tawod-upgrades', 'tawod-inner', 'tawod-blog', 'tawod-article', 'tawod-system', 'tawod-blog-architecture'];
   const head = `<head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#1D1E26">
-    <title>${escape(article.seoTitle)}</title><meta name="description" content="${escape(article.description)}"><meta name="author" content="شركة تعاود للمقاولات العامة"><meta name="tawod:image-position" content="${escape(article.imagePosition)}">
+    <title>${escape(article.seoTitle)}</title><meta name="description" content="${escape(article.description)}"><meta name="author" content="شركة تعاود للمقاولات العامة"><meta name="tawod:image-position" content="${escape(article.imagePosition)}">${cardMeta}
     <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="ar-SA" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
-    <meta property="og:type" content="article"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="شركة تعاود للمقاولات العامة"><meta property="og:title" content="${escape(article.title)}"><meta property="og:description" content="${escape(article.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${escape(article.imageAlt)}"><meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}"><meta property="article:published_time" content="${date}"><meta property="article:modified_time" content="${date}">
-    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(article.title)}"><meta name="twitter:description" content="${escape(article.description)}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${escape(article.imageAlt)}">
+    <meta property="og:type" content="article"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="شركة تعاود للمقاولات العامة"><meta property="og:title" content="${escape(article.title)}"><meta property="og:description" content="${escape(article.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${shareImage}"><meta property="og:image:alt" content="${shareAlt}"><meta property="og:image:width" content="${shareSize.width}"><meta property="og:image:height" content="${shareSize.height}"><meta property="article:published_time" content="${date}"><meta property="article:modified_time" content="${date}">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(article.title)}"><meta name="twitter:description" content="${escape(article.description)}"><meta name="twitter:image" content="${shareImage}"><meta name="twitter:image:alt" content="${shareAlt}">
     <link rel="icon" href="/images/logo/tawod-logo.png" sizes="32x32" type="image/png"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     ${css.map(name => `<link href="/assets/css/${name}.css" rel="stylesheet">`).join('\n')}
     <script type="application/ld+json">${JSON.stringify(schema)}</script>

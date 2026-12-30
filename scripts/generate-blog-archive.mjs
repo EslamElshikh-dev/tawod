@@ -93,12 +93,12 @@ function articleFromDirectory(slug) {
   const description = original.description
     || metaContent(html, "name", "description")
     || metaContent(html, "property", "og:description");
-  const imageUrl = metaContent(html, "property", "og:image") || "/images/blog/construction-building-riyadh.webp";
+  const imageUrl = metaContent(html, "name", "tawod:card-image") || metaContent(html, "property", "og:image") || "/images/blog/construction-building-riyadh.webp";
   const image = original.image
     || imageUrl.replace(/^https?:\/\/(?:www\.)?tawodco\.com/i, "")
     || "/images/blog/construction-building-riyadh.webp";
   const alt = original.alt
-    || metaContent(html, "property", "og:image:alt")
+    || metaContent(html, "name", "tawod:card-alt") || metaContent(html, "property", "og:image:alt")
     || firstMatch(html, [/<img\b[^>]*\balt=["']([^"']+)["'][^>]*>/i])
     || title;
   const datePublished = firstMatch(html, [
