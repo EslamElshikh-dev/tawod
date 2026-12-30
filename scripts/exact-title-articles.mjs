@@ -1,3 +1,4 @@
+import { articles as december30 } from '../content/riyadh-exact-title-2026-12-30.mjs';
 import { articles as december7 } from '../content/riyadh-exact-title-2026-12-07.mjs';
 import { articles as november4 } from './exact-title-articles-2026-11-04.mjs';
 import { articles as november21 } from '../content/riyadh-construction-articles-2026-11-21.mjs';
@@ -16,6 +17,7 @@ const linkedNovember21 = november21.map(article => {
 });
 
 export const editions = new Map([
+  ['2026-12-30', december30],
   ['2026-12-07', december7],
   ['2026-11-04', november4],
   ['2026-11-21', [...linkedNovember21, ...projectGuides]],

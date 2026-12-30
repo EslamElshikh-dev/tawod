@@ -19,9 +19,9 @@ export async function syncHomepageLatest({ check = false } = {}) {
     const article = nodes.find(node => ['Article', 'BlogPosting'].includes(node['@type']) && node.datePublished);
     if (!article || !/^\d{4}-\d{2}-\d{2}/.test(article.datePublished)) continue;
     const meta = name => clean((html.match(/<meta\b[^>]*>/gi) || []).find(tag => attribute(tag, 'name') === name || attribute(tag, 'property') === name)?.match(/\bcontent=["']([^"']*)["']/i)?.[1]);
-    const image = meta('og:image').replace(/^https:\/\/(?:www\.)?tawodco\.com\//, '');
+    const image = (meta('tawod:card-image') || meta('og:image')).replace(/^https:\/\/(?:www\.)?tawodco\.com\//, '');
     const category = clean(html.match(/class=["']article-meta-line["'][^>]*>[\s\S]*?<span>[^<]*<\/span>\s*<span>([^<]+)<\/span>/i)?.[1]) || 'المقاولات والبناء';
-    articles.push({ slug: entry.name, date: article.datePublished, title: clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]), description: meta('description'), image, alt: meta('og:image:alt') || clean(article.headline), position: meta('tawod:image-position'), category });
+    articles.push({ slug: entry.name, date: article.datePublished, title: clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]), description: meta('description'), image, alt: meta('tawod:card-alt') || meta('og:image:alt') || clean(article.headline), position: meta('tawod:image-position'), category });
   }
   articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
   const latest = articles.slice(0, 6);
