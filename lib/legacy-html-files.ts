@@ -684,7 +684,7 @@ export const legacyHtmlHashes = {
   "en/services/electrical-plumbing/index.html": "facc625351400510e32831074de9610f9d2bc58b7e9290d46bab4d11430c6ffb",
   "en/services/finishing/index.html": "4415654fa611f03466344e19cf91917aaa99bb9bff2fabc6db0678647975c2fe",
   "en/services/interior-design/index.html": "2bfe41db6fc55cb4f6c54aa923268ef9866867e4383e27bb852f6f4b9f6d7b98",
-  "en/services/renovation/index.html": "11b4e6b3220730aa8a547c496ffeeda6f62a173c0134efcf569089bbaac203be",
+  "en/services/renovation/index.html": "1871b48e3ff49ad5165a3b069bfe90cab14c0fc87186a5e4a2870c4daeb65921",
   "en/services/turnkey/index.html": "eed8492c57ca5e50a617991ea18c2f38fc85d508684c1175523c2f7a7bd10a0d",
   "en/thank-you.html": "3ceeb79af9b7f7e66a6061b637c7c5fd161aac2a5ae0adac7c1cb3597eb28dec",
   "index.html": "76b69aecc790eff6fd1fae4cc8d23cdfdffbca5b722f288f4b3f34c486da6b21",
@@ -758,7 +758,7 @@ export const legacyHtmlHashes = {
   "service-decor.html": "8d5f431196b0cd28349fff7e96639cec769074677766b61b93107ffa05aae271",
   "service-finishing.html": "20808a1a6d3a2dc9360db083130a6484d3fe4ee189af308450364a31f5ec90f7",
   "service-mep.html": "548e937bc9eae07c390210680c9918dd733cda837d745eb792e052fdd975b4c1",
-  "service-restoration.html": "9827135a3b0c73604bcc5135a2ae1c29e40911ba75623790ea866ee84d614528",
+  "service-restoration.html": "2f5e2d8b867277621011d33817b0cabb0b46eef0a7fa3dce15ab98b66269e601",
   "service-turnkey.html": "18dceb4f1bab75910975157265685fb6c97b66d61a09be788e05e060a210b61d",
   "thank-you.html": "ca1538a8dafcc8581c26719091fcf19b4d2d6984eb80274c12e70234b31f059e"
 } as const;
