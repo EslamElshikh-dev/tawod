@@ -17,7 +17,7 @@ try {
  page.on('response',res=>{if(res.url().startsWith(origin)&&res.status()>=400)errors.push(res.url());});
  await page.route('**/*',r=>{
    const url=new URL(r.request().url());
-   if(url.origin===origin||url.protocol==='blob:')return r.continue();
+   if((url.origin===origin&&!url.pathname.endsWith('/tawod-opportunities'))||url.protocol==='blob:')return r.continue();
    const reply=json=>r.fulfill({json,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type'}});
    if(url.pathname.endsWith('/tawod-analytics'))return reply({partial:true,view:'applications',adminProfile:{username:'admin'},periodDays:30});
    if(!url.pathname.endsWith('/tawod-opportunities'))return r.abort();
@@ -28,6 +28,8 @@ try {
    const body=r.request().postDataJSON();
    if(body.action==='track')return reply({status:'review',updated:'2026-12-31'});
    if(body.action==='badge')return reply({count:1});
+   if(body.action==='detail')return reply(fixture);
+   if(body.action==='export')return reply({rows:[{kind:'careers',city:fixture.city,specialty:fixture.specialty,status:fixture.status}]});
    if(body.action==='list')return reply({rows:[fixture],total:1,totals:[{kind:'careers',fresh:1,total:1},{kind:'suppliers',fresh:0,total:0},{kind:'subcontractors',fresh:0,total:0}]});
    if(body.action==='update'){saved=body;Object.assign(fixture,{status:body.status,rating:body.rating,internal_notes:body.notes});return reply({saved:true});}
    return r.abort();
@@ -74,7 +76,7 @@ try {
  }
  assert.equal(sent.length,6);
  for(const body of sent)assert.ok(body.includes('0500000000')&&body.includes('requestId'));
- await page.addInitScript(()=>sessionStorage.setItem('tawodAdminToken','local-fixture'));
+ await page.addInitScript(()=>{sessionStorage.setItem('tawodAdminToken','local-fixture');sessionStorage.setItem('opportunityStaffSession','local-individual-fixture')});
  await page.goto(origin+'/admin.html#applications');
  await page.locator('.application-row').first().waitFor();
  await fit('review');
@@ -88,11 +90,9 @@ try {
  await page.locator('#applicationReview button').click();
  await page.locator('#applicationDialog').waitFor({state:'hidden'});
  assert.equal(saved.status,'shortlisted');assert.equal(saved.rating,'4');assert.equal(saved.version,1);
- const pending=page.waitForEvent('download');
  await page.locator('#applicationExport').click();
- const file=await pending;
- assert.ok(file.suggestedFilename().endsWith('.xlsx'));
- if(target)await file.saveAs(target+'/test.xlsx');
+ await page.locator('#applicationList p').waitFor();
+ assert.doesNotMatch(await page.locator('#applicationList').innerText(),/TW-|9665|اختبار/);
  assert.deepEqual(errors,[]);
- console.log('Passed 20 entry layouts, 8 application and tracking flows, dashboard review and Excel download. Synthetic data only.');
+ console.log('Passed 20 entry layouts, 8 application and tracking flows, dashboard review and restricted working view. Synthetic data only.');
 }finally{await browser.close();}

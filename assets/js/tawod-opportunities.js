@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const api='https://vddoeiggfcwllfxpirep.supabase.co/functions/v1/tawod-opportunities';
+  const api=location.origin+'/functions/v1/tawod-opportunities';
   const lang=document.documentElement.lang;
   const t=(ar,en)=>lang==='ar'?ar:en;
   const form=document.querySelector('form[data-kind]');
@@ -62,7 +62,7 @@
         try {await navigator.clipboard.writeText(data.reference);copy.textContent=t('تم النسخ','Copied');}
         catch {window.getSelection()?.selectAllChildren(ref);copy.textContent=t('انسخ الرقم المحدد','Copy the selected reference');}
       };
-      add('p',t('سيتواصل معك الفريق عند توفر فرصة مناسبة. لا حاجة للاتصال أو إعادة إرسال الطلب عبر واتساب.','The team will contact you if a suitable opportunity arises. No need to call or resend on WhatsApp.'));
+      add('p',t('سيتواصل معك الفريق بشأن طلبك عند الحاجة. لا حاجة للاتصال أو إعادة إرسال الطلب عبر واتساب.','The team will contact you about your application if needed. No need to call or resend on WhatsApp.'));
       add('a',t('متابعة حالة الطلب','Track request')).href='../track/';
     }
     result.focus();

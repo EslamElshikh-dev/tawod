@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "experiment/opportunities-privacy-110": false } },
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "out",

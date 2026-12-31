@@ -1,8 +1,8 @@
 (() => {
   'use strict';
-  const api='https://vddoeiggfcwllfxpirep.supabase.co/functions/v1/tawod-opportunities';
+  const api=location.origin+'/functions/v1/tawod-opportunities';
   const el=id=>document.getElementById(id);
-  const token=()=>sessionStorage.getItem('tawodAdminToken');
+  const token=()=>sessionStorage.getItem('opportunityStaffSession');
   const kinds={suppliers:'الموردون',subcontractors:'مقاولو الباطن',careers:'التوظيف'};
   const status={new:'جديد',review:'قيد المراجعة',contacted:'تم التواصل',approved:'معتمد',shortlisted:'مرشح',archived:'مؤرشف'};
   const extra={contact:'مسؤول التواصل',email:'البريد',coverage:'نطاق العمل',credit:'التوريد بالآجل',team:'حجم الفريق',qualification:'المؤهل',salary:'الراتب المتوقع بالريال',availability:'المباشرة',notes:'ملاحظات مقدّم الطلب'};
@@ -21,7 +21,7 @@
   async function request(body){
     const auth=token(),start=session;
     if(!auth)throw new Error('unauthorized');
-    const result=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token:auth}),credentials:'omit',cache:'no-store'});
+    const result=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+auth},body:JSON.stringify(body),credentials:'omit',cache:'no-store'});
     const data=await result.json();
     if(start!==session||auth!==token())throw new Error('expired');
     if(!result.ok)throw new Error(data.error||'failed');
@@ -67,7 +67,7 @@
     });
   }
   async function load(){
-    if(!token())return;
+    if(!token()){message.textContent='يلزم تسجيل دخول فردي للوصول إلى الطلبات.';return;}
     const key=++ticket;
     message.textContent='جارٍ تحميل الطلبات…';
     const next=el('nextApplications'),prev=el('previousApplications');
@@ -82,12 +82,15 @@
         const entry=create('button',null,list);
         entry.className='application-row';entry.type='button';
         const name=create('span',null,entry);
-        create('b',row.name,name);create('small',kinds[row.kind]+' · '+row.city,name);
+        create('b',kinds[row.kind],name);create('small',kinds[row.kind]+' · '+row.city,name);
         const field=create('span',row.specialty,entry);create('small',row.reference,field).dir='ltr';
         const when=create('span',date(row.created_at),entry);
-        create('small',(row.files.length?'مرفقات '+row.files.length:'بدون مرفقات')+(row.rating?' · '+row.rating+'/5':''),when);
+        create('small',(row.file_count?'مرفقات '+row.file_count:'بدون مرفقات')+(row.rating?' · '+row.rating+'/5':''),when);
         create('em',status[row.status],entry).dataset.state=row.status;
-        entry.onclick=()=>open(row);
+        entry.onclick=async()=>{
+          try {const full=await request({action:'detail',id:row.id});if(key===ticket)open(full)}
+          catch(e){message.textContent=explain(e)}
+        };
       }
       next.hidden=offset+data.rows.length>=data.total;prev.hidden=offset===0;
     }catch(e){if(ticket===key){list.replaceChildren();message.textContent=explain(e);}}
@@ -160,59 +163,17 @@
   el('newApplications').onclick=()=>{filters.reset();filters.elements.status.value='new';};
   window.TawodApplications={load,clear,badge};
 
-  // A single, uncompressed OOXML sheet. Inline text keeps mobile numbers and
-  // arbitrary applicant-supplied strings literal, including leading '=' signs.
-  function workbook(rows) {
-    const xml=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-    const sheet=rows.map((row,i)=>`<row r="${i+1}">${row.map((v,j)=>`<c r="${String.fromCharCode(65+j)}${i+1}" t="inlineStr"><is><t>${xml(v)}</t></is></c>`).join('')}</row>`).join('');
-    const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships';
-    const relationship=(path,type)=>`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${type}" Target="${path}"/></Relationships>`;
-    const files={
-      '[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
-      '_rels/.rels':relationship('xl/workbook.xml','officeDocument'),
-      'xl/workbook.xml':`<workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${rel}"><sheets><sheet name="طلبات تعاود" sheetId="1" r:id="rId1"/></sheets></workbook>`,
-      'xl/_rels/workbook.xml.rels':relationship('worksheets/sheet1.xml','worksheet'),
-      'xl/worksheets/sheet1.xml':`<worksheet xmlns="${ns}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="${rows[0].length}" width="26" customWidth="1"/></cols><sheetData>${sheet}</sheetData><autoFilter ref="A1:${String.fromCharCode(64+rows[0].length)}${rows.length}"/></worksheet>`
-    };
-    const encode=s=>new TextEncoder().encode(s);
-    const u16=v=>[v&255,(v>>>8)&255],u32=v=>[...u16(v),...u16(v>>>16)];
-    const parts=[],directory=[];
-    let start=0;
-    for(const [path,body] of Object.entries(files)){
-      const name=encode(path),data=encode(body);
-      let crc=0xffffffff;
-      for(const byte of data){crc^=byte;for(let b=0;b<8;b++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
-      const base=[...u16(20),0,0,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(name.length),0,0];
-      const header=new Uint8Array([80,75,3,4,...base,...name]);
-      parts.push(header,data);
-      directory.push(80,75,1,2,20,0,...base,0,0,0,0,0,0,0,0,0,0,...u32(start),...name);
-      start+=header.length+data.length;
-    }
-    const count=Object.keys(files).length;
-    return new Blob([...parts,new Uint8Array(directory),new Uint8Array([80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(directory.length),...u32(start),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  }
-  el('applicationExport').onclick=async event=>{
-    const button=event.currentTarget;
-    button.disabled=true;
-    const params=Object.fromEntries(new FormData(filters)), records=new Map(),start=session;
+  // A bounded working view replaces unrestricted local Excel downloads.
+  el('applicationExport').textContent='عرض محدود للصفحة الحالية';
+  el('applicationExport').onclick=async()=>{
     try{
-      let total=0,i=0;
-      do {
-        const data=await request({...params,action:'list',offset:i});
-        if(session!==start)return;
-        for(const row of data.rows)records.set(row.id,fields(row));
-        total=data.total;i+=data.rows.length;
-        if(!data.rows.length)break;
-        message.textContent='جارٍ تجهيز '+records.size+' من '+total;
-      }while(i<total);
-      const rows=[...records.values()];
-      if(!rows.length){message.textContent='لا توجد طلبات للتصدير.';return;}
-      const blob=workbook([rows[0].map(([title])=>title),...rows.map(row=>row.map(([,v])=>v))]);
-      const link=create('a');link.href=URL.createObjectURL(blob);
-      link.download='Tawod-Applications-'+new Date().toISOString().slice(0,10)+'.xlsx';
-      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),20000);
-      message.textContent='تم تجهيز '+records.size+' طلب في ملف Excel. يحتوي الملف على بيانات خاصة.';
-    }catch(e){if(session===start)message.textContent=explain(e);}
-    finally{button.disabled=false;}
+      const data=await request({...Object.fromEntries(new FormData(filters)),action:'export',offset});
+      list.replaceChildren();
+      message.textContent='عرض مؤقت دون بيانات الاتصال. ينتهي عند مغادرة الصفحة أو خلال خمس دقائق.';
+      for(const row of data.rows)create('p',[kinds[row.kind],row.city,row.specialty,status[row.status]].join(' · '),list);
+      const key=++ticket;
+      setTimeout(()=>{if(key===ticket)clear()},300000);
+    }catch(e){message.textContent=explain(e)}
   };
+  window.addEventListener('pagehide',clear);
 })();

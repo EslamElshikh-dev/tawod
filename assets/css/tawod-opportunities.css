@@ -76,3 +76,14 @@ footer a{padding-block:8px}
   form{grid-template-columns:minmax(0,1fr);gap:14px}small{font-size:11px}.choices a{font-size:14px;padding-inline:13px}
 }
 @media(max-width:370px){body{padding-inline:10px}[lang=en] nav{display:grid;grid-template-columns:1fr 1fr}[lang=en] nav a{flex-direction:row;font-size:11px;min-height:42px}header{gap:7px}.brand{padding-inline-start:7px}.language{padding-inline:6px}}
+.privacy{max-width:810px;margin:24px auto;overflow-wrap:anywhere}
+.privacy h1{color:var(--ink);font-size:clamp(24px,4vw,36px);margin:8px 0 20px}
+.privacy .kicker,.privacy a,.disclosure a{color:var(--copper);font-weight:600}
+.privacy section{margin:14px 0;padding:clamp(16px,4vw,32px);background:#fff;border:1px solid var(--line);border-radius:18px}
+.privacy form,.privacy details,.privacy p,.privacy button{margin-block:14px}
+.privacy [hidden]{display:none!important}
+.privacy article,.disclosure{padding:15px;background:#f8f4ee;border-radius:12px;line-height:1.95;margin-block:10px;font-size:14px}
+.privacy article button{margin:5px;padding:8px 12px;border:1px solid #bc9e80;border-radius:9px}
+.privacy pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.privacy button{max-width:100%;white-space:normal}
+footer{flex-wrap:wrap;gap:12px}

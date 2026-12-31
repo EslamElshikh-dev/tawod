@@ -1,3 +1,4 @@
+import { buildPrivacy } from './prepare-privacy.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -10,6 +11,7 @@ function asset(path) {
 export function buildOpportunities(directory) {
   const css=asset('assets/css/tawod-opportunities.css'), js=asset('assets/js/tawod-opportunities.js');
   for (const en of [false,true]) {
+    buildPrivacy(directory,en,css);
     const t=(ar,english)=>en?english:ar;
     const home=en?'/en/':'/', prefix=home+'opportunities/';
     const links=[
@@ -68,10 +70,12 @@ export function buildOpportunities(directory) {
           <small><bdi>${formats}</bdi> · ${t((job?'ملف واحد':supply?'ملفان كحد أقصى':'حتى 3 صور')+' · 3 م.ب للملف'+(job?'':' و6 م.ب للإجمالي'),`Up to ${amount} file(s) · 3 MB each${job?'':', 6 MB total'}`)}</small>
         </label>
         <input name="website" hidden tabindex="-1" autocomplete="off">
-        <details class="wide"><summary>${t('كيف نستخدم بياناتك؟','How we use your data')}</summary>
-          <p>${t('تستخدم تعاود بياناتك ومرفقاتك لمراجعة الطلب والتواصل معك عند وجود فرصة مناسبة. تُحفظ في مساحة خاصة على Supabase في ألمانيا ويقتصر الاطلاع عليها على الإدارة المخوّلة. لطلب التصحيح أو الحذف، راسل info@tawodco.com مع رقم الطلب. لا تُرفق هويتك أو بياناتك البنكية.','Tawod uses your details and files to review your application and contact you about suitable opportunities. We store them privately on Supabase in Germany for authorised management only. For corrections or deletion, email info@tawodco.com with your reference. Do not upload identity or banking documents.')}</p>
-        </details>
-        <label class="wide consent"><input type="checkbox" name="consent" value="yes" required><span>${t('أوافق على حفظ بياناتي ومرفقاتي لمراجعة الطلب والتواصل معي عند توفر فرصة مناسبة وفق','I consent to storage of my information and files for review and contact about suitable opportunities under the')} <a href="/privacy-policy.html" target="_blank" rel="noopener">${t('سياسة الخصوصية','privacy policy (Arabic)')}</a>.</span></label>`;
+        <input type="hidden" name="notice" value="opportunities-v2">
+        <div class="wide disclosure">${t('تحفظ شركة تعاود للمقاولات العامة طلبك ومرفقاتك الاختيارية لدى Supabase في ألمانيا لمراجعته والتواصل بشأنه. نتلفها عند انتهاء الحاجة ما لم يلزم حفظها نظاماً. تجنب إرفاق الهوية والبيانات البنكية والصحية.','Tawod General Contracting stores your application and optional files with Supabase in Germany for review and related contact. We erase them when no longer needed unless required by law. Omit ID, health and banking information.')}
+        <a href="${prefix}privacy/" target="_blank" rel="noopener">${t('سياسة الخصوصية','Privacy notice')}</a> ·
+        <a href="${prefix}rights/" target="_blank" rel="noopener">${t('حقوقي وسحب الموافقة','My rights and withdrawal')}</a></div>
+        <label class="wide consent"><input type="checkbox" name="consent" value="yes" required><span>${t('أوافق على معالجة بياناتي ومرفقاتي لمراجعة هذا الطلب والتواصل معي بشأنه.','I consent to processing my information and attachments to review this application and contact me about it.')}</span></label>
+        <label class="wide consent"><input type="checkbox" name="future" value="yes"><span>${t('اختياري · أوافق على حفظ الجوال والتخصص والمدينة للتواصل بشأن فرص مماثلة لمدة تصل إلى ستة أشهر من موافقتي.','Optional · Keep my mobile number, specialty and city to contact me about similar opportunities for up to six months from my consent.')}</span></label>`;
       return `<form method="post" data-kind="${slug}">
         <h2 class="wide">${track?t('بيانات المتابعة','Request details'):t(job?'بيانات المتقدّم':supply?'بيانات المورّد':'بيانات المقاول',job?'Applicant details':supply?'Supplier details':'Contractor details')}</h2>
         ${fieldset}
@@ -106,7 +110,7 @@ export function buildOpportunities(directory) {
   </div></aside>
   <section>${slug?form(slug):`<h2>${t('اختر نوع الطلب','Choose a request')}</h2><div class="choices">${links.map(([key])=>tab(key,info[key][0],slug)).join('')}</div>`}</section>
 </div></main>
-<footer><a href="${home}">${t('العودة للرئيسية','Back to home')}</a><a href="/privacy-policy.html">${t('سياسة الخصوصية','Privacy (Arabic)')}</a></footer>
+<footer><a href="${home}">${t('العودة للرئيسية','Back to home')}</a><a href="${prefix}rights/">${t('حقوق بياناتي','My data rights')}</a><a href="${prefix}privacy/">${t('سياسة الخصوصية','Privacy notice')}</a></footer>
 </body></html>`;
       mkdirSync(dest,{recursive:true});
       writeFileSync(join(dest,'index.html'),html);

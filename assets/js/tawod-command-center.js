@@ -1043,7 +1043,7 @@
   function logoutNow(message) {
     if (loadController) loadController.abort();
     loadController = null;
-    sessionStorage.removeItem(TOKEN_KEY); token = ''; payload = null;
+    sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem('opportunityStaffSession'); token = ''; payload = null;
     window.TawodApplications?.clear();
     loadTicket++; notificationTicket++; notificationPending = false;
     notificationFeed = null; notificationRows = []; closeHeaderPanels(); closeNavigation();
