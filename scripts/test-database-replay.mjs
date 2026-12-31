@@ -4,9 +4,12 @@ import { fresh,replayMigrations,asRole,denied,assertRls } from '../tests/helpers
 const db=await fresh();
 try {
  const files=await replayMigrations(db);assert.ok(files.length>=30);
- await assertRls(db,22);
+ await assertRls(db,24);
  for(const role of ['anon','authenticated']) {
   await denied(db,role,null,'select * from public.tawod_analytics_events');
+  await denied(db,role,null,"select * from public.tawod_opportunities");
+  await denied(db,role,null,"insert into public.tawod_opportunities default values");
+  await denied(db,role,null,"select public.tawod_opportunity_limit('test',2)");
   await denied(db,role,null,'select * from public.tawod_maintenance_customers');
   await denied(db,role,null,"select public.tawod_maintenance_save('save_request','{}','admin')");
  }
@@ -27,5 +30,5 @@ try {
  const afterSubmit=(await db.query('select (select count(*)::int from public.tawod_maintenance_customers) customers,(select count(*)::int from public.tawod_maintenance_requests) requests,(select count(*)::int from public.tawod_maintenance_activity) activity')).rows[0];
  assert.deepEqual(afterSubmit,beforeSubmit,'unsupported website submission must not create partial records');
  for(const role of ['anon','authenticated']) await denied(db,role,null,"select public.tawod_maintenance_workspace('submit','{}','website')");
- console.log(`Verified complete replay of ${files.length} migrations, 22 RLS-protected public tables, analytics INSERT/SELECT-only access, service maintenance RPC/CRUD, and browser denial.`);
+ console.log(`Verified complete replay of ${files.length} migrations, 24 RLS-protected public tables, analytics INSERT/SELECT-only access, service maintenance RPC/CRUD, and browser denial.`);
 } finally { await db.close(); }

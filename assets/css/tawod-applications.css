@@ -1,0 +1,38 @@
+#applications,#applicationDialog{--ap-ink:#21242e;--ap-border:#dce3ea;--ap-blue:#174b82;color:var(--ap-ink);font-family:inherit}
+#applications [hidden],#applicationDialog [hidden],#newApplications[hidden]{display:none!important}
+#applications :is(input,select,button),#applicationDialog :is(button,select,textarea,a){font:inherit;font-size:13px;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--ap-border);color:var(--ap-ink);border-radius:11px;background:white;line-height:1.65}
+#applications button,#applicationDialog :is(button,a){cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+#applications button:disabled,#applicationDialog button:disabled{opacity:.5;cursor:wait}
+#applications button:hover,#applicationDialog :is(button,a):hover{border-color:var(--ap-blue);color:var(--ap-blue)}
+#applicationDialog button[type=submit],#applications button[type=submit]{background:var(--ap-blue);color:white}
+#applications .application-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#applications .application-totals button{display:flex;flex-direction:column;align-items:flex-start;padding:17px;gap:4px;text-align:start}
+#applications .application-totals button[aria-pressed=true]{border-color:var(--ap-blue);background:#edf6ff}
+.application-totals strong{font-size:24px;font-weight:650}
+.application-totals span,#newApplications{color:#176246;font-size:13px}
+#newApplications{display:block;border-radius:10px;padding:10px 14px;background:#e6f6ed;margin:8px;font-weight:600}
+.application-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.application-filters label{display:flex;flex-direction:column;gap:6px;font-weight:550;font-size:13px}
+.application-full,.application-buttons{grid-column:1/-1}
+.application-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#applicationList{display:grid;margin:10px 0 16px;gap:9px}
+#applicationMessage,#applicationError{font-size:13px;margin:12px 0;line-height:1.8}
+#applicationError{color:#9d3025}
+#applicationError:empty{display:none}
+#applications .application-row{width:100%;display:grid;grid-template-columns:1.4fr 1.2fr minmax(95px,.8fr) auto;gap:10px;align-items:center;padding:15px;text-align:start;overflow-wrap:anywhere}
+.application-row span{display:grid;gap:4px;min-width:0}
+.application-row small,#applicationDetail dt{color:#5b6f85;font-weight:400;font-size:12px}
+.application-row b{font-weight:600;color:var(--ap-blue)}
+.application-row em{border-radius:8px;padding:5px 10px;background:#edf5fd;color:var(--ap-blue);font-style:normal;font-size:12px}
+.application-row em[data-state=new]{background:#fdf1de;color:#784016}
+#applicationDialog{background:#fff;width:min(660px,calc(100% - 24px));padding:22px;max-height:88vh;max-height:88dvh;border:0;border-radius:18px;box-shadow:0 18px 80px #11182733;margin:auto;overscroll-behavior:contain;overflow:auto}
+#applicationDialog::backdrop{background:#11182788}
+#applicationDialog .drawer-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 0 12px}
+#applicationTitle{font-size:17px;overflow-wrap:anywhere}
+#applicationDetail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;background:#f7f9fb;padding:14px;border-radius:12px;font-size:14px}
+#applicationDetail dd{margin:3px 0;overflow-wrap:anywhere}
+#applicationReview{grid-template-columns:1fr 1fr;padding-top:14px;margin-top:16px;border-top:1px solid var(--ap-border)}
+#applicationDialog textarea{resize:vertical;width:100%}
+@media(max-width:760px){.application-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#applications .application-totals{gap:6px}#applications .application-totals button{padding:10px;font-size:11px}#applications .application-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:11px}.application-row em{justify-self:start}
+#applicationDialog{padding:15px}#applications :is(input,select),#applicationDialog :is(select,textarea){font-size:16px;max-width:100%}#applicationFilters label:first-child{grid-column:1/-1}.application-filters label{min-width:0}.application-buttons button{flex:auto}}
+@media(max-width:430px){#applicationDetail dl{grid-template-columns:1fr}#applicationReview{grid-template-columns:1fr}#applications .application-totals button{font-size:11px;padding:8px}.application-totals span{font-size:10px}}

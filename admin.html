@@ -10,6 +10,7 @@
 <link rel="icon" href="/images/logo/tawod-logo.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/tawod-admin.css">
 <link rel="stylesheet" href="/assets/css/tawod-admin-ads.css">
+<link rel="stylesheet" href="/assets/css/tawod-applications.css">
 <link rel="stylesheet" href="/assets/css/tawod-command-center.css?v=20261004-light-1">
 <link rel="stylesheet" href="/assets/css/tawod-command-light.css?v=20261005-layout-1">
 <meta name="creator" content="المهندس إسلام الشيخ"><style id="eslam-developer-credit-style">:root{--es-credit-accent:#e7ab4b}
@@ -85,12 +86,12 @@
     <button id="closeNavigation" class="icon-button nav-close" type="button" aria-label="إغلاق القائمة"><svg class="cc-icon" aria-hidden="true"><use href="#cc-i-close"></use></svg></button>
     <a class="brand" href="/" aria-label="العودة إلى موقع تعاود"><img src="/images/logo/tawod-logo.png" width="76" height="34" alt="تعاود"><span><b>TAWOD</b><small>Command Center</small></span></a>
     <nav class="side-nav" id="adminNav" aria-label="أقسام لوحة الإدارة">
-      <div class="nav-group"><span>مساحة العمل</span><a class="is-active" href="#executive" data-icon="home">نظرة عامة</a><a href="#followups" data-icon="calendar">المتابعات <b id="navFollowupBadge" hidden></b></a><a href="#decisions" data-icon="check">القرارات والتنفيذ</a></div>
+      <div class="nav-group"><span>مساحة العمل</span><a class="is-active" href="#executive" data-icon="home">نظرة عامة</a><a href="#followups" data-icon="calendar">المتابعات <b id="navFollowupBadge" hidden></b></a><a href="#decisions" data-icon="check">القرارات والتنفيذ</a><a href="#applications" data-icon="board">الموردون والتوظيف <b id="navApplications" hidden></b></a></div>
       <div class="nav-group"><span>المبيعات</span><a href="#customers" data-icon="message">ملفات العملاء</a><a href="#sales-pipeline" data-icon="board">الفرص والعقود</a><a href="#commercial" data-icon="chart">النتائج التجارية</a><a href="#funnel" data-icon="funnel">مسار التحويل</a><a href="#leads" data-icon="message">سجل التواصل</a></div>
       <div class="nav-group"><span>التسويق</span><a href="#google-ads" data-icon="megaphone">Google Ads</a><a href="#business-profile" data-icon="pin">الملف التجاري</a><a href="#social" data-icon="social">السوشيال ميديا</a><a href="#acquisition" data-icon="sources">مصادر الاكتساب</a></div>
       <div class="nav-group"><span>التحليل</span><a href="#trend" data-icon="trend">اتجاه الأداء</a><a href="#performance" data-icon="pages">الصفحات والخدمات</a><a href="#measurement" data-icon="check">دقة القياس</a></div>
     </nav>
-    <div class="sidebar-status"><div><i class="live-dot"></i><span>First-party Analytics</span></div><small>بيانات مجهولة الهوية؛ لا نخزن الاسم أو الجوال أو نص الرسائل.</small></div>
+    <div class="sidebar-status"><div><i class="live-dot"></i><span>First-party Analytics</span></div><small>إحصائيات الزيارات منفصلة عن بيانات العملاء وطلبات التقديم.</small></div>
   </aside>
 
   <main class="workspace" id="adminWorkspace">
@@ -102,7 +103,7 @@
     <div class="workspace-context"><nav class="route-links" id="routeLinks" aria-label="مسارات مرتبطة بالقسم"></nav><span class="header-sync" id="headerSyncStatus">جاري قراءة البيانات</span></div>
     <div id="toolsMenu" class="header-menu tools-menu" hidden><button id="copyButton" type="button" data-icon="copy">نسخ الملخص</button><button id="printButton" type="button" data-icon="print">طباعة القسم الحالي</button></div>
     <div id="accountMenu" class="header-menu account-menu" hidden><div class="account-menu-identity"><span class="account-avatar" id="accountMenuAvatar"></span><div><strong id="accountMenuName">حساب الإدارة</strong><small id="accountUsername">admin</small></div></div><button id="editAccountButton" type="button" data-icon="edit">الصورة واسم العرض</button><button id="logoutButton" class="logout-action" type="button" data-icon="logout">تسجيل الخروج</button></div>
-    <aside class="notification-drawer" id="notificationDrawer" hidden aria-label="الإشعارات والأحداث المسجلة" tabindex="-1"><div class="drawer-head"><div><span class="micro-label">ACTIVITY CENTER</span><h2>الإشعارات</h2></div><button id="closeNotifications" class="icon-button" type="button" aria-label="إغلاق الإشعارات"><svg class="cc-icon" aria-hidden="true"><use href="#cc-i-close"></use></svg></button></div><div class="notification-tabs"><button id="notificationEventsTab" type="button" class="is-active" aria-pressed="true">الأحداث <b id="notificationUnreadCount">0</b></button><button id="notificationAlertsTab" type="button" aria-pressed="false">يحتاج متابعة <b id="notificationAlertCount">0</b></button></div><div id="notificationEventPanel"><div class="notification-toolbar"><label><input id="notificationUnreadOnly" type="checkbox"> غير المقروءة فقط</label><button type="button" id="markNotificationsRead">تعليم الكل كمقروء</button></div><div id="notificationList" class="notification-list"></div></div><div id="notificationAlertPanel" hidden><div id="notificationAlertList" class="notification-list"></div></div><p id="notificationFeedStatus" class="notification-feed-status">آخر 7 أيام · يتم الفحص دوريًا</p></aside>
+    <aside class="notification-drawer" id="notificationDrawer" hidden aria-label="الإشعارات والأحداث المسجلة" tabindex="-1"><div class="drawer-head"><div><span class="micro-label">ACTIVITY CENTER</span><h2>الإشعارات</h2></div><button id="closeNotifications" class="icon-button" type="button" aria-label="إغلاق الإشعارات"><svg class="cc-icon" aria-hidden="true"><use href="#cc-i-close"></use></svg></button></div><div class="notification-tabs"><button id="notificationEventsTab" type="button" class="is-active" aria-pressed="true">الأحداث <b id="notificationUnreadCount">0</b></button><button id="notificationAlertsTab" type="button" aria-pressed="false">يحتاج متابعة <b id="notificationAlertCount">0</b></button></div><a id="newApplications" hidden href="#applications"></a><div id="notificationEventPanel"><div class="notification-toolbar"><label><input id="notificationUnreadOnly" type="checkbox"> غير المقروءة فقط</label><button type="button" id="markNotificationsRead">تعليم الكل كمقروء</button></div><div id="notificationList" class="notification-list"></div></div><div id="notificationAlertPanel" hidden><div id="notificationAlertList" class="notification-list"></div></div><p id="notificationFeedStatus" class="notification-feed-status">آخر 7 أيام · يتم الفحص دوريًا</p></aside>
 
     <div class="preview-note" id="previewNotice" hidden><strong>وضع المعاينة</strong><span>زيارات Vercel لا تدخل في بيانات Production.</span></div>
 
@@ -147,6 +148,23 @@
       <div class="two-column compact-top"><article class="panel"><div class="panel-title"><div><span class="micro-label">قنوات الإحالة</span><h3>اتصال أم واتساب؟</h3></div></div><div id="channelSplit" class="channel-list"></div></article><article class="panel"><div class="panel-title"><div><span class="micro-label">وضوح القياس</span><h3>كيف تُحسب الأرقام؟</h3></div></div><div id="reconciliationBox" class="reconciliation-box"></div></article></div>
     </section>
 
+    <section class="admin-section" id="applications" hidden>
+      <div class="section-heading"><div><p class="eyebrow">TAWOD OPPORTUNITIES</p><h2>الموردون ومقاولو الباطن والتوظيف</h2></div><p>كل فترات التقديم · مستقلة عن تقارير المبيعات والإعلانات</p></div>
+      <div id="applicationTotals" class="application-totals"></div>
+      <article class="panel compact-top">
+        <form id="applicationFilters" class="application-filters" autocomplete="off">
+          <label>البحث<input name="search" type="search" placeholder="الاسم أو الجوال أو رقم الطلب" maxlength="100"></label>
+          <label>المسار<select name="kind"><option value="">كل الطلبات</option><option value="suppliers">الموردون</option><option value="subcontractors">مقاولو الباطن</option><option value="careers">التوظيف</option></select></label>
+          <label>الحالة<select name="status"><option value="">كل الحالات</option></select></label>
+          <label>المدينة<input name="city" type="search" maxlength="70"></label>
+          <label>التخصص أو المنتج<input name="specialty" type="search" maxlength="110"></label>
+          <label>الخبرة من سنة<input name="years" type="number" min="0" max="75" placeholder="الكل"></label>
+          <div class="application-buttons"><button type="submit">بحث وتحديث</button><button type="reset">مسح الفلاتر</button><button type="button" id="applicationExport">تصدير Excel</button></div>
+        </form>
+        <p id="applicationMessage" role="status"></p><div id="applicationList"></div>
+        <div class="application-buttons"><button id="previousApplications" type="button" hidden>السابق</button><button id="nextApplications" type="button" hidden>التالي</button></div>
+      </article>
+    </section>
     <section class="admin-section" id="customers">
       <div class="section-heading"><div><p class="eyebrow">CUSTOMER WORKSPACE</p><h2>كل علاقة في ملف واحد</h2><p>التواصل، الفرص، العقود، والخطوة القادمة للعميل.</p></div><button id="customerNew" type="button">إضافة عميل</button></div>
       <article class="panel"><div class="workspace-toolbar"><label class="customer-search"><span>ابحث عن عميل</span><input id="customerSearch" type="search" maxlength="100" placeholder="الاسم أو الهاتف أو الشركة"></label><label><span>الحالة</span><select id="customerStatus"><option value="active">نشطون</option><option value="inactive">مؤرشفون</option><option value="">الكل</option></select></label><span id="customerCount"></span></div><p id="customerError" class="form-error" role="alert"></p><div id="customerList" class="customer-list" aria-live="polite"></div><div class="customer-pagination"><button id="customerPrevious" type="button" class="button-secondary">السابق</button><span id="customerPage"></span><button id="customerNext" type="button" class="button-secondary">التالي</button></div></article>
@@ -281,12 +299,22 @@
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع"><a href="#executive" data-icon="home">الرئيسية</a><a href="#followups" data-icon="calendar">المتابعات</a><a href="#sales-pipeline" data-icon="board">المبيعات</a><button id="mobileMoreButton" type="button" aria-label="عرض جميع الأقسام" aria-controls="adminSidebar" aria-expanded="false" data-icon="menu">المزيد</button></nav>
 </div>
 
+<dialog id="applicationDialog" aria-labelledby="applicationTitle">
+  <div class="drawer-head"><h2 id="applicationTitle">مراجعة الطلب</h2><button id="applicationClose" type="button">إغلاق</button></div>
+  <div id="applicationDetail"></div>
+  <form id="applicationReview" class="application-filters">
+    <label>حالة الطلب<select name="status"></select></label>
+    <label>تقييم داخلي<select name="rating"><option value="0">بدون تقييم</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></label>
+    <label class="application-full">ملاحظات الإدارة<textarea name="notes" rows="3" maxlength="2400"></textarea></label>
+    <p id="applicationError" role="alert" class="application-full"></p><button type="submit" class="application-full">حفظ المراجعة</button>
+  </form></dialog>
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountDialogTitle"><div class="drawer-head"><div><span class="micro-label">YOUR ACCOUNT</span><h2 id="accountDialogTitle">الصورة واسم العرض</h2></div><button id="closeAccountDialog" class="icon-button" type="button" aria-label="إغلاق إعدادات الحساب"><svg class="cc-icon" aria-hidden="true"><use href="#cc-i-close"></use></svg></button></div><form id="accountProfileForm"><div class="profile-photo-editor"><span class="account-avatar profile-preview" id="profilePhotoPreview"></span><div><label class="profile-photo-pick" for="profilePhotoInput">اختيار صورة</label><input type="file" id="profilePhotoInput" accept="image/png,image/jpeg,image/webp" class="sr-only"><button id="removeProfilePhoto" type="button" class="button-ghost">إزالة الصورة</button><small>JPG أو PNG أو WebP · حتى 3 ميجابايت</small></div></div><label class="profile-name-label" for="profileDisplayName">اسم العرض</label><input id="profileDisplayName" type="text" maxlength="80" placeholder="اسمك أو اسم مسؤول الإدارة"><p class="profile-device-note">تُحفظ الصورة واسم العرض على هذا المتصفح. اسم الدخول والصلاحيات يبقيان كما هما.</p><p class="form-error" id="profilePhotoError" role="alert"></p><button type="submit" id="saveAccountProfile">حفظ المظهر</button></form></dialog>
 
 <dialog id="customerDialog" class="account-dialog customer-dialog" aria-labelledby="customerDialogTitle"><div class="drawer-head"><div><span class="micro-label">CUSTOMER RECORD</span><h2 id="customerDialogTitle">ملف العميل</h2></div><button id="customerClose" type="button" class="icon-button" aria-label="إغلاق ملف العميل">×</button></div><p id="customerDialogError" class="form-error" role="alert"></p><div id="customerDetail"></div><form id="customerForm" class="customer-form" hidden autocomplete="off"><label><span>الاسم *</span><input id="customerName" required minlength="2" maxlength="100"></label><label><span>رقم الهاتف *</span><input id="customerPhone" type="tel" dir="ltr" required maxlength="20" placeholder="05xxxxxxxx"></label><label><span>الشركة · اختياري</span><input id="customerCompany" maxlength="120"></label><label><span>الحالة</span><select id="customerActive"><option value="true">نشط</option><option value="false">مؤرشف</option></select></label><label class="customer-wide"><span>ملاحظات العلاقة</span><textarea id="customerNote" rows="3" maxlength="1000"></textarea></label><div class="customer-wide pipeline-form-actions"><button id="customerSave" type="submit">حفظ العميل</button><button id="customerCancelEdit" type="button" class="button-ghost">إلغاء</button></div></form><div id="customerPicker" hidden><p>اختر ملف العميل الصحيح لربطه بهذه الفرصة.</p><label class="customer-search"><span>البحث بالاسم أو الهاتف</span><input id="customerPickerSearch" type="search" maxlength="100"></label><div id="customerPickerList" class="customer-picker-list"></div><small>يعرض أول 30 نتيجة. استخدم البحث للوصول للعميل المطلوب.</small></div></dialog>
 <div class="loading-layer" id="adminLoading" hidden><div class="loader"></div><p>جاري مطابقة المصادر وترتيب القرارات…</p></div>
 <div class="toast" id="adminToast" aria-live="polite"></div>
 <script src="/assets/js/tawod-charts.js?v=20261005-charts-1" defer></script>
+<script src="/assets/js/tawod-applications.js" defer></script>
 <script src="/assets/js/tawod-command-center.js?v=20261025-profile-fast-1" defer></script>
 <script src="assets/js/tawod-lead-fit.js?v=a8a915c2cff7" defer></script></body>
 </html>

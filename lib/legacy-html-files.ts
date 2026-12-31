@@ -384,7 +384,7 @@ export const legacyHtmlFiles = [
 export const legacyHtmlHashes = {
   "404.html": "1d0aa099d2b61df076fe4b90473dacf48276b7de8639fe875a7d1b24ca022219",
   "about.html": "d268758eb7909eb547920d7a229f12c3f49e7baf44ac7c15ee39e80dba6bdf4f",
-  "admin.html": "0b5a15a66f031fd12e27210cdc176c12d6f1494c2e201c29aed53959b0d7cf17",
+  "admin.html": "9d714331a47a7fdf1a4753815e1c5140feb306f530f0d9e04e6fca1d54b68ba0",
   "blog/best-bone-construction-company-formwork-safety-riyadh/index.html": "e468eaaacd1aa719bdea00c5f6182f3cf5c89d28670c0316ef1aa1810a439994",
   "blog/best-bone-construction-company-riyadh/index.html": "33447a5552edf1de2fd3a85f47b5820b394b0fbdb8df6199ac88e24dd4d098e9",
   "blog/best-bone-construction-company-startup-plan/index.html": "075c462afc701f60513017e2a1b37c5abdc9ba41f4a930f5d6e865e83685b0d9",

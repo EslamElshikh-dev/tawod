@@ -1,3 +1,4 @@
+import { buildOpportunities } from './prepare-opportunities.mjs';
 import {
   cpSync,
   existsSync,
@@ -152,6 +153,7 @@ generateSitemaps();
 
 rmSync(publicDirectory, { recursive: true, force: true });
 mkdirSync(publicDirectory, { recursive: true });
+buildOpportunities(publicDirectory);
 
 for (const relativePath of directories) {
   const source = join(root, relativePath);
