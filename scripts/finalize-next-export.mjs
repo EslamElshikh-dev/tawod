@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { applyContractingDesign } from '../lib/contracting-design.mjs';
+import { renderContractingPage } from '../lib/contracting-layout.mjs';
 
 const root = process.cwd();
 const outputDirectory = join(root, "out");
@@ -23,7 +23,7 @@ if (!existsSync(rootRouteOutput)) {
   throw new Error("Next.js did not create the static root route output.");
 }
 
-const approvedHomepage = applyContractingDesign('index.html', normalizeInternalHomepageLinks(
+const approvedHomepage = renderContractingPage('index.html', normalizeInternalHomepageLinks(
   readFileSync(rootHtmlSource, "utf8").replaceAll(
     ">فيلا حي الفيصلية<",
     ">فيلا سكنية | حي الفيصلية<",

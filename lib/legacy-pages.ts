@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 
 import { legacyHtmlFiles, legacyHtmlHashes } from "@/lib/legacy-html-files";
-import { applyContractingDesign } from './contracting-design.mjs';
+import { renderContractingPage } from './contracting-layout.mjs';
 import { optimizeArticleMarkup } from './article-presentation.mjs';
 
 const siteRoot = process.cwd();
@@ -219,7 +219,7 @@ function enhanceLegacyHtml(relativePath: string, html: string) {
   }
 
   return versionLocalAssets(
-    applyContractingDesign(relativePath, optimizeFontLoading(
+    renderContractingPage(relativePath, optimizeFontLoading(
       optimizeArticleMarkup(
         relativePath,
         normalizeInternalHomepageLinks(

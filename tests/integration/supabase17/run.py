@@ -129,9 +129,9 @@ def main():
             sql(source)
         except subprocess.CalledProcessError as error:
             raise RuntimeError(f"Migration {file.name}: {error.stderr}") from error
-    check("all 30 migrations replay on PostgreSQL 17.6", len(files) == 30)
-    check("22 application tables have RLS", sql(
-        "select count(*)=22 and bool_and(rowsecurity) from pg_tables where schemaname='public';") == "t")
+    check("all 31 migrations replay on PostgreSQL 17.6", len(files) == 31)
+    check("24 application tables have RLS", sql(
+        "select count(*)=24 and bool_and(rowsecurity) from pg_tables where schemaname='public';") == "t")
     check("six maintenance tables have RLS", sql(
         "select count(*)=6 and bool_and(rowsecurity) from pg_tables where schemaname='public' "
         "and tablename like 'tawod_maintenance_%';") == "t")

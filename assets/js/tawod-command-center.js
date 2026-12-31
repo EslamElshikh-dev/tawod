@@ -752,6 +752,7 @@
   }
   async function refreshNotifications() {
     if (!token || document.hidden || notificationPending) return;
+    window.TawodApplications?.badge();
     var auth = token, ticket = ++notificationTicket; notificationPending = true;
     try {
       var result = await request({mode:'notification_feed',token:auth});
@@ -932,10 +933,12 @@
     insights = data.partial ? [] : buildInsights(data);
     renderCurrentView(); renderAccount(data.adminProfile);
     el('copyButton').disabled = !!data.partial;
+    window.TawodApplications?.badge();
     if (!data.partial) renderNotifications(data.notifications || {connected:false,entries:[]});
     el('headerSyncStatus').textContent = 'آخر تحديث ' + (data.generatedAt ? new Intl.DateTimeFormat('ar-SA',{timeStyle:'short',timeZone:'Asia/Riyadh'}).format(new Date(data.generatedAt)) : '—');
   }
   function renderCurrentView() {
+    if (activeView === 'applications' && token) { window.TawodApplications?.load(); return; }
     if (!payload) return;
     if (payload.partial && activeView !== payload.view) { load({ quiet: true }); return; }
     var data = payload;
@@ -1041,6 +1044,7 @@
     if (loadController) loadController.abort();
     loadController = null;
     sessionStorage.removeItem(TOKEN_KEY); token = ''; payload = null;
+    window.TawodApplications?.clear();
     loadTicket++; notificationTicket++; notificationPending = false;
     notificationFeed = null; notificationRows = []; closeHeaderPanels(); closeNavigation();
     if (el('accountDialog').open) el('accountDialog').close();
@@ -1450,6 +1454,7 @@
   }
   function renderRouteLinks(view) {
     var groups = {
+      'applications': [['executive','نظرة عامة'],['followups','المتابعات']],
       'google-ads': [['acquisition','مصادر الإحالات'],['sales-pipeline','جودة الفرص'],['decisions','قرار التوسع']],
       'acquisition': [['google-ads','الصرف والإحالات'],['performance','صفحات الوصول'],['funnel','مسار التحويل']],
       'business-profile': [['google-ads','الإعلانات'],['acquisition','المصادر'],['decisions','القرارات']],
