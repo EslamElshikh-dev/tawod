@@ -81,12 +81,62 @@ end $$;
 revoke all on all tables in schema opportunity_private from public,anon,authenticated,service_role;
 grant select,insert,delete on retained to opportunity_worker;
 grant select(application,case_id,evidence,fields,paths,sealed_at) on retained to opportunity_api;
-grant select on staff_sessions to opportunity_api,opportunity_worker;
+grant select on staff_sessions to opportunity_api;
 grant select,insert,update on lifecycle,consent,pool,cases,holds,receipts,limits to opportunity_api;
 grant insert on audit to opportunity_api,opportunity_worker;
 grant select on lifecycle,holds,consent,pool,receipts to opportunity_worker;
 grant select,insert on steps to opportunity_worker;
-grant select,update on cases to opportunity_worker;
+-- A worker cannot grant approval, change its bounds or select a different target.
+grant select,update(state) on cases to opportunity_worker;
+create function enforce_execution() returns trigger
+language plpgsql security invoker set search_path = pg_catalog as $$
+begin
+  if current_user = 'opportunity_worker' and not coalesce((
+    old.id::text = current_setting('opportunity.case_id',true)
+    and old.right_kind in ('erase','withdraw','closure','future','expiry')
+    and old.application is not null and old.scope_hash is not null
+    and old.reviewer <> old.approver and old.approved_until > clock_timestamp()
+    and ((old.state='approved' and new.state='running')
+      or (old.state='running' and new.state in ('running','retained','copies')))
+  ),false) then
+    raise insufficient_privilege using message='No valid execution grant';
+  end if;
+  return new;
+end $$;
+create trigger guard_execution before update on cases
+  for each row execute function enforce_execution();
+
+-- Match the purpose as well as the application. A future-contact withdrawal
+-- must never authorize deletion of the current application or its consent.
+create function permitted_target(a uuid, purpose text) returns boolean
+language sql security invoker set search_path = pg_catalog as $$
+  select exists(
+    select 1 from opportunity_private.cases c
+    where c.id::text=current_setting('opportunity.case_id',true)
+      and c.application=a and c.state='running' and c.scope_hash is not null
+      and c.reviewer<>c.approver and c.approved_until>clock_timestamp()
+      and ((purpose='future' and c.right_kind in ('erase','future','expiry'))
+        or (purpose='current' and c.right_kind in ('erase','withdraw','closure')))
+  )
+$$;
+revoke all on function permitted_target(uuid,text) from public;
+grant execute on function permitted_target(uuid,text) to opportunity_worker;
+create policy pool_scope on pool as restrictive for delete to opportunity_worker
+ using (inactive and permitted_target(application,'future')
+   and (not exists(select from holds h where h.application=pool.application and 'pool'=any(h.fields))
+     or exists(select from retained r where r.application=pool.application
+       and r.case_id::text=current_setting('opportunity.case_id',true) and r.payload ? 'pool')));
+create policy consent_scope on consent as restrictive for delete to opportunity_worker
+ using (permitted_target(application,purpose) and
+   ((purpose='current' and not exists(select from public.tawod_opportunities t where t.id=consent.application))
+    or (purpose='future' and not exists(select from pool p where p.application=consent.application))));
+create policy retained_scope on retained as restrictive for delete to opportunity_worker
+ using (permitted_target(application,'current') and case_id::text=current_setting('opportunity.case_id',true)
+   and not exists(select from holds h where h.application=retained.application));
+create policy retained_create on retained as restrictive for insert to opportunity_worker
+ with check (permitted_target(application,'current') and case_id::text=current_setting('opportunity.case_id',true)
+   and exists(select from holds h where h.application=retained.application
+     and h.evidence=retained.evidence and h.fields=retained.fields));
 grant delete on pool,consent to opportunity_worker;
 grant delete on limits to opportunity_api;
 grant select,insert,update(status,internal_notes,rating,updated_at,version,name,city,specialty)

@@ -1,0 +1,11 @@
+{
+  "name": "tawod-private-integration",
+  "private": true,
+  "scripts": {
+    "test": "cd ../../.. && node tests/privacy/acceptance.mjs --native && node --test tests/privacy/native/integration.mjs"
+  },
+  "dependencies": {
+    "@embedded-postgres/linux-x64": "17.12.0-beta.19",
+    "pg": "8.16.3"
+  }
+}

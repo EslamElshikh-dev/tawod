@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fresh, replayMigrations } from '../helpers/supabase-postgres.mjs';
 import { createOpportunities } from '../../supabase/functions/tawod-opportunities/index.ts';
 
-export async function lab(origin = 'http://127.0.0.1:4173') {
+export async function lab(origin = 'http://127.0.0.1:4173', native = null) {
   if (
     Object.keys(process.env).some((k) =>
       /^(SUPABASE_(URL|SERVICE_ROLE_KEY|DB_URL)|DATABASE_URL|POSTGRES_URL|TW_LIVE)/.test(k) &&
@@ -13,11 +13,12 @@ export async function lab(origin = 'http://127.0.0.1:4173') {
     throw Error('Refusing inherited database settings');
   }
   if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw Error('loopback only');
-  const db = await fresh();
+  const db = native?.db ?? await fresh();
   await replayMigrations(db);
   await db.exec(
     await readFile(new URL('../../supabase/staging/opportunities-privacy.sql', import.meta.url), 'utf8'),
   );
+  await native?.grantRoles();
   const state = {
     time: Date.now(),
     messages: new Map(),
@@ -43,7 +44,7 @@ export async function lab(origin = 'http://127.0.0.1:4173') {
     people[role] = role === 'owner' ? owner : uid();
     tokens[role] = await issue(role, people[role]);
   }
-  const storage = {
+  const storage = native?.storage?.(state, origin) ?? {
     isolated: true,
     async put(f) {
       state.files.set(f.path, { ...f, created: state.time });
@@ -71,10 +72,9 @@ export async function lab(origin = 'http://127.0.0.1:4173') {
       if (grant && grant.until > state.time) return state.files.get(grant.key);
     },
   };
-  const restore = {
+  const restore = native?.restore ?? {
     async fence(item) {
       state.fences.set(item.id, item);
-      if (state.failCommit) throw Error('interrupted');
     },
     async check(restored) {
       for (const f of state.fences.values()) {
@@ -97,7 +97,15 @@ export async function lab(origin = 'http://127.0.0.1:4173') {
     owner,
     pepper,
     clock: () => state.time,
-    database: { isolated: true, transaction: (fn) => db.transaction(fn) },
+    database: native?.intake ?? { isolated: true, transaction: (fn) => db.transaction(fn) },
+    workerDatabase: {
+      isolated: true,
+      transaction: (fn) => (native?.worker ?? db).transaction(async (tx) => {
+        const finished = await fn(tx);
+        if (finished && state.failCommit) throw Error('interrupted');
+        return finished;
+      }),
+    },
     storage,
     restore,
     scanner: async (bytes) => !new TextDecoder().decode(bytes).includes('SIMULATED_UNSAFE'),

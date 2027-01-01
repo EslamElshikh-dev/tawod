@@ -8,7 +8,9 @@ import { lab } from './lab.mjs';
 const { chromium } = createRequire(import.meta.url)(process.env.TAWOD_PLAYWRIGHT_MODULE || 'playwright');
 const folder = await mkdtemp(join(tmpdir(), 'tw-privacy-'));
 buildOpportunities(folder);
-const { origin, api, state, db, tokens } = await lab();
+const { origin, api, state, db, tokens } = process.argv.includes('--native')
+  ? await (await import('./native/cluster.mjs')).nativeLab()
+  : await lab();
 const browser = await chromium.launch({
   executablePath: process.env.TAWOD_CHROMIUM || undefined,
   headless: true,

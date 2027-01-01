@@ -9,6 +9,11 @@ import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 // stand-ins. Application tables, functions, grants and RLS come from migrations.
 export async function fresh() {
   const db = new PGlite({ extensions: { pgcrypto, pg_trgm } });
+  await bootstrap(db);
+  return db;
+}
+
+export async function bootstrap(db) {
   await db.exec(`
     create role anon; create role authenticated; create role service_role bypassrls;
     grant usage on schema public to anon, authenticated, service_role;
@@ -50,7 +55,6 @@ export async function fresh() {
     create schema vault;
     create table vault.decrypted_secrets(name text,decrypted_secret text);
   `);
-  return db;
 }
 
 export async function replayMigrations(db) {

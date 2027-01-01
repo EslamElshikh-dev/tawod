@@ -19,14 +19,15 @@ export function scopedPath(row, key) {
   return key;
 }
 export function sandbox(
-  { database, storage, clock = Date.now, pepper, owner, origin, sms, scanner, restore },
+  { database, workerDatabase, storage, clock = Date.now, pepper, owner, origin, sms, scanner, restore },
 ) {
   check(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) && uuid.test(owner) && pepper?.length >= 32);
   check(storage?.isolated === true && database?.isolated === true && sms?.isolated === true);
+  check(workerDatabase?.isolated === true && workerDatabase !== database);
   check(typeof scanner === 'function' && typeof restore?.fence === 'function');
   const tag = (s) => createHmac('sha256', pepper).update(s).digest('hex');
   const transaction = (worker, fn) =>
-    database.transaction(async (db) => {
+    (worker ? workerDatabase : database).transaction(async (db) => {
       await db.exec(worker ? 'set local role opportunity_worker' : 'set local role opportunity_api');
       await db.exec('set local search_path = pg_catalog,opportunity_private,public');
       const all = async (sql, ...params) => (await db.query(sql, params)).rows;
@@ -60,6 +61,7 @@ export function sandbox(
     const r = await submit(form);
     await limit('submit:' + r.kind + r.phone, 5);
     return tx(async ({ one, all, now }) => {
+      await one('select pg_advisory_xact_lock(hashtext($1))', r.id);
       const prev = await one(
         'select reference from tawod_opportunities where id=$1 and phone=$2 and kind=$3',
         r.id,

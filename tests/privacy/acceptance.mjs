@@ -3,7 +3,9 @@ import { randomUUID as uid } from 'node:crypto';
 import { form, lab } from './lab.mjs';
 import { asRole, denied } from '../helpers/supabase-postgres.mjs';
 import { day } from '../../supabase/functions/tawod-opportunities/service.mjs';
-const { db, api, state, storage, restore, issue, tokens, people, tag, call } = await lab();
+const { db, api, state, storage, restore, issue, tokens, people, tag, call } = process.argv.includes('--native')
+  ? await (await import('./native/cluster.mjs')).nativeLab()
+  : await lab();
 const q = async (sql, ...params) => (await db.query(sql, params)).rows;
 const single = async (...args) => (await q(...args))[0];
 const test = async (name, fn) => {
@@ -196,6 +198,8 @@ try {
     state.failCommit = true;
     await assert.rejects(api.execute(caseId), /interrupted/);
     assert.equal(state.files.size, 0);
+    assert.ok(await single('select 1 from tawod_opportunities where id=$1', requestId));
+    await assert.rejects(restore.check(db), /restore blocked/);
     state.failCommit = false;
     await Promise.all([api.execute(caseId), api.execute(caseId)]);
     assert.equal(state.removed.length, 2);

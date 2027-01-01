@@ -349,7 +349,19 @@ export async function runWorker(id, tx) {
       );
       const s = await scope(ctx, c);
       check(equal(s.digest, c.scope_hash) && (!s.row || now >= +s.row.closed_at + 90000));
+      await one("select set_config('opportunity.case_id',$1,true)", id);
       await all("update cases set state='running' where id=$1", id);
+      const a = c.application;
+      // A restore must be blocked even if the first removal succeeds and the SQL commit fails.
+      // The independent ledger must tolerate retries of the same scope.
+      await restore.fence({
+        application: a,
+        current: current(c.right_kind),
+        future: future(c.right_kind),
+        id,
+        retained: !!s.hold,
+        fileTags: s.paths.map(tag),
+      });
       for (const key of s.paths) {
         const fileTag = tag(key);
         if (await one('select 1 from steps where case_id=$1 and file_tag=$2', id, fileTag)) continue;
@@ -360,15 +372,6 @@ export async function runWorker(id, tx) {
         return false;
       }
       for (const key of s.paths) check(await storage.exists(key) === false);
-      const a = c.application;
-      // External to the restorable database. Fence before final commit, including failed commits.
-      await restore.fence({
-        application: a,
-        current: current(c.right_kind),
-        future: future(c.right_kind),
-        id,
-        retained: !!s.hold,
-      });
       if (s.hold) {
         // A second, explicitly scoped approval is mandatory after release.
         const fields = s.hold.fields;
@@ -403,7 +406,6 @@ export async function runWorker(id, tx) {
         );
       }
       if (s.row) {
-        await one("select set_config('opportunity.case_id',$1,true)", id);
         check(
           await one(
             'delete from tawod_opportunities where id=$1 and version=$2 returning id',
@@ -414,9 +416,14 @@ export async function runWorker(id, tx) {
         await all("delete from consent where application=$1 and purpose='current'", a);
       }
       if (s.pool) {
-        await all('delete from pool where application=$1', a);
+        check(await one('delete from pool where application=$1 returning application', a));
         await all("delete from consent where application=$1 and purpose='future'", a);
       }
+      check(!await one(
+        `select 1 from consent where application=$1 and
+        ((purpose='current' and $2) or (purpose='future' and $3))`,
+        a, !!s.row, !!s.pool,
+      ));
       await all('update cases set state=$2 where id=$1', id, s.hold ? 'retained' : 'copies');
       await audit(id, c.approver, 'primary-confirmed');
       return true;
@@ -427,6 +434,7 @@ export async function runWorker(id, tx) {
 }
 export async function sweep({ one, all, now, storage, tag }) {
   const at = date(now);
+  await one('select pg_advisory_xact_lock(110, 1)');
   await all('delete from limits where start_at<=$1', date(now, -1));
   await all('update cases set otp_tag=null where otp_until<=$1 and otp_tag is not null', at);
   await all('update pool set inactive=true where expires_at<=$1', at);
